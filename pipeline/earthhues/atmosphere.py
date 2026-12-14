@@ -58,3 +58,25 @@ def top_of_atmosphere(surface: np.ndarray, tau: np.ndarray, mu_sun: np.ndarray) 
     down = transmittance(tau, mu_sun)
     coupled = surface / (1 - spherical_albedo(tau) * surface)
     return path_reflectance(tau, mu_sun) + up * down * coupled
+
+
+def henyey_greenstein(cos_angle, g: float):
+    return (1 - g**2) / (1 + g**2 - 2 * g * cos_angle) ** 1.5
+
+
+def top_of_atmosphere_with_aerosol(surface, tau, mu_sun, tau_a, ssa: float, g: float) -> np.ndarray:
+    """Rayleigh layer plus a single-scattering aerosol layer, nadir view.
+
+    The aerosol's forward-scattered share (1 + g) / 2 of its scattering still reaches the
+    ground, so only the rest dims the surface term.
+    """
+    up = transmittance(tau, np.ones_like(mu_sun))
+    down = transmittance(tau, mu_sun)
+    coupled = surface / (1 - spherical_albedo(tau) * surface)
+
+    # nadir view: scattering angle is 180 degrees minus the solar zenith
+    phase = henyey_greenstein(-mu_sun, g)
+    aerosol_path = ssa * tau_a * phase / (4 * mu_sun)
+    lost = tau_a * (1 - ssa * (1 + g) / 2)
+    dimming = np.exp(-lost * (1 / mu_sun + 1))
+    return path_reflectance(tau, mu_sun) + aerosol_path + up * down * coupled * dimming

@@ -71,6 +71,18 @@ colour against an observation.
 - These PNGs are display products with a tone curve applied. Their chromaticity is
   comparable to the model, their absolute brightness is not.
 
+## MERRA-2 aerosol optical depth
+
+Monthly total aerosol optical thickness at 550 nm from the MERRA-2 reanalysis, rendered by
+GIBS and decoded back to values through its published palette. MERRA-2 assimilates MODIS
+AOD and has no gaps over bright deserts, which the MODIS retrievals do.
+
+- Layer: `MERRA2_Total_Aerosol_Optical_Thickness_550nm_Extinction_Monthly`
+- Colormap: `https://gibs.earthdata.nasa.gov/colormaps/v1.3/MERRA2_Total_Aerosol_Optical_Thickness_550nm_Extinction_Monthly.xml`.
+  Its entries are 0.005-wide intervals, read at their midpoints.
+- `make worlds` fetches each calendar month for 2015, 2018 and 2021 into `raw/aod/` and
+  caches the mean as `cache/aod_climatology.npy`.
+
 ## Derived arrays
 
 The stitched DEM and the reprojected land cover are cached as `.npy` under `cache/`.
