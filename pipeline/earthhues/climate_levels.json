@@ -1,0 +1,9 @@
+{
+  "ocean": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "forest": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "desert": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "ice": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "grass": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "farm": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""},
+  "city": {"available": false, "cloud_fraction_by_lat": null, "sources": [], "spread_note": ""}
+}

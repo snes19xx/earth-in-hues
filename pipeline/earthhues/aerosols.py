@@ -53,11 +53,14 @@ CLIMATOLOGY_YEARS = (2015, 2018, 2021)
 REFERENCE_UM = 0.55
 
 
-def spectral_depth(tau550, angstrom: float) -> np.ndarray:
-    """Optical depth at the three Blue Marble bands, shape (3, ...)."""
-    ratio = (BAND_WAVELENGTHS_UM / REFERENCE_UM) ** -angstrom
+def spectral_depth(tau550, angstrom) -> np.ndarray:
+    """Optical depth at the three Blue Marble bands, shape (3, ...).
+
+    The Angstrom exponent is a number or an array shaped like tau550.
+    """
     tau550 = np.asarray(tau550, dtype=np.float64)
-    return ratio.reshape((3,) + (1,) * tau550.ndim) * tau550[None]
+    ratio = (BAND_WAVELENGTHS_UM / REFERENCE_UM).reshape((3,) + (1,) * tau550.ndim)
+    return ratio ** -np.asarray(angstrom, dtype=np.float64) * tau550[None]
 
 
 def interval_value(text: str) -> float:

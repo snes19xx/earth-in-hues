@@ -32,15 +32,20 @@ def month_views(
     """The three linear-reflectance fields for one month, with its valid-pixel mask."""
     rgb, valid = read_month(sources, MONTHS[month_index])
     surface = surface_reflectance(rgb)
-    tau = optical_depth(sources.dem)
-    mu = cos_solar_zenith(latitudes(sources.grid), month_index)[None, :, None]
+    lats = latitudes(sources.grid)
+    return views_from_surface(surface, sources.dem, lats, month_index, cloud_fraction, thickness), valid
 
+
+def views_from_surface(surface, dem, lats, month_index: int, cloud_fraction, thickness: float = CLOUD_OPTICAL_THICKNESS):
+    """Surface, surface plus air, and surface plus air and clouds, all linear reflectance."""
+    tau = optical_depth(dem)
+    mu = cos_solar_zenith(lats, month_index)[None, :, None]
     atmosphere = top_of_atmosphere(surface, tau, mu)
     return {
         "surface": surface,
         "atmosphere": atmosphere,
         "space": add_clouds(atmosphere, cloud_fraction[None, :, :], cloud_albedo(thickness)),
-    }, valid
+    }
 
 
 def field_colors(field: np.ndarray, masks: dict, valid: np.ndarray, weights: np.ndarray) -> dict:
