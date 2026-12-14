@@ -1,15 +1,15 @@
-DATA/
+raw/
 cache/
+posters/
 *.TIFF
 *.hdf
 *.tif
 
-tests/
 verify_claims.py
 
 data/earth_hues_timeseries.json
 
-# design notes, prototypes, assistant files
+# design notes, prototypes
 meta/
 CLAUDE.md
 .claude/

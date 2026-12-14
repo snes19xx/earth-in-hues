@@ -14,13 +14,16 @@ dependencies = [
     "rasterio",
     "pillow",
     "requests",
+    "pyproj",
+    "h3",
 ]
 
 [project.scripts]
 earthhues = "earthhues.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["pipeline"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["pipeline"]

@@ -1,12 +1,11 @@
-PY := $(HOME)/miniforge3/envs/geo_env/bin/python
-DATA := DATA
+PY := PYTHONPATH=pipeline $(HOME)/miniforge3/bin/mamba run -n geo_env python -u
+DATA := raw
 OUT := data
 
 .PHONY: setup colors stats fetch timeseries space epic masks cloudmap all test serve clean
 
 setup:
-	mamba env update -f environment.yml
-	$(PY) -m pip install -e .
+	$(HOME)/miniforge3/bin/mamba env update -n geo_env -f environment.yml
 
 colors:
 	$(PY) -m earthhues colors --data $(DATA) --out $(OUT)
@@ -41,5 +40,5 @@ serve:
 	$(PY) -m http.server 8000
 
 clean:
-	rm -rf src/*.egg-info .pytest_cache
+	rm -rf pipeline/*.egg-info .pytest_cache
 	find . -name __pycache__ -type d -exec rm -rf {} +

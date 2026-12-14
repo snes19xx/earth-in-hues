@@ -73,10 +73,11 @@ def cmd_masks(args) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--data", default="DATA", help="directory holding the input rasters")
+    common.add_argument("--data", default="raw", help="directory holding the input rasters")
     common.add_argument("--out", default="data", help="directory for generated JSON")
     common.add_argument("--cache", default="cache", help="directory for derived arrays")
-    common.add_argument("--gibs", default="DATA/gibs", help="directory for GIBS composites")
+    common.add_argument("--gibs", default="raw/gibs", help="directory for GIBS composites")
+    common.add_argument("--web", default="site/public/data", help="directory for the site's data")
 
     parser = argparse.ArgumentParser(prog="earthhues")
     subcommands = parser.add_subparsers(dest="command", required=True)

@@ -40,7 +40,7 @@ pip install -e .
 
 Inputs are about 8 GB and are not in this repository. See
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for where to get them and how to lay out
-`DATA/`.
+`raw/`.
 
 ```bash
 make colors      # monthly mean colour per category
@@ -57,7 +57,7 @@ make serve       # the page at localhost:8000
 
 ```
 index.html, style.css, js/    the write-up
-src/earthhues/                the code behind every number
+pipeline/earthhues/           the code behind every number
 notebooks/                    methods, with output
 data/                         generated colour and trend data
 docs/DATA_SOURCES.md          where the inputs come from
