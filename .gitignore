@@ -9,6 +9,12 @@ verify_claims.py
 
 data/earth_hues_timeseries.json
 
+# design notes, prototypes, assistant files
+meta/
+CLAUDE.md
+.claude/
+.superpowers/
+
 __pycache__/
 *.py[cod]
 .pytest_cache/
