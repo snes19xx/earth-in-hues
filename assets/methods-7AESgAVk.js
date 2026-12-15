@@ -1,0 +1,1 @@
+import{n as e}from"./palette-CwZEHDIP.js";document.body.prepend(e([],`methods-backdrop`,{rows:11}));

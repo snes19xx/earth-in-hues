@@ -1,1 +1,0 @@
-import{t as e}from"./palette-DJzE0U4n.js";document.body.prepend(e([],`methods-backdrop`,{rows:11}));
