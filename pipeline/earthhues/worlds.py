@@ -14,6 +14,7 @@ from .colorspace import linear_to_srgb
 from .extract import read_month
 from .masks import build_masks
 from .scenarios import band_index, band_means, fill_bands
+from .seaice import ice_climatology, with_sea_ice
 from .sources import MONTHS, Sources
 from .space import add_clouds, surface_reflectance, views_from_surface
 from .texture import band_contrast, textured
@@ -153,13 +154,15 @@ def load_climate(path=CLIMATE_FILE) -> dict:
     return json.loads(Path(path).read_text())
 
 
-def build_inputs(sources: Sources, cloud_dir, aod_dir, cache_dir, verbose: bool = True) -> WorldInputs:
+def build_inputs(sources: Sources, cloud_dir, aod_dir, ice_dir, cache_dir, verbose: bool = True) -> WorldInputs:
     """Borrowed surface, contrast, cloud and aerosol tables for every world, reading each month once."""
     masks = build_masks(sources.dem, sources.landcover)
     lats = latitudes(sources.grid)
     weights = sources.weights
     clouds = monthly_climatology(cloud_dir, cache_dir, verbose)
     aod = aod_climatology(aod_dir, cache_dir, verbose)
+    ice = ice_climatology(ice_dir, cache_dir, verbose)
+    water = sources.landcover == 0
 
     names = list(WORLD_MASK)
     surf = {w: [] for w in names}
@@ -172,7 +175,7 @@ def build_inputs(sources: Sources, cloud_dir, aod_dir, cache_dir, verbose: bool 
         if verbose:
             print(f"  borrowing {month}")
         rgb, valid = read_month(sources, month)
-        surface = surface_reflectance(rgb)
+        surface = with_sea_ice(surface_reflectance(rgb), ice[index], water)
         for w in names:
             mask = masks[WORLD_MASK[w]] & valid
             means, wsum = band_means(surface, mask, lats, weights)

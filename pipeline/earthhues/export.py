@@ -13,6 +13,7 @@ from .colorspace import linear_to_srgb
 from .extract import read_month
 from .masks import build_masks
 from .scenarios import BAND_DEG, band_count
+from .seaice import ice_climatology, with_sea_ice
 from .sources import MONTHS, Sources
 from .space import surface_reflectance
 from .weights import latitudes
@@ -96,7 +97,7 @@ def _save_png(array: np.ndarray, path: Path, **kwargs):
     Image.fromarray(array).save(path, **kwargs)
 
 
-def write_all(inputs: WorldInputs, sources: Sources, cloud_dir, aod_dir, cache_dir, out_dir,
+def write_all(inputs: WorldInputs, sources: Sources, cloud_dir, aod_dir, ice_dir, cache_dir, out_dir,
               categories_json, verbose: bool = True) -> dict:
     """Every web asset for the worlds; returns the worlds.json payload."""
     out = Path(out_dir)
@@ -107,6 +108,8 @@ def write_all(inputs: WorldInputs, sources: Sources, cloud_dir, aod_dir, cache_d
 
     clouds = monthly_climatology(cloud_dir, cache_dir, verbose)
     aod = aod_climatology(aod_dir, cache_dir, verbose)
+    ice = ice_climatology(ice_dir, cache_dir, verbose)
+    water = sources.landcover == 0
     dem = downsample(sources.dem[None], full_lats, EXPORT_SHAPE)[0]
     types_full = today_aerosol_types(build_masks(sources.dem, sources.landcover))
     today_types = {k: downsample(v[None], full_lats, EXPORT_SHAPE)[0] for k, v in types_full.items()}
@@ -119,7 +122,8 @@ def write_all(inputs: WorldInputs, sources: Sources, cloud_dir, aod_dir, cache_d
         if verbose:
             print(f"  exporting {month}")
         rgb, valid = read_month(sources, month)
-        obs_surface = downsample(surface_reflectance(rgb), full_lats, EXPORT_SHAPE, valid)
+        surface = with_sea_ice(surface_reflectance(rgb), ice[m], water)
+        obs_surface = downsample(surface, full_lats, EXPORT_SHAPE, valid)
         obs_valid = np.isfinite(obs_surface).all(axis=0)
         obs_clouds = downsample(clouds[m][None], full_lats, EXPORT_SHAPE)[0]
         obs_aod = downsample(aod[m][None], full_lats, EXPORT_SHAPE)[0]

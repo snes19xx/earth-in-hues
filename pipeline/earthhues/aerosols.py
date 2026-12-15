@@ -68,6 +68,8 @@ def interval_value(text: str) -> float:
     text = text.strip()
     if not text.startswith("["):
         return float(text)
+    if "," not in text:
+        return float(text[1:-1])
     low, high = (part.strip() for part in text[1:-1].split(","))
     if "INF" in low:
         return float(high)
@@ -76,12 +78,12 @@ def interval_value(text: str) -> float:
     return (float(low) + float(high)) / 2
 
 
-def load_colormap(cache_dir) -> dict:
-    """RGB triple to AOD, fetched once and cached."""
-    path = Path(cache_dir) / "aod_colormap.xml"
+def load_colormap(cache_dir, url: str = COLORMAP_URL, name: str = "aod_colormap.xml") -> dict:
+    """RGB triple to value for a GIBS palette, fetched once and cached."""
+    path = Path(cache_dir) / name
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(fetch(COLORMAP_URL))
+        path.write_bytes(fetch(url))
     return {
         tuple(int(v) for v in entry.attrib["rgb"].split(",")): interval_value(entry.attrib["value"])
         for entry in ET.parse(path).getroot().iter()

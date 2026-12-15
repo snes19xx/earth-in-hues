@@ -78,9 +78,9 @@ def cmd_masks(args) -> None:
 
 def cmd_worlds(args) -> None:
     sources = Sources(args.data, args.cache)
-    clouds, aod = Path(args.data) / "clouds", Path(args.data) / "aod"
-    inputs = build_inputs(sources, clouds, aod, args.cache)
-    write_all(inputs, sources, clouds, aod, args.cache, args.web, Path(args.out) / "earth_hues.json")
+    clouds, aod, ice = (Path(args.data) / name for name in ("clouds", "aod", "seaice"))
+    inputs = build_inputs(sources, clouds, aod, ice, args.cache)
+    write_all(inputs, sources, clouds, aod, ice, args.cache, args.web, Path(args.out) / "earth_hues.json")
     print(f"wrote worlds to {args.web}")
 
 
