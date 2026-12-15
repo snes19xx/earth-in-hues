@@ -47,6 +47,8 @@ def run_world(world: str, workdir, outdir, years: int = YEARS, ncpus: int = 1) -
     """Run one world and save its monthly climatology to outdir/<world>.npz."""
     import exoplasim as exo
 
+    # ExoPlaSim makes its own folder but not the parents
+    Path(workdir).mkdir(parents=True, exist_ok=True)
     model = exo.Model(workdir=str(Path(workdir) / world), modelname=world, resolution="T21",
                       layers=10, ncpus=ncpus, precision=4)
     model.configure(**WORLD_CONFIGS[world])
