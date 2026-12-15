@@ -37,8 +37,8 @@ const float PI = 3.141592653589793;
 const vec3 BAND = vec3(0.645, 0.555, 0.469);
 const float SCALE_HEIGHT_M = 8500.0;
 const float AXIAL_TILT_DEG = 23.44;
-const float MIN_COS_ZENITH = 0.05;
-const vec2 TWILIGHT_COS = vec2(-0.05, 0.10);
+// the maps are drawn as if the sun were at least 17 degrees up
+const float MIN_COS_ZENITH = 0.29237170;
 const float DOY[12] = float[12](15.0, 46.0, 74.0, 105.0, 135.0, 166.0, 196.0, 227.0, 258.0, 288.0, 319.0, 349.0);
 const int BANDS = 90;
 const float BAND_DEG = 2.0;
@@ -67,11 +67,6 @@ float noonCos(float lat, int month) {
 
 float cosSolarZenith(float lat, int month) {
   return clamp(noonCos(lat, month), MIN_COS_ZENITH, 1.0);
-}
-
-// 1 where the noon sun is up, 0 in polar night (the air's light fades out there), a smooth twilight between
-float daylight(float lat, int month) {
-  return smoothstep(TWILIGHT_COS.x, TWILIGHT_COS.y, noonCos(lat, month));
 }
 
 // single scattering by a uniform layer of any depth; finite as the sun nears the horizon
@@ -118,8 +113,7 @@ void direct() {
   vec4 c = texelFetch(u_direct, ivec2(i, 2), 0);
   int month = int(b.y + 0.5);
   float mu = cosSolarZenith(b.x, month);
-  float lit = daylight(b.x, month);
-  vec3 atm = mix(a.rgb, withAerosol(a.rgb, opticalDepth(a.w), mu, 1.0, spectralDepth(b.w, c.x), c.y, c.z), lit);
+  vec3 atm = withAerosol(a.rgb, opticalDepth(a.w), mu, 1.0, spectralDepth(b.w, c.x), c.y, c.z);
   vec3 space = b.z * u_cloudAlbedo + (1.0 - b.z) * atm;
   outColor = vec4(u_view == 1 ? atm : space, 1.0);
 }
@@ -182,7 +176,7 @@ void main() {
     type = u_type;
   }
 
-  vec3 atm = mix(surface, withAerosol(surface, opticalDepth(dem), mu, muv, spectralDepth(tau550, type.x), type.y, type.z), daylight(lat, month));
+  vec3 atm = withAerosol(surface, opticalDepth(dem), mu, muv, spectralDepth(tau550, type.x), type.y, type.z);
   vec3 colour = u_view == 1 ? atm : cloud * u_cloudAlbedo + (1.0 - cloud) * atm;
 
   if (u_ghost) {

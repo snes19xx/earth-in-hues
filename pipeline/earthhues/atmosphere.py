@@ -7,10 +7,9 @@ SCALE_HEIGHT_M = 8500.0
 AXIAL_TILT_DEG = 23.44
 MID_MONTH_DOY = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349]
 
-# floor for the slant-path terms near the terminator; polar night is handled by daylight()
-MIN_COS_ZENITH = 0.05
-# twilight runs from the noon sun about 3 degrees below the horizon to about 6 above
-TWILIGHT_COS = (-0.05, 0.10)
+# the maps are drawn as if the sun were at least 17 degrees up; lower, and polar night, have
+# too little light for a colour, and single scattering breaks down at grazing angles
+MIN_COS_ZENITH = float(np.cos(np.radians(73.0)))
 
 
 def rayleigh_optical_depth(wavelength_um: np.ndarray) -> np.ndarray:
@@ -36,13 +35,6 @@ def cos_solar_zenith(latitudes: np.ndarray, month_index: int) -> np.ndarray:
     """Cosine of the solar zenith angle at local noon for each latitude."""
     angle = np.radians(np.asarray(latitudes) - solar_declination(month_index))
     return np.clip(np.cos(angle), MIN_COS_ZENITH, 1.0)
-
-
-def daylight(latitudes: np.ndarray, month_index: int) -> np.ndarray:
-    """1 where the noon sun is up, 0 in polar night, a smooth twilight between; weights air and clouds against the bare surface."""
-    c = np.cos(np.radians(np.asarray(latitudes) - solar_declination(month_index)))
-    t = np.clip((c - TWILIGHT_COS[0]) / (TWILIGHT_COS[1] - TWILIGHT_COS[0]), 0.0, 1.0)
-    return t * t * (3 - 2 * t)
 
 
 def single_scattering(tau, phase, mu_sun, mu_view=1.0, ssa=1.0):

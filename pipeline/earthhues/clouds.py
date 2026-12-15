@@ -81,7 +81,7 @@ def decode(path, colormap: dict) -> np.ndarray:
 
 
 def monthly_climatology(directory, cache_dir, verbose: bool = True) -> np.ndarray:
-    """Mean cloud fraction per month, shape (12, rows, cols), gaps filled by zonal mean."""
+    """Mean cloud fraction per month, shape (12, rows, cols), gaps filled from the other months."""
     colormap = load_colormap(cache_dir)
     months = []
 
@@ -93,9 +93,23 @@ def monthly_climatology(directory, cache_dir, verbose: bool = True) -> np.ndarra
         counts = present.sum(axis=0)
         totals = np.where(present, fields, 0.0).sum(axis=0)
         mean = np.where(counts > 0, totals / np.maximum(counts, 1), np.nan)
-        months.append(fill_gaps(mean))
+        months.append(mean)
 
-    return np.stack(months)
+    return fill_from_months(np.stack(months))
+
+
+def fill_from_months(months: np.ndarray) -> np.ndarray:
+    """Fill each month's gaps with that pixel's mean over the months that have data.
+
+    Polar night has no daytime retrieval, so a flat zonal fill there would leave an
+    untextured patch; pixels never observed fall back to the row mean.
+    """
+    present = np.isfinite(months)
+    counts = present.sum(axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        seen = np.where(counts > 0, np.where(present, months, 0.0).sum(axis=0) / counts, np.nan)
+    filled = np.where(present, months, seen[None])
+    return np.stack([fill_gaps(m) for m in filled])
 
 
 def fill_gaps(field: np.ndarray) -> np.ndarray:

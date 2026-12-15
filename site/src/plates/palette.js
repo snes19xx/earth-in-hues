@@ -87,7 +87,7 @@ export async function mountPalette(parent) {
   const head = element(el, "header", "masthead");
   element(head, "h2", null, "What colour is the Earth?");
   element(head, "p", "deck", "the observed mean colour of each surface, over a year");
-  element(head, "p", "note", "Each colour averages every pixel of that surface in NASA’s Blue Marble monthly composites, weighted by area. Pixels are decoded to linear light first, so bright and dark ground count fairly.");
+  element(head, "p", "note", "Each colour averages every pixel of that surface in NASA’s Blue Marble monthly composites, weighted by area. Pixels are converted to linear light before averaging, because averaging raw pixel values makes every colour too dark.");
   element(head, "p", "note", "Click a colour for its twelve months.");
   element(head, "p", "byline", "Sandesh Bhandari, 2026");
   const compact = () => head.classList.toggle("compact", el.getBoundingClientRect().bottom < 200);

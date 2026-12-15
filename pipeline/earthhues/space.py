@@ -1,6 +1,6 @@
 import numpy as np
 
-from .atmosphere import cos_solar_zenith, daylight, optical_depth, top_of_atmosphere
+from .atmosphere import cos_solar_zenith, optical_depth, top_of_atmosphere
 from .clouds import CLOUD_OPTICAL_THICKNESS, cloud_albedo, monthly_climatology
 from .color import rgb_to_hex
 from .colorspace import linear_to_srgb, srgb_to_linear
@@ -37,15 +37,10 @@ def month_views(
 
 
 def views_from_surface(surface, dem, lats, month_index: int, cloud_fraction, thickness: float = CLOUD_OPTICAL_THICKNESS):
-    """Surface, surface plus air, and surface plus air and clouds, all linear reflectance.
-
-    Where the sun never rises that month the air's scattered light fades out (it would
-    blow up at a grazing sun); surface and clouds stay.
-    """
+    """Surface, surface plus air, and surface plus air and clouds, all linear reflectance."""
     tau = optical_depth(dem)
     mu = cos_solar_zenith(lats, month_index)[None, :, None]
-    lit = daylight(lats, month_index)[None, :, None]
-    atmosphere = surface + (top_of_atmosphere(surface, tau, mu) - surface) * lit
+    atmosphere = top_of_atmosphere(surface, tau, mu)
     return {
         "surface": surface,
         "atmosphere": atmosphere,

@@ -5,8 +5,8 @@ export const BAND_WAVELENGTHS_UM = [0.645, 0.555, 0.469];
 export const SCALE_HEIGHT_M = 8500;
 export const AXIAL_TILT_DEG = 23.44;
 export const MID_MONTH_DOY = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349];
-export const MIN_COS_ZENITH = 0.05;
-export const TWILIGHT_COS = [-0.05, 0.1];
+// the maps are drawn as if the sun were at least 17 degrees up
+export const MIN_COS_ZENITH = Math.cos((73 * Math.PI) / 180);
 export const CLOUD_ASYMMETRY = 0.85;
 export const CLOUD_OPTICAL_THICKNESS = 7.5;
 export const REFERENCE_UM = 0.55;
@@ -28,13 +28,6 @@ export function solarDeclination(month) {
 
 export function cosSolarZenith(lat, month) {
   return Math.min(1, Math.max(MIN_COS_ZENITH, Math.cos(rad(lat - solarDeclination(month)))));
-}
-
-/** 1 where the noon sun is up, 0 in polar night, a smooth twilight between. */
-export function daylight(lat, month) {
-  const c = Math.cos(rad(lat - solarDeclination(month)));
-  const t = Math.min(1, Math.max(0, (c - TWILIGHT_COS[0]) / (TWILIGHT_COS[1] - TWILIGHT_COS[0])));
-  return t * t * (3 - 2 * t);
 }
 
 /** Single scattering by a uniform layer of any depth; finite as the sun nears the horizon. */
@@ -83,9 +76,7 @@ export function addClouds(rgb, fraction, albedo = cloudAlbedo()) {
 export function pixel(s) {
   const tau = opticalDepth(s.dem);
   const mu = cosSolarZenith(s.lat, s.month);
-  const lit = daylight(s.lat, s.month);
-  const clear = withAerosol(s.surface, tau, mu, spectralDepth(s.aod, s.angstrom), s.ssa, s.g);
-  const air = clear.map((v, i) => s.surface[i] + (v - s.surface[i]) * lit);
+  const air = withAerosol(s.surface, tau, mu, spectralDepth(s.aod, s.angstrom), s.ssa, s.g);
   return {
     surface: s.surface,
     atmosphere: air,
