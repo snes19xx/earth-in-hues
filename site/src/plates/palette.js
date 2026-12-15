@@ -30,6 +30,24 @@ function centre(col, row) {
   return [W / 2 + col * W + (row % 2) * (W / 2), R + row * ROW];
 }
 
+/**
+ * The honeycomb alone, unlabelled and inert, for a page background: a lattice `rows` deep
+ * with the palette band starting at `bandRow`.
+ */
+export function honeycomb(palette, className, { rows = LATTICE.rows, bandRow = BAND.row } = {}) {
+  const height = R * 2 + (rows - 1) * ROW;
+  const board = svg("svg", { viewBox: `0 0 ${LATTICE.width} ${height}`, class: className, "aria-hidden": "true", preserveAspectRatio: "xMidYMid slice" });
+  const lattice = svg("g", { class: "lattice" }, board);
+  for (let row = 0; row < rows; row++) {
+    for (let col = -1; col < LATTICE.cols; col++) svg("polygon", { points: hexPoints(...centre(col, row), R) }, lattice);
+  }
+  palette.forEach((entry, i) => {
+    const [x, y] = centre(BAND.col + (i % BAND.perRow), bandRow + Math.floor(i / BAND.perRow));
+    svg("polygon", { points: hexPoints(x, y, R), fill: entry.hex }, board);
+  });
+  return board;
+}
+
 function inkFor(hex) {
   const [r, g, b] = rgbOf(hex).map((v) => v / 255);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? "#151516" : "#f2eee6";

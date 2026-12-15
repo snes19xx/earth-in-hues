@@ -7,7 +7,7 @@ export const WORLD_LABELS = {
   ice: "Ice", grass: "Grass", farm: "Farm", city: "City",
 };
 export const WORLD_OPTIONS = { ...WORLD_LABELS };
-export const VIEW_OPTIONS = { surface: "surface", atmosphere: "+ air", space: "+ clouds" };
+export const VIEW_OPTIONS = { surface: "surface", atmosphere: "+ atmosphere", space: "+ clouds" };
 export const MONTH_OPTIONS = Object.fromEntries(MONTHS.map((m, i) => [i, m]));
 
 export function levelOptions(worlds, world) {

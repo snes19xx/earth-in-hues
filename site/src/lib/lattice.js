@@ -32,9 +32,10 @@ export function netLattice(projection) {
 /** Line segments of the lattice across a box, as SVG path data. */
 export function latticePath({ s, h, x, y }, [bx0, by0, bx1, by1]) {
   const parts = [];
-  for (let row = Math.floor((by0 - y) / h); row <= Math.ceil((by1 - y) / h); row++) {
+  // rows strictly inside the box; rows on or past its edges ran across the page as stray rules
+  for (let row = Math.ceil((by0 - y) / h); row <= Math.floor((by1 - y) / h); row++) {
     const yy = y + row * h;
-    parts.push(`M${bx0},${yy}H${bx1}`);
+    if (yy - by0 > 1 && by1 - yy > 1) parts.push(`M${bx0},${yy}H${bx1}`);
   }
   // lines at +-60 degrees through every vertex: x = x0 + k s +- (y - y0) / sqrt 3
   const span = (by1 - by0) / SQRT3;

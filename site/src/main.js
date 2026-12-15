@@ -6,8 +6,9 @@ import { mountNet } from "./plates/net.js";
 import { mountOcean } from "./plates/ocean.js";
 import { mountPalette } from "./plates/palette.js";
 import { mountCharts } from "./plates/charts.js";
+import { mountCategoryMap } from "./plates/categorymap.js";
 
-const PLATES = [mountPalette, mountCharts, mountDisks, mountMonths, mountNet, mountOcean];
+const PLATES = [mountPalette, mountCharts, mountDisks, mountMonths, mountNet, mountOcean, mountCategoryMap];
 
 function notice(parent, error) {
   const p = document.createElement("p");

@@ -8,6 +8,7 @@ const SIDES = { 10: "Africa", 100: "Asia", "-75": "Americas", "-160": "Pacific" 
 
 export async function mountDisks(parent) {
   const el = section(parent, "plate disks-plate");
+  element(el, "h2", "plate-title", "What if Earth were all…");
   const bar = element(el, "div", "controls");
   const grid = element(el, "div", "disks");
   element(el, "p", "caption", "Eight Earths, seen from the Sun’s side.");
