@@ -7,18 +7,26 @@
   "size": 1024,
   "definition": "+proj=peirce_q +shape=square +ellps=WGS84"
  },
- "gores": {
-  "size": [
-   2400,
-   1200
-  ],
-  "kind": "d3"
- },
  "airocean": {
   "size": [
    2000,
    945
   ],
   "kind": "d3"
+ },
+ "months": {
+  "size": [
+   2416,
+   978
+  ],
+  "kind": "d3",
+  "grid": {
+   "cols": 4,
+   "rows": 3,
+   "panelW": 580,
+   "panelH": 282,
+   "gapX": 24,
+   "gapY": 44
+  }
  }
 }

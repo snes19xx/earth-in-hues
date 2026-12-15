@@ -1,23 +1,34 @@
+import { geoEqualEarth } from "d3";
 import { geoAirocean } from "d3-geo-polygon";
-import { geoInterrupt, geoSinusoidalRaw } from "d3-geo-projection";
 import { encodeLookup } from "./codec.js";
 
 const OFF = [255, 255, 255, 255];
 // how far a pixel centre may land from its own round trip before it counts as off the map
 const ROUND_TRIP_PX = 0.7;
 
-// twelve 30-degree gores; gore i spans longitudes -180 + 30i to -150 + 30i
-export const GORE_LOBES = [
-  Array.from({ length: 12 }, (_, i) => [[-180 + 30 * i, 0], [-165 + 30 * i, 90], [-150 + 30 * i, 0]]),
-  Array.from({ length: 12 }, (_, i) => [[-180 + 30 * i, 0], [-165 + 30 * i, -90], [-150 + 30 * i, 0]]),
-];
-
-export function goreProjection(width, height) {
-  return geoInterrupt(geoSinusoidalRaw, GORE_LOBES).fitSize([width, height], { type: "Sphere" });
-}
-
 export function airoceanProjection(width, height) {
   return geoAirocean().fitSize([width, height], { type: "Sphere" });
+}
+
+export function equalEarthPanel(width, height) {
+  return geoEqualEarth().fitSize([width, height], { type: "Sphere" });
+}
+
+/** A cols x rows grid of identical maps with gaps; each cell is a panel followed by its gap. */
+export function buildGridLookup(make, { cols, rows, panelW, panelH, gapX, gapY }) {
+  const cellW = panelW + gapX, cellH = panelH + gapY;
+  const width = cols * cellW, height = rows * cellH;
+  const panel = buildLookup(make(panelW, panelH), panelW, panelH);
+  const data = new Uint8Array(width * height * 4).fill(255);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      for (let y = 0; y < panelH; y++) {
+        const src = 4 * y * panelW;
+        data.set(panel.data.subarray(src, src + 4 * panelW), 4 * ((r * cellH + y) * width + c * cellW));
+      }
+    }
+  }
+  return { width, height, data };
 }
 
 export function buildLookup(projection, width, height) {

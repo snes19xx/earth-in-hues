@@ -101,17 +101,25 @@ a { color: var(--navy); }
 .disk-label .hex { margin-left: 6px; }
 
 canvas.wide { width: min(1200px, 100%); }
+.months-frame { position: relative; width: min(1200px, 100%); }
+.months-frame canvas { width: 100%; }
+.months-frame { padding-top: 22px; width: min(1200px, 100%); }
+.months-inner { position: relative; }
+.month-label { position: absolute; transform: translate(-50%, -100%); font-size: 13px; color: var(--slate); }
+
+/* the net: face edges in ink, the same lattice faint behind, an icosahedron beside it */
+.net-frame { position: relative; width: min(1200px, 100%); }
+.net-frame canvas { width: 100%; position: relative; z-index: 1; }
+.net-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.net-lines .lattice { fill: none; stroke: #e6e2da; stroke-width: 1.2; }
+.net-lines .faces, .net-lines .outline { fill: none; stroke: #151516; stroke-width: 1.4; }
+.net-lines.behind { z-index: 0; }
+.net-lines.over { z-index: 2; }
+.icosahedron { position: absolute; right: 2%; bottom: 8%; z-index: 2; }
+.icosahedron line { stroke: #151516; stroke-width: 1.4; }
+.icosahedron line.back { stroke-dasharray: 2 3; stroke-width: 1; }
 canvas.square { width: min(640px, 100%); }
 
-.gore-months {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  width: min(1200px, 100%);
-  text-align: center;
-  font-size: 13px;
-  color: var(--slate);
-  margin-top: 4px;
-}
 
 /* masthead, top left over the lattice, in Jost (a free Futura-style face) */
 .palette-plate { padding-top: 48px; }

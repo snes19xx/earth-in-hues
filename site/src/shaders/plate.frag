@@ -26,7 +26,7 @@ uniform int u_view;    // 0 surface, 1 surface and air, 2 surface, air and cloud
 uniform bool u_today;
 uniform bool u_flatDem;
 uniform bool u_clean;
-uniform bool u_goreMonths;
+uniform ivec2 u_panels;   // grid of month panels, (0, 0) for a single map
 uniform bool u_ghost;
 uniform bool u_linearOut;
 uniform vec3 u_type;   // Angstrom, SSA, g for a borrowed world
@@ -115,7 +115,7 @@ void main() {
   if (u_mode == 1) {
     vec2 xy = vec2(v_uv.x * 2.0 - 1.0, 1.0 - v_uv.y * 2.0);
     float rho = length(xy);
-    if (rho > 1.0) { outColor = finish(u_paper); return; }
+    if (rho > 1.0) { outColor = vec4(0.0); return; }
     float c = asin(rho);
     float phi0 = u_centre.y;
     lat = degrees(asin(cos(c) * sin(phi0) + (rho > 0.0 ? xy.y * sin(c) * cos(phi0) / rho : 0.0)));
@@ -127,13 +127,17 @@ void main() {
     vec4 t = texelFetch(u_lookup, ivec2(v_uv * vec2(size)), 0);
     if (u_mode == 3) { outColor = t; return; }
     int lonCode = byteAt(t.r) * 256 + byteAt(t.g);
-    if (lonCode == 65535) { outColor = finish(u_paper); return; }
+    if (lonCode == 65535) { outColor = vec4(0.0); return; }
     int latCode = byteAt(t.b) * 256 + byteAt(t.a);
     lon = float(lonCode) / 65534.0 * 360.0 - 180.0;
     lat = float(latCode) / 65534.0 * 180.0 - 90.0;
   }
 
-  int month = u_goreMonths ? clamp(int(floor((lon + 180.0) / 30.0)), 0, 11) : u_month;
+  int month = u_month;
+  if (u_panels.x > 0) {
+    ivec2 cell = ivec2(v_uv * vec2(u_panels));
+    month = clamp(cell.y * u_panels.x + cell.x, 0, 11);
+  }
   vec2 uv = vec2((lon + 180.0) / 360.0, (90.0 - lat) / 180.0);
   vec3 surface = srgbToLinear(texture(u_surface, vec3(uv, float(month))).rgb);
   if (u_view == 0) { outColor = finish(surface); return; }

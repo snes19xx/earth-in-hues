@@ -121,7 +121,8 @@ export function createPlate(canvas) {
       gl.uniform1i(loc("u_today"), state.world === "today" ? 1 : 0);
       gl.uniform1i(loc("u_flatDem"), state.world === "ocean" && state.level !== "paint" ? 1 : 0);
       gl.uniform1i(loc("u_clean"), state.type ? 0 : 1);
-      gl.uniform1i(loc("u_goreMonths"), state.goreMonths ? 1 : 0);
+      const [cols, rows] = state.panels ?? [0, 0];
+      gl.uniform2i(loc("u_panels"), cols, rows);
       gl.uniform1i(loc("u_ghost"), state.ghost ? 1 : 0);
       gl.uniform1i(loc("u_linearOut"), 0);
       const t = state.type ?? { angstrom: 1, ssa: 1, g: 0.7 };

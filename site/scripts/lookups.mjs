@@ -3,11 +3,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { geoPath } from "d3";
 import { PNG } from "pngjs";
-import { airoceanProjection, buildLookup, goreProjection } from "../src/lib/projections.js";
+import { airoceanProjection, buildGridLookup, buildLookup, equalEarthPanel } from "../src/lib/projections.js";
 
 const folder = join(import.meta.dirname, "..", "public", "data", "lookups");
-const WIDTH = { gores: 2400, airocean: 2000 };
-const MAKERS = { gores: goreProjection, airocean: airoceanProjection };
+const WIDTH = { airocean: 2000 };
+const MAKERS = { airocean: airoceanProjection };
 
 // height from the projection's own aspect, so fitSize leaves no empty margin
 function naturalHeight(make, width) {
@@ -29,5 +29,15 @@ for (const [name, make] of Object.entries(MAKERS)) {
   meta[name] = { size: [width, height], kind: "d3" };
   console.log(`${name}: ${width}x${height} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
+
+// twelve Equal Earth panels, four across, one per month
+const panelW = 580;
+const grid = { cols: 4, rows: 3, panelW, panelH: naturalHeight(equalEarthPanel, panelW), gapX: 24, gapY: 44 };
+const months = buildGridLookup(equalEarthPanel, grid);
+const png = new PNG({ width: months.width, height: months.height });
+png.data = Buffer.from(months.data);
+writeFileSync(join(folder, "months.png"), PNG.sync.write(png));
+meta.months = { size: [months.width, months.height], kind: "d3", grid };
+console.log(`months: ${months.width}x${months.height}`);
 
 writeFileSync(metaPath, JSON.stringify(meta, null, 1));
