@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "NCM Book";
+  src: url("/fonts/newcm10-book.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Lora Italic";
+  src: url("/fonts/lora-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "CMU Typewriter";
+  src: url("/fonts/cmuntt.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  --paper: #fdfbf7;
+  --ink: #151516;
+  --slate: #5a6477;
+  --accent: #990000;
+  --navy: #1e3765;
+  --rule: #ddd6ca;
+  --serif: "NCM Book";
+  --italic: "Lora Italic";
+  --mono: "CMU Typewriter";
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 17px/1.5 var(--serif); }
+
+em, i, .caption, figcaption { font-family: var(--italic); font-style: italic; }
+code, .hex { font-family: var(--mono); color: var(--slate); font-size: 0.82em; }
+
+.plate {
+  position: relative;
+  padding: 72px 40px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  position: absolute;
+  right: 36px;
+  top: 40px;
+  writing-mode: vertical-rl;
+  font-size: 84px;
+  line-height: 0.95;
+  color: var(--accent);
+  margin: 0;
+  font-weight: normal;
+}
+
+.caption { color: var(--slate); font-size: 15px; text-align: center; margin-top: 10px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.controls button {
+  font: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--slate);
+  padding: 2px 3px;
+  cursor: pointer;
+}
+.controls button.on { color: var(--ink); border-bottom-color: var(--accent); }
+.controls button:disabled { color: var(--rule); cursor: not-allowed; }
+
+.notice { color: var(--accent); font-size: 15px; }
+
+canvas { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--navy); }

@@ -23,3 +23,6 @@ __pycache__/
 .venv/
 
 .DS_Store
+
+site/node_modules/
+site/dist/
