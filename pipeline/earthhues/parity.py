@@ -20,8 +20,8 @@ def sample(surface, dem, lat, month, cloud, aod, kind) -> dict:
     tau_a = spectral_depth(np.array([[aod]]), t["angstrom"])
     lit = daylight(np.array([lat]), month)[None, :, None]
     clear = top_of_atmosphere_with_aerosol(s, tau, mu, tau_a, t["ssa"], t["g"])
-    atmosphere = clear * lit
-    space = add_clouds(clear, np.array([[[cloud]]]), cloud_albedo()) * lit
+    atmosphere = s + (clear - s) * lit
+    space = s + (add_clouds(clear, np.array([[[cloud]]]), cloud_albedo()) - s) * lit
     return {
         "surface": [float(v) for v in surface],
         "dem": float(dem),

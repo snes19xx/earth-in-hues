@@ -69,7 +69,7 @@ float cosSolarZenith(float lat, int month) {
   return clamp(noonCos(lat, month), MIN_COS_ZENITH, 1.0);
 }
 
-// 1 where the noon sun is up, 0 in polar night, a smooth twilight between
+// 1 where the noon sun is up, 0 in polar night (bare surface shows), a smooth twilight between
 float daylight(float lat, int month) {
   return smoothstep(TWILIGHT_COS.x, TWILIGHT_COS.y, noonCos(lat, month));
 }
@@ -121,7 +121,7 @@ void direct() {
   float lit = daylight(b.x, month);
   vec3 atm = withAerosol(a.rgb, opticalDepth(a.w), mu, 1.0, spectralDepth(b.w, c.x), c.y, c.z);
   vec3 space = b.z * u_cloudAlbedo + (1.0 - b.z) * atm;
-  outColor = vec4((u_view == 1 ? atm : space) * lit, 1.0);
+  outColor = vec4(mix(a.rgb, u_view == 1 ? atm : space, lit), 1.0);
 }
 
 void main() {
@@ -182,7 +182,7 @@ void main() {
   }
 
   vec3 atm = withAerosol(surface, opticalDepth(dem), mu, muv, spectralDepth(tau550, type.x), type.y, type.z);
-  vec3 colour = (u_view == 1 ? atm : cloud * u_cloudAlbedo + (1.0 - cloud) * atm) * daylight(lat, month);
+  vec3 colour = mix(surface, u_view == 1 ? atm : cloud * u_cloudAlbedo + (1.0 - cloud) * atm, daylight(lat, month));
 
   if (u_ghost) {
     vec2 step = 1.0 / vec2(textureSize(u_elevation, 0));

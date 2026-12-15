@@ -39,7 +39,7 @@ def cos_solar_zenith(latitudes: np.ndarray, month_index: int) -> np.ndarray:
 
 
 def daylight(latitudes: np.ndarray, month_index: int) -> np.ndarray:
-    """1 where the noon sun is up, 0 in polar night, a smooth twilight between."""
+    """1 where the noon sun is up, 0 in polar night, a smooth twilight between; weights air and clouds against the bare surface."""
     c = np.cos(np.radians(np.asarray(latitudes) - solar_declination(month_index)))
     t = np.clip((c - TWILIGHT_COS[0]) / (TWILIGHT_COS[1] - TWILIGHT_COS[0]), 0.0, 1.0)
     return t * t * (3 - 2 * t)

@@ -87,7 +87,7 @@ export function pixel(s) {
   const clear = withAerosol(s.surface, tau, mu, spectralDepth(s.aod, s.angstrom), s.ssa, s.g);
   return {
     surface: s.surface,
-    atmosphere: clear.map((v) => v * lit),
-    space: addClouds(clear, s.cloud).map((v) => v * lit),
+    atmosphere: clear.map((v, i) => s.surface[i] + (v - s.surface[i]) * lit),
+    space: addClouds(clear, s.cloud).map((v, i) => s.surface[i] + (v - s.surface[i]) * lit),
   };
 }

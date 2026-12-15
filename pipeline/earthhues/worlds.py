@@ -85,8 +85,8 @@ def _with_aerosol(surface, dem, lats, month_index, clouds, tau550, angstrom, ssa
     atmosphere = top_of_atmosphere_with_aerosol(surface, tau, mu, tau_a, ssa, g)
     return {
         "surface": surface,
-        "atmosphere": atmosphere * lit,
-        "space": add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)) * lit,
+        "atmosphere": surface + (atmosphere - surface) * lit,
+        "space": surface + (add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)) - surface) * lit,
     }
 
 
