@@ -3,8 +3,11 @@
 import numpy as np
 
 BAND_DEG = 2.0
-# summed cos weight; about 50 equatorial pixels at 0.1 degree
-MIN_BAND_WEIGHT = 50.0
+# summed cos weight; about 100 equatorial pixels at 0.1 degree. At 50, a few dozen dark
+# rock pixels near 82N owned their bands and set the desert's colour for the whole Arctic
+MIN_BAND_WEIGHT = 100.0
+# latitude smoothing of borrowed tables, so neighbouring bands blend instead of stepping
+SMOOTH_SIGMA_DEG = 3.0
 MAX_FILL_DISTANCE_DEG = 10.0
 
 OWN, NEAREST, MIRROR, FAR = 0, 1, 2, 3
@@ -96,3 +99,20 @@ def fill_bands(means, weight, band_deg: float = BAND_DEG):
             filled[m, b], codes[m, b] = means[other, source], FAR
 
     return filled, codes
+
+
+def smooth_bands(table, weight, band_deg: float = BAND_DEG, sigma_deg: float = SMOOTH_SIGMA_DEG):
+    """Gaussian smoothing of a filled (months, nb, C) table across latitude, month by month.
+
+    Each band counts by its pixel weight, at least MIN_BAND_WEIGHT, so filled bands (weight 0)
+    take on their neighbours' colour while well-sampled bands keep theirs.
+    """
+    table = np.asarray(table, dtype=np.float64)
+    nb = table.shape[1]
+    offsets = (np.arange(nb)[:, None] - np.arange(nb)[None, :]) * band_deg
+    kernel = np.exp(-0.5 * (offsets / sigma_deg) ** 2)
+    out = np.empty_like(table)
+    for m in range(table.shape[0]):
+        w = kernel * np.maximum(np.asarray(weight)[m], MIN_BAND_WEIGHT)[None, :]
+        out[m] = (w @ table[m]) / w.sum(axis=1)[:, None]
+    return out

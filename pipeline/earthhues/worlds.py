@@ -13,7 +13,7 @@ from .color import rgb_to_hex
 from .colorspace import linear_to_srgb
 from .extract import read_month
 from .masks import build_masks
-from .scenarios import band_index, band_means, fill_bands
+from .scenarios import band_index, band_means, fill_bands, smooth_bands
 from .seaice import ice_climatology, with_sea_ice
 from .sources import MONTHS, Sources
 from .space import add_clouds, surface_reflectance, views_from_surface
@@ -220,8 +220,9 @@ def build_inputs(sources: Sources, cloud_dir, aod_dir, ice_dir, cache_dir, verbo
     out = {k: {} for k in ("surface", "contrast", "cloud", "aod", "codes")}
     for w in names:
         wsum = np.stack(weight[w])
-        out["surface"][w], out["codes"][w] = fill_bands(np.stack(surf[w]), wsum)
-        out["contrast"][w] = fill_bands(np.stack(contrast[w])[..., None], wsum)[0][..., 0]
+        filled, out["codes"][w] = fill_bands(np.stack(surf[w]), wsum)
+        out["surface"][w] = smooth_bands(filled, wsum)
+        out["contrast"][w] = smooth_bands(fill_bands(np.stack(contrast[w])[..., None], wsum)[0], wsum)[..., 0]
         out["cloud"][w] = fill_bands(np.stack(cloud[w]), wsum)[0][..., 0]
         out["aod"][w] = fill_bands(np.stack(aero[w]), wsum)[0][..., 0]
 
