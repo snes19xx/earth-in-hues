@@ -2,16 +2,16 @@ import { easeCubicOut } from "d3";
 import { pigmentFilter, stripeStroke } from "./brush.js";
 import { figure } from "./frame.js";
 
-const W = 860, LEFT = 96, RIGHT = 10, TOP = 4;
+const W = 720, LEFT = 104, RIGHT = 10, TOP = 4;
 const PAINT_MS = 1100, STAGGER_MS = 90;
 
 /** One painted stroke per surface, shading from January to December; totals below a dashed rule. */
 export function stripesChart(parent, stripes, height) {
-  const pitch = (height - TOP * 2) / stripes.length, width = pitch * 0.78;
+  const pitch = (height - TOP * 2) / stripes.length, width = pitch * 0.92;
   const { fig, svg } = figure(parent, { title: "Earth’s colour stripes", subtitle: "January to December", width: W, height });
   const defs = svg.append("defs");
   // June's edges, with far less erosion: a stripe's colour is data, so the pigment must stay dense
-  pigmentFilter(defs, "stripe-pigment", { grainAmount: 0.12, blotchAmount: 0.08, roughness: 3.5 });
+  pigmentFilter(defs, "stripe-pigment", { grainAmount: 0.06, blotchAmount: 0.04, roughness: 1.6, edgeFrequency: 0.02 });
   const x0 = LEFT, x1 = W - RIGHT;
 
   const reveals = stripes.map((s, i) => {

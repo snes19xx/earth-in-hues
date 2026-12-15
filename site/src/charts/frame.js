@@ -28,7 +28,7 @@ export function figure(parent, { title, subtitle, width, height }) {
 export function styleAxis(g) {
   g.selectAll(".domain").attr("stroke", SLATE);
   g.selectAll(".tick line").attr("stroke", SLATE);
-  g.selectAll(".tick text").attr("fill", SLATE).attr("font-size", 12);
+  g.selectAll(".tick text").attr("fill", SLATE).attr("font-size", 13);
   return g;
 }
 

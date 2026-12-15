@@ -4,17 +4,18 @@ import { strokeOutlines } from "../vendor/june/pen/ribbon.js";
 // June's pigment defaults (engine/looks/passes.js): wandering edges, blotchy coverage, paper specks
 const PIGMENT = { roughness: 4, edgeFrequency: 0.035, grainFrequency: 0.75, grainAmount: 0.55, blotchFrequency: 0.012, blotchAmount: 0.35, seed: 4 };
 
-// a quick bite in, a short lift out, a slight swell: ends taper, but January and December stay readable
+// blunt ends: the brush lands and lifts at most of its width, so the tips are ragged, not pointed
 const STRIPE_PROFILE = (t) => {
   const s = (v) => { const c = Math.min(1, Math.max(0, v)); return c * c * (3 - 2 * c); };
-  return s(t / 0.03) * s((1 - t) / 0.06) * (0.9 + 0.14 * Math.sin(Math.PI * t));
+  return (0.62 + 0.38 * s(t / 0.04)) * (0.7 + 0.3 * s((1 - t) / 0.05)) * (0.92 + 0.12 * Math.sin(Math.PI * t));
 };
 
 /** Outline polygons (one per pass) for a horizontal painted stroke, as SVG path data. */
 export function stripeStroke(x0, x1, y, width, key) {
+  // one loaded pass: long, lazy waves in the spine and width, so neighbouring strokes leave thin, wavering gaps
   const style = {
     width, profile: STRIPE_PROFILE, spacing: 2.5, smooth: "catmull",
-    wobble: width * 0.07, wobbleScale: 120, widthNoise: 0.22, widthNoiseScale: 55, octaves: 4, passes: 2, passSpread: 0.8,
+    wobble: width * 0.16, wobbleScale: 170, widthNoise: 0.22, widthNoiseScale: 70, octaves: 3, passes: 1,
   };
   return strokeOutlines([[x0, y], [x1, y]], style, key).map(
     (poly) => `M${poly.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join("L")}Z`,
@@ -36,3 +37,4 @@ export function pigmentFilter(defs, id, opts = {}) {
     `<feColorMatrix in="specks" type="matrix" values="${erode(o.grainAmount)}" result="speckA"/>` +
     `<feComposite in="mottled" in2="speckA" operator="in"/></filter>`);
 }
+

@@ -3,10 +3,11 @@ import { figure, styleAxis } from "./frame.js";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const W = 860;
+const W = 720;
 const M = { top: 24, right: 140, bottom: 32, left: 42 };
-const DRAW_MS = 1800, STAGGER_MS = 80, ROW_H = 19;
-const STEPS = 5;
+const DRAW_MS = 1800, STAGGER_MS = 80, ROW_H = 21;
+// a major step of about a tenth of the range: twice the square cells, so the chart stands taller
+const STEPS = 10;
 
 // square grid: one month across equals one major step up, halves both ways for the minor grid
 function layout(series) {
@@ -49,7 +50,8 @@ export function driftChart(parent, series) {
     g.append("line").attr("x1", x(i)).attr("x2", x(i)).attr("y1", M.top).attr("y2", bottom).attr("stroke", "#ddd6ca");
   }
   styleAxis(svg.append("g").attr("transform", `translate(0,${bottom})`).call(axisBottom(x).tickFormat((i) => MONTHS[i]).tickSize(4)));
-  styleAxis(svg.append("g").attr("transform", `translate(${M.left},0)`).call(axisLeft(y).tickValues(Array.from({ length: top / major + 1 }, (_, k) => k * major)).tickSize(4)));
+  // label every other major line so the axis stays readable
+  styleAxis(svg.append("g").attr("transform", `translate(${M.left},0)`).call(axisLeft(y).tickValues(Array.from({ length: top / major + 1 }, (_, k) => k * major).filter((_, k) => k % 2 === 0)).tickSize(4)));
   svg.append("text").attr("class", "unit").attr("x", M.left).attr("y", M.top - 10).text("distance in sRGB (0–255)");
 
   const path = line().x((_, i) => x(i)).y((v) => y(v)).curve(curveCatmullRom.alpha(0.5));
