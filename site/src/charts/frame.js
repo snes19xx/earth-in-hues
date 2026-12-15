@@ -1,4 +1,6 @@
 import { select } from "d3";
+// d3 is marked side-effect free, so the build drops selection.transition unless imported directly
+import "d3-transition";
 
 export const INK = "#151516";
 export const SLATE = "#5a6477";

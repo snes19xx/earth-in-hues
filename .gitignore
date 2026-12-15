@@ -29,3 +29,6 @@ __pycache__/
 
 site/node_modules/
 site/dist/
+# built from the old root page by npm run archive
+site/public/archive/
+site/dist/
