@@ -180,8 +180,9 @@ canvas.square { width: min(640px, 100%); }
 .chart svg text { font-family: var(--serif); fill: var(--ink); }
 .chart .unit { font-family: var(--italic); font-style: italic; font-size: 12px; fill: var(--slate); }
 .chart .end-label { font-size: 12px; }
-.chart .row-label { font-size: 13px; fill: var(--slate); }
+.chart .row-label { font-size: 12px; fill: var(--slate); }
 .chart .row-label.total { fill: var(--ink); }
 .chart-note { font-family: var(--italic); font-style: italic; font-size: 12px; color: var(--slate); margin: 6px 0 0; }
-.chart-row { display: flex; flex-wrap: wrap; gap: 56px; justify-content: center; align-items: flex-start; }
+.chart-row { display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; align-items: flex-start; }
+.chart-row .chart { flex: 0 1 640px; min-width: 0; }
 .chart .value-label { font-size: 12px; fill: var(--slate); }

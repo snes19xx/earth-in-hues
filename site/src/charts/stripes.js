@@ -1,7 +1,7 @@
 import { easeCubicOut } from "d3";
 import { figure } from "./frame.js";
 
-const W = 1100, ROW = 36, GAP = 8, LEFT = 120, RIGHT = 10, TOP = 6;
+const W = 640, ROW = 22, GAP = 6, LEFT = 96, RIGHT = 4, TOP = 6;
 const GROW_MS = 1200, STAGGER_MS = 80;
 
 /** One bar per surface, shading from January to December; totals below a dashed rule. */
@@ -21,9 +21,9 @@ export function stripesChart(parent, stripes) {
       svg.append("line").attr("x1", LEFT - 20).attr("x2", W - RIGHT).attr("y1", y - GAP / 2).attr("y2", y - GAP / 2)
         .attr("stroke", "#c9c3b8").attr("stroke-dasharray", "4 4");
     }
-    svg.append("text").attr("class", s.total ? "row-label total" : "row-label").attr("x", LEFT - 14).attr("y", y + ROW / 2 + 4)
+    svg.append("text").attr("class", s.total ? "row-label total" : "row-label").attr("x", LEFT - 12).attr("y", y + ROW / 2 + 4)
       .attr("text-anchor", "end").text(s.name);
-    return svg.append("rect").attr("x", LEFT).attr("y", y).attr("height", ROW).attr("rx", 4).attr("width", barW).attr("fill", `url(#${id})`);
+    return svg.append("rect").attr("x", LEFT).attr("y", y).attr("height", ROW).attr("rx", 3).attr("width", barW).attr("fill", `url(#${id})`);
   });
 
   // bars grow in from the left, one after another, once the figure is on screen

@@ -3,8 +3,8 @@ import { figure, gridLines, styleAxis } from "./frame.js";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const W = 1100, H = 400;
-const M = { top: 24, right: 170, bottom: 32, left: 44 };
+const W = 640, H = 420;
+const M = { top: 24, right: 128, bottom: 32, left: 40 };
 const DRAW_MS = 1800, STAGGER_MS = 80, ROW_H = 19;
 
 export function driftChart(parent, series) {
@@ -42,7 +42,7 @@ export function driftChart(parent, series) {
   });
 
   // legend, in its own column to the right of the plot
-  const lx = W - M.right + 18;
+  const lx = W - M.right + 14;
   series.forEach((s, i) => {
     const ly = M.top + 6 + i * ROW_H;
     svg.append("line").attr("x1", lx).attr("x2", lx + 16).attr("y1", ly).attr("y2", ly).attr("stroke", s.hex).attr("stroke-width", 1.8);
