@@ -115,8 +115,9 @@ def world_views(inputs: WorldInputs, world: str, month_index: int, level: str, o
         entry = inputs.climate.get(world, {})
         if not entry.get("available"):
             return None
-        profile = np.asarray(entry["cloud_fraction_by_lat"], dtype=np.float64)
-        clouds = np.repeat(np.interp(lats, profile[:, 0], profile[:, 1])[:, None], width, axis=1)
+        # delta method: today's observed clouds scaled by the model's world-over-control ratio
+        ratio = np.asarray(entry["cloud_ratio"], dtype=np.float64)[month_index]
+        clouds = np.clip(clouds_obs * ratio[band_index(lats)][:, None], 0.0, 1.0)
     else:
         clouds = zonal(inputs.cloud_tables[world][month_index], lats, width)
 

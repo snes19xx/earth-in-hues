@@ -61,10 +61,12 @@ export function todayCloudZonal(bands) {
 
 /**
  * Per (band, month) RGBA float texels for one world, south to north: its cloud fraction,
- * its AOD, and today's cloud fraction (so the shader can rescale today's cloud pattern).
+ * its AOD, today's cloud fraction (so the shader can rescale today's cloud pattern), and the
+ * simulated cloud ratio for the climate level (1 where there's no simulation).
  */
 export function zonalTexels(tables, world, todayZonal) {
   const bands = tables.bands;
+  const ratio = tables.climate_ratio?.[world];
   const out = new Float32Array(bands * 12 * 4);
   for (let m = 0; m < 12; m++) {
     for (let b = 0; b < bands; b++) {
@@ -72,6 +74,7 @@ export function zonalTexels(tables, world, todayZonal) {
       out[k] = tables.clouds[world][m][b];
       out[k + 1] = tables.aod[world][m][b];
       out[k + 2] = todayZonal[m * bands + b];
+      out[k + 3] = ratio ? ratio[m][b] : 1;
     }
   }
   return { data: out, width: bands, height: 12 };

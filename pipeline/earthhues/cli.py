@@ -15,7 +15,8 @@ from .export import write_all
 from .hexgrid import write_hexgrid
 from .lookups import write_lookups
 from .palette import write_palette
-from .worlds import build_inputs
+from .simulate import build_climate_levels
+from .worlds import CLIMATE_FILE, build_inputs
 
 
 def write_json(path: Path, payload) -> None:
@@ -94,6 +95,12 @@ def cmd_hexgrid(args) -> None:
     print(f"wrote {count} hexagons to {args.web}")
 
 
+def cmd_climate(args) -> None:
+    levels = build_climate_levels(args.sims)
+    CLIMATE_FILE.write_text(json.dumps(levels, indent=1))
+    print(f"wrote {CLIMATE_FILE}: {[w for w, v in levels.items() if v['available']]} available")
+
+
 def cmd_palette(args) -> None:
     print(f"wrote {write_palette(Path(args.out) / 'earth_hues.json', args.web)}")
 
@@ -147,6 +154,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     hexgrid = subcommands.add_parser("hexgrid", parents=[common], help="mean colour per H3 hexagon")
     hexgrid.set_defaults(func=cmd_hexgrid)
+
+    climate = subcommands.add_parser("climate", parents=[common], help="climate level from finished ExoPlaSim runs")
+    climate.add_argument("--sims", default="raw/exoplasim/out", help="folder of <world>.npz climatologies")
+    climate.set_defaults(func=cmd_climate)
 
     palette = subcommands.add_parser("palette", parents=[common], help="observed colour of each category")
     palette.set_defaults(func=cmd_palette)

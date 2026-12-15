@@ -116,7 +116,7 @@ export function createPlate(canvas) {
       gl.viewport(0, 0, plate.width, plate.height);
       gl.uniform1i(loc("u_mode"), MODES[state.mode]);
       gl.uniform1i(loc("u_month"), state.month ?? 0);
-      gl.uniform1i(loc("u_level"), state.level === "paint" ? 0 : 1);
+      gl.uniform1i(loc("u_level"), { paint: 0, coupled: 1, climate: 2 }[state.level ?? "coupled"]);
       gl.uniform1i(loc("u_view"), VIEWS[state.view ?? "space"]);
       gl.uniform1i(loc("u_today"), state.world === "today" ? 1 : 0);
       gl.uniform1i(loc("u_flatDem"), state.world === "ocean" && state.level !== "paint" ? 1 : 0);

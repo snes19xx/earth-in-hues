@@ -21,7 +21,7 @@ uniform sampler2D u_types;        // today's Angstrom, SSA, g packed in RGB
 uniform sampler2D u_zonal;        // world cloud fraction and AOD per (band, month)
 uniform sampler2D u_direct;       // test samples, three rows of RGBA32F
 uniform int u_month;
-uniform int u_level;   // 0 paint, 1 coupled
+uniform int u_level;   // 0 paint, 1 coupled, 2 climate
 uniform int u_view;    // 0 surface, 1 surface and air, 2 surface, air and clouds
 uniform bool u_today;
 uniform bool u_flatDem;
@@ -176,7 +176,8 @@ void main() {
     vec4 z = texelFetch(u_zonal, ivec2(band, month), 0);
     // the world's band cloud amount, drawn with today's cloud pattern rescaled to that mean
     float pattern = texture(u_clouds, vec3(uv, float(month))).r;
-    cloud = clamp(pattern * z.r / max(z.b, 0.02), 0.0, 1.0);
+    // climate: today's clouds times the simulated ratio; coupled: rescaled to the borrowed band mean
+    cloud = u_level == 2 ? clamp(pattern * z.a, 0.0, 1.0) : clamp(pattern * z.r / max(z.b, 0.02), 0.0, 1.0);
     tau550 = u_clean ? 0.0 : z.g;
     type = u_type;
   }
