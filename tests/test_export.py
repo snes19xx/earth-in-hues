@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from earthhues.export import downsample, encode_srgb8, pack_elevation, rgb_drift, unpack_elevation
+from earthhues.export import decode_unit, downsample, encode_srgb8, encode_unit, pack_elevation, rgb_drift, unpack_elevation
 
 
 def test_encode_clips_overbright():
@@ -39,3 +39,12 @@ def test_downsample_ignores_invalid_pixels():
     field = np.array([[[0.2, 0.9], [0.2, 0.2]]])
     valid = np.array([[True, False], [True, True]])
     assert downsample(field, lats, (1, 1), valid)[0, 0, 0] == pytest.approx(0.2)
+
+
+def test_unit_encoding_round_trips_within_a_step():
+    values = np.array([[0.0, 0.45, 0.9, 1.3]])
+    coded = encode_unit(values, 0.0, 1.0)
+    assert coded.dtype == np.uint8 and coded[0, -1] == 255
+    assert np.abs(decode_unit(coded, 0.0, 1.0) - np.clip(values, 0, 1)).max() <= 0.5 / 255 + 1e-12
+    ssa = np.array([[0.85, 0.98]])
+    assert np.abs(decode_unit(encode_unit(ssa, 0.8, 1.0), 0.8, 1.0) - ssa).max() <= 0.1 / 255 + 1e-12

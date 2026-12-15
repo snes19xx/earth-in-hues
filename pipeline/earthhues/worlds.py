@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .aerosols import AEROSOL_TYPES, CLASS_AEROSOL, WORLD_AEROSOL, aod_climatology, spectral_depth
-from .atmosphere import cos_solar_zenith, optical_depth, top_of_atmosphere_with_aerosol
+from .atmosphere import cos_solar_zenith, optical_depth, solar_declination, top_of_atmosphere_with_aerosol
 from .clouds import CLOUD_OPTICAL_THICKNESS, cloud_albedo, fill_gaps, monthly_climatology
 from .color import rgb_to_hex
 from .colorspace import linear_to_srgb
@@ -125,11 +125,27 @@ def world_views(inputs: WorldInputs, world: str, month_index: int, level: str, o
                          params["angstrom"], params["ssa"], params["g"])
 
 
-def summary(views: dict, weights: np.ndarray, valid: np.ndarray) -> dict:
-    """Area-weighted mean colour and visible albedo of the space view over valid pixels."""
+def daily_insolation(lats: np.ndarray, month_index: int) -> np.ndarray:
+    """Relative daily-mean top-of-atmosphere insolation per latitude, 0 in polar night."""
+    phi = np.radians(np.asarray(lats, dtype=np.float64))
+    delta = np.radians(solar_declination(month_index))
+    h0 = np.arccos(np.clip(-np.tan(phi) * np.tan(delta), -1.0, 1.0))
+    return np.maximum(h0 * np.sin(phi) * np.sin(delta) + np.cos(phi) * np.cos(delta) * np.sin(h0), 0.0)
+
+
+def summary(views: dict, weights: np.ndarray, valid: np.ndarray, insolation=None) -> dict:
+    """Area-weighted mean colour and visible albedo of the space view over valid pixels.
+
+    With insolation (per row), also the sunlight-weighted albedo the temperature uses.
+    """
     w = weights[valid]
     mean = np.array([np.average(views["space"][i][valid], weights=w) for i in range(3)])
-    return {"hex": rgb_to_hex(*(linear_to_srgb(mean) * 255)), "albedo": round(float(mean.mean()), 4)}
+    result = {"hex": rgb_to_hex(*(linear_to_srgb(mean) * 255)), "albedo": round(float(mean.mean()), 4)}
+    if insolation is not None:
+        sun = (weights * np.asarray(insolation)[:, None])[valid]
+        lit = np.mean([np.average(views["space"][i][valid], weights=sun) for i in range(3)])
+        result["albedo_sun"] = round(float(lit), 4)
+    return result
 
 
 def load_climate(path=CLIMATE_FILE) -> dict:

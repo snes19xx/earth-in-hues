@@ -5,7 +5,7 @@ from earthhues.atmosphere import cos_solar_zenith, optical_depth, top_of_atmosph
 from earthhues.clouds import cloud_albedo
 from earthhues.scenarios import band_count
 from earthhues.space import add_clouds, views_from_surface
-from earthhues.worlds import WORLDS, WorldInputs, implied_temperature, summary, world_dem, world_views
+from earthhues.worlds import WORLDS, WorldInputs, daily_insolation, implied_temperature, summary, world_dem, world_views
 
 LATS = np.arange(-89.0, 90.0, 2.0)
 LONS = np.arange(-179.0, 180.0, 2.0)
@@ -134,3 +134,17 @@ def test_summary_ignores_invalid_pixels():
 
 def test_implied_temperature_of_earth_albedo():
     assert implied_temperature(0.30) == pytest.approx(-18.6, abs=0.5)
+
+
+def test_daily_insolation_is_zero_in_polar_night():
+    sun = daily_insolation(np.array([85.0, 0.0, -85.0]), 11)
+    assert sun[0] == 0
+    assert sun[2] > sun[1] > 0
+
+
+def test_sunlit_albedo_ignores_polar_night():
+    views = {"space": np.full((3,) + SHAPE, 0.3)}
+    views["space"][:, LATS > 70, :] = 0.9
+    result = summary(views, WEIGHTS, np.ones(SHAPE, bool), daily_insolation(LATS, 11))
+    assert result["albedo"] > 0.3
+    assert result["albedo_sun"] == pytest.approx(0.3, abs=1e-9)
