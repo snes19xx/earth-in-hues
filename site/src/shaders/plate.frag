@@ -38,6 +38,7 @@ const vec3 BAND = vec3(0.645, 0.555, 0.469);
 const float SCALE_HEIGHT_M = 8500.0;
 const float AXIAL_TILT_DEG = 23.44;
 const float MIN_COS_ZENITH = 0.05;
+const vec2 TWILIGHT_COS = vec2(-0.05, 0.10);
 const float DOY[12] = float[12](15.0, 46.0, 74.0, 105.0, 135.0, 166.0, 196.0, 227.0, 258.0, 288.0, 319.0, 349.0);
 const int BANDS = 90;
 const float BAND_DEG = 2.0;
@@ -59,9 +60,23 @@ vec3 opticalDepth(float dem) {
   return rayleighDepth(BAND) * exp(-max(dem, 0.0) / SCALE_HEIGHT_M);
 }
 
-float cosSolarZenith(float lat, int month) {
+float noonCos(float lat, int month) {
   float decl = AXIAL_TILT_DEG * sin(radians(360.0 / 365.0 * (DOY[month] - 81.0)));
-  return clamp(cos(radians(lat - decl)), MIN_COS_ZENITH, 1.0);
+  return cos(radians(lat - decl));
+}
+
+float cosSolarZenith(float lat, int month) {
+  return clamp(noonCos(lat, month), MIN_COS_ZENITH, 1.0);
+}
+
+// 1 where the noon sun is up, 0 in polar night, a smooth twilight between
+float daylight(float lat, int month) {
+  return smoothstep(TWILIGHT_COS.x, TWILIGHT_COS.y, noonCos(lat, month));
+}
+
+// single scattering by a uniform layer of any depth; finite as the sun nears the horizon
+vec3 singleScattering(vec3 tau, float phase, float mu, float muv, float ssa) {
+  return ssa * phase / (4.0 * (mu + muv)) * (1.0 - exp(-tau * (1.0 / mu + 1.0 / muv)));
 }
 
 float henyeyGreenstein(float cosAngle, float g) {
@@ -70,11 +85,11 @@ float henyeyGreenstein(float cosAngle, float g) {
 
 // mu_v is 1 for a nadir view; the disks pass cos of the angle from the disk centre
 vec3 withAerosol(vec3 s, vec3 tau, float mu, float muv, vec3 tauA, float ssa, float g) {
-  vec3 path = tau * 0.75 * (1.0 + mu * mu) / (4.0 * mu * muv);
+  vec3 path = singleScattering(tau, 0.75 * (1.0 + mu * mu), mu, muv, 1.0);
   vec3 up = exp(-tau / (2.0 * muv));
   vec3 down = exp(-tau / (2.0 * mu));
   vec3 coupled = s / (1.0 - tau / (tau + 2.0) * s);
-  vec3 aerosolPath = ssa * tauA * henyeyGreenstein(-mu, g) / (4.0 * mu * muv);
+  vec3 aerosolPath = singleScattering(tauA, henyeyGreenstein(-mu, g), mu, muv, ssa);
   vec3 dimming = exp(-tauA * (1.0 - ssa * (1.0 + g) / 2.0) * (1.0 / mu + 1.0 / muv));
   return path + aerosolPath + up * down * coupled * dimming;
 }
@@ -101,10 +116,12 @@ void direct() {
   vec4 a = texelFetch(u_direct, ivec2(i, 0), 0);
   vec4 b = texelFetch(u_direct, ivec2(i, 1), 0);
   vec4 c = texelFetch(u_direct, ivec2(i, 2), 0);
-  float mu = cosSolarZenith(b.x, int(b.y + 0.5));
+  int month = int(b.y + 0.5);
+  float mu = cosSolarZenith(b.x, month);
+  float lit = daylight(b.x, month);
   vec3 atm = withAerosol(a.rgb, opticalDepth(a.w), mu, 1.0, spectralDepth(b.w, c.x), c.y, c.z);
   vec3 space = b.z * u_cloudAlbedo + (1.0 - b.z) * atm;
-  outColor = vec4(u_view == 1 ? atm : space, 1.0);
+  outColor = vec4((u_view == 1 ? atm : space) * lit, 1.0);
 }
 
 void main() {
@@ -165,7 +182,7 @@ void main() {
   }
 
   vec3 atm = withAerosol(surface, opticalDepth(dem), mu, muv, spectralDepth(tau550, type.x), type.y, type.z);
-  vec3 colour = u_view == 1 ? atm : cloud * u_cloudAlbedo + (1.0 - cloud) * atm;
+  vec3 colour = (u_view == 1 ? atm : cloud * u_cloudAlbedo + (1.0 - cloud) * atm) * daylight(lat, month);
 
   if (u_ghost) {
     vec2 step = 1.0 / vec2(textureSize(u_elevation, 0));

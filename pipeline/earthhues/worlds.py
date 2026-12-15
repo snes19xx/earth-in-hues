@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .aerosols import AEROSOL_TYPES, CLASS_AEROSOL, WORLD_AEROSOL, aod_climatology, spectral_depth
-from .atmosphere import cos_solar_zenith, optical_depth, solar_declination, top_of_atmosphere_with_aerosol
+from .atmosphere import cos_solar_zenith, daylight, optical_depth, solar_declination, top_of_atmosphere_with_aerosol
 from .clouds import CLOUD_OPTICAL_THICKNESS, cloud_albedo, fill_gaps, monthly_climatology
 from .color import rgb_to_hex
 from .colorspace import linear_to_srgb
@@ -81,11 +81,12 @@ def _with_aerosol(surface, dem, lats, month_index, clouds, tau550, angstrom, ssa
     tau = optical_depth(dem)
     mu = cos_solar_zenith(lats, month_index)[None, :, None]
     tau_a = spectral_depth(tau550, angstrom)
+    lit = daylight(lats, month_index)[None, :, None]
     atmosphere = top_of_atmosphere_with_aerosol(surface, tau, mu, tau_a, ssa, g)
     return {
         "surface": surface,
-        "atmosphere": atmosphere,
-        "space": add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)),
+        "atmosphere": atmosphere * lit,
+        "space": add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)) * lit,
     }
 
 

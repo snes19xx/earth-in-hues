@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from .aerosols import AEROSOL_TYPES, spectral_depth
-from .atmosphere import cos_solar_zenith, optical_depth, top_of_atmosphere_with_aerosol
+from .atmosphere import cos_solar_zenith, daylight, optical_depth, top_of_atmosphere_with_aerosol
 from .clouds import cloud_albedo
 from .space import add_clouds
 
@@ -18,8 +18,10 @@ def sample(surface, dem, lat, month, cloud, aod, kind) -> dict:
     tau = optical_depth(np.array([[dem]]))
     mu = cos_solar_zenith(np.array([lat]), month)[None, :, None]
     tau_a = spectral_depth(np.array([[aod]]), t["angstrom"])
-    atmosphere = top_of_atmosphere_with_aerosol(s, tau, mu, tau_a, t["ssa"], t["g"])
-    space = add_clouds(atmosphere, np.array([[[cloud]]]), cloud_albedo())
+    lit = daylight(np.array([lat]), month)[None, :, None]
+    clear = top_of_atmosphere_with_aerosol(s, tau, mu, tau_a, t["ssa"], t["g"])
+    atmosphere = clear * lit
+    space = add_clouds(clear, np.array([[[cloud]]]), cloud_albedo()) * lit
     return {
         "surface": [float(v) for v in surface],
         "dem": float(dem),
