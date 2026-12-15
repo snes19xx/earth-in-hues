@@ -1,13 +1,29 @@
 import { axisBottom, axisLeft, curveCatmullRom, easeLinear, line, scaleLinear, scalePoint } from "d3";
-import { figure, gridLines, styleAxis } from "./frame.js";
+import { figure, styleAxis } from "./frame.js";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const W = 640, H = 420;
-const M = { top: 24, right: 128, bottom: 32, left: 40 };
+const W = 860;
+const M = { top: 24, right: 140, bottom: 32, left: 42 };
 const DRAW_MS = 1800, STAGGER_MS = 80, ROW_H = 19;
+const STEPS = 5;
+
+// square grid: one month across equals one major step up, halves both ways for the minor grid
+function layout(series) {
+  const plotW = W - M.left - M.right, cell = plotW / 11;
+  const peak = Math.max(...series.flatMap((s) => s.values));
+  const ticks = scaleLinear().domain([0, peak]).nice(STEPS).ticks(STEPS);
+  const major = ticks[1] - ticks[0];
+  const top = Math.ceil(peak / major) * major;
+  return { major, top, H: M.top + (top / major) * cell + M.bottom };
+}
+
+/** Height of the drift chart for these series, so a neighbour can match it. */
+export const driftHeight = (series) => layout(series).H;
 
 export function driftChart(parent, series) {
+  const { major, top, H } = layout(series);
+
   const { fig, svg } = figure(parent, {
     title: "Seasonal colour drift from January",
     subtitle: "Euclidean RGB distance of each month’s mean colour from the January baseline",
@@ -15,18 +31,25 @@ export function driftChart(parent, series) {
     height: H,
   });
   const x = scalePoint().domain(MONTHS.map((_, i) => i)).range([M.left, W - M.right]);
-  const y = scaleLinear().domain([0, Math.max(...series.flatMap((s) => s.values)) * 1.06]).nice().range([H - M.bottom, M.top]);
+  const y = scaleLinear().domain([0, top]).range([H - M.bottom, M.top]);
+  const right = W - M.right, bottom = H - M.bottom;
 
-  // minor grid between the major values, then the majors, then one vertical line per month
-  const major = y.ticks(5);
-  const minor = y.ticks(25).filter((v) => !major.includes(v));
-  svg.append("g").selectAll("line").data(minor).join("line").attr("x1", M.left).attr("x2", W - M.right)
-    .attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).attr("stroke", "#ece7de").attr("stroke-width", 0.7);
-  gridLines(svg, y, 5, [M.left, W - M.right]);
-  svg.append("g").selectAll("line").data(MONTHS.map((_, i) => i)).join("line").attr("x1", (i) => x(i)).attr("x2", (i) => x(i))
-    .attr("y1", M.top).attr("y2", H - M.bottom).attr("stroke", "#ece7de").attr("stroke-width", 0.7);
-  styleAxis(svg.append("g").attr("transform", `translate(0,${H - M.bottom})`).call(axisBottom(x).tickFormat((i) => MONTHS[i]).tickSize(4)));
-  styleAxis(svg.append("g").attr("transform", `translate(${M.left},0)`).call(axisLeft(y).ticks(5).tickSize(4)));
+  const g = svg.append("g").attr("class", "grid");
+  for (let v = major / 2; v < top; v += major) {
+    g.append("line").attr("x1", M.left).attr("x2", right).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "#efeae2").attr("stroke-width", 0.7);
+  }
+  for (let i = 0; i < 11; i++) {
+    const xm = (x(i) + x(i + 1)) / 2;
+    g.append("line").attr("x1", xm).attr("x2", xm).attr("y1", M.top).attr("y2", bottom).attr("stroke", "#efeae2").attr("stroke-width", 0.7);
+  }
+  for (let v = major; v <= top; v += major) {
+    g.append("line").attr("x1", M.left).attr("x2", right).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "#ddd6ca");
+  }
+  for (let i = 1; i < 12; i++) {
+    g.append("line").attr("x1", x(i)).attr("x2", x(i)).attr("y1", M.top).attr("y2", bottom).attr("stroke", "#ddd6ca");
+  }
+  styleAxis(svg.append("g").attr("transform", `translate(0,${bottom})`).call(axisBottom(x).tickFormat((i) => MONTHS[i]).tickSize(4)));
+  styleAxis(svg.append("g").attr("transform", `translate(${M.left},0)`).call(axisLeft(y).tickValues(Array.from({ length: top / major + 1 }, (_, k) => k * major)).tickSize(4)));
   svg.append("text").attr("class", "unit").attr("x", M.left).attr("y", M.top - 10).text("distance in sRGB (0–255)");
 
   const path = line().x((_, i) => x(i)).y((v) => y(v)).curve(curveCatmullRom.alpha(0.5));
