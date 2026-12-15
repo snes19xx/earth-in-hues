@@ -14,6 +14,8 @@ from .sources import Sources
 from .export import write_all
 from .hexgrid import write_hexgrid
 from .lookups import write_lookups
+from .palette import write_palette
+from .photos import write_photos
 from .worlds import build_inputs
 
 
@@ -93,6 +95,13 @@ def cmd_hexgrid(args) -> None:
     print(f"wrote {count} hexagons to {args.web}")
 
 
+def cmd_palette(args) -> None:
+    path = write_palette(Path(args.out) / "earth_hues.json", args.web)
+    credits = write_photos(args.photos, args.photo_dir, Path(args.web).parent / "images")
+    write_json(Path(args.web) / "photos.json", credits)
+    print(f"wrote {path} and {len(credits)} photos")
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--data", default="raw", help="directory holding the input rasters")
@@ -142,6 +151,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     hexgrid = subcommands.add_parser("hexgrid", parents=[common], help="mean colour per H3 hexagon")
     hexgrid.set_defaults(func=cmd_hexgrid)
+
+    palette = subcommands.add_parser("palette", parents=[common], help="observed colour cards and their photos")
+    palette.add_argument("--photos", default="site/content/photos.json", help="category to photo mapping")
+    palette.add_argument("--photo-dir", default="meta/images", help="where the original photos live")
+    palette.set_defaults(func=cmd_palette)
 
     return parser
 

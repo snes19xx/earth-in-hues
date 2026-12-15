@@ -4,8 +4,9 @@ import { mountDisks } from "./plates/disks.js";
 import { mountGores } from "./plates/gores.js";
 import { mountNet } from "./plates/net.js";
 import { mountOcean } from "./plates/ocean.js";
+import { mountPalette } from "./plates/palette.js";
 
-const PLATES = [mountDisks, mountGores, mountNet, mountOcean];
+const PLATES = [mountPalette, mountDisks, mountGores, mountNet, mountOcean];
 
 function notice(parent, error) {
   const p = document.createElement("p");

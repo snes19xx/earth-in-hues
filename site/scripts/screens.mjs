@@ -2,7 +2,7 @@
 // usage: node scripts/screens.mjs <url> <out.png> [width]
 import puppeteer from "puppeteer-core";
 
-const [url = "http://localhost:5173/", out = "/tmp/site.png", width = "1440"] = process.argv.slice(2);
+const [url = "http://localhost:5173/", out = "/tmp/site.png", width = "1440", click] = process.argv.slice(2);
 const browser = await puppeteer.launch({
   executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   headless: true,
@@ -22,6 +22,11 @@ for (let y = 0; y < height + 2000; y += 600) {
 }
 await page.waitForNetworkIdle({ idleTime: 1500, timeout: 120_000 });
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: out, fullPage: true });
+if (click) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click(click);
+  await new Promise((r) => setTimeout(r, 700));
+}
+await page.screenshot({ path: out, fullPage: !click });
 console.log(`wrote ${out}`);
 await browser.close();
