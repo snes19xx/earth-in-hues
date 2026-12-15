@@ -52,7 +52,7 @@ test:
 	$(PY) -m pytest -q
 
 serve:
-	$(PY) -m http.server 8000
+	cd site && npx vite --host 0.0.0.0 --port 5173
 
 clean:
 	rm -rf pipeline/*.egg-info .pytest_cache

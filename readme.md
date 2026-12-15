@@ -3,11 +3,11 @@
 The area-weighted mean colour of every surface on Earth, month by month, from satellite
 imagery.
 
-**[Read the write-up](https://snes19xx.github.io/earth-in-hues/)** ·
+**[See the site](https://snes19xx.github.io/earth-in-hues/)** ·
 **[Methods notebook](notebooks/earth_in_hues.ipynb)**
 
 <div align="center">
-    <img src="assets/image.png" height=420 alt="Earth in Hues" />
+    <img src="archive/assets/image.png" height=420 alt="Earth in Hues" />
 </div>
 
 ## Findings
@@ -50,13 +50,14 @@ make space       # surface, atmosphere and cloud views
 make epic        # observed disk colour from DSCOVR
 make fetch       # 276 MODIS composites, about 2.7 GB
 make timeseries  # multi-year trends
-make serve       # the page at localhost:8000
+make serve       # the site at localhost:5173
 ```
 
 ## Layout
 
 ```
-index.html, style.css, js/    the write-up
+site/                         the website (Vite): maps, charts, methods page
+archive/                      the original write-up, kept as it was
 pipeline/earthhues/           the code behind every number
 notebooks/                    methods, with output
 data/                         generated colour and trend data
