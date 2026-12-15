@@ -1,0 +1,10 @@
+{
+ "spilhaus": {
+  "size": 1024,
+  "definition": "+proj=spilhaus +ellps=WGS84"
+ },
+ "peirce": {
+  "size": 1024,
+  "definition": "+proj=peirce_q +shape=square +ellps=WGS84"
+ }
+}

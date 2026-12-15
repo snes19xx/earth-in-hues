@@ -11,6 +11,10 @@ from .space import build as space_build
 from .timeseries import build, rebuild, web_payload
 from .extract import CANONICAL_METHOD, monthly_colors, monthly_methods, monthly_stats
 from .sources import Sources
+from .export import write_all
+from .hexgrid import write_hexgrid
+from .lookups import write_lookups
+from .worlds import build_inputs
 
 
 def write_json(path: Path, payload) -> None:
@@ -71,6 +75,24 @@ def cmd_masks(args) -> None:
     raster_build(sources, Path(args.out) / "raster", palette)
 
 
+def cmd_worlds(args) -> None:
+    sources = Sources(args.data, args.cache)
+    clouds, aod = Path(args.data) / "clouds", Path(args.data) / "aod"
+    inputs = build_inputs(sources, clouds, aod, args.cache)
+    write_all(inputs, sources, clouds, aod, args.cache, args.web, Path(args.out) / "earth_hues.json")
+    print(f"wrote worlds to {args.web}")
+
+
+def cmd_lookups(args) -> None:
+    meta = write_lookups(args.web)
+    print(f"wrote {', '.join(meta)} lookups to {args.web}")
+
+
+def cmd_hexgrid(args) -> None:
+    count = write_hexgrid(Sources(args.data, args.cache), args.web)
+    print(f"wrote {count} hexagons to {args.web}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--data", default="raw", help="directory holding the input rasters")
@@ -111,6 +133,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     cloudmap = subcommands.add_parser("cloudmap", parents=[common], help="seasonal cloud raster")
     cloudmap.set_defaults(func=cmd_cloudmap)
+
+    worlds = subcommands.add_parser("worlds", parents=[common], help="what-if world textures and numbers")
+    worlds.set_defaults(func=cmd_worlds)
+
+    lookups = subcommands.add_parser("lookups", parents=[common], help="PROJ lookup textures")
+    lookups.set_defaults(func=cmd_lookups)
+
+    hexgrid = subcommands.add_parser("hexgrid", parents=[common], help="mean colour per H3 hexagon")
+    hexgrid.set_defaults(func=cmd_hexgrid)
 
     return parser
 

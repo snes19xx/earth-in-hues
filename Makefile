@@ -2,7 +2,7 @@ PY := PYTHONPATH=pipeline $(HOME)/miniforge3/bin/mamba run -n geo_env python -u
 DATA := raw
 OUT := data
 
-.PHONY: setup colors stats fetch timeseries space epic masks cloudmap all test serve clean
+.PHONY: setup colors stats fetch timeseries space epic masks cloudmap worlds lookups hexgrid all test serve clean
 
 setup:
 	$(HOME)/miniforge3/bin/mamba env update -n geo_env -f environment.yml
@@ -30,6 +30,15 @@ masks:
 
 cloudmap:
 	$(PY) -m earthhues cloudmap --data $(DATA) --out $(OUT)
+
+worlds:
+	$(PY) -m earthhues worlds --data $(DATA) --out $(OUT)
+
+lookups:
+	$(PY) -m earthhues lookups
+
+hexgrid:
+	$(PY) -m earthhues hexgrid --data $(DATA)
 
 all: colors stats masks cloudmap timeseries space epic
 
