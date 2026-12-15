@@ -47,10 +47,13 @@ code, .hex { font-family: var(--mono); color: var(--slate); font-size: 0.82em; }
   align-items: center;
 }
 
+/* fixed to the lower right so it stays as the page scrolls */
 .title {
-  position: absolute;
-  right: 36px;
-  top: 40px;
+  position: fixed;
+  right: 28px;
+  bottom: 32px;
+  z-index: 5;
+  pointer-events: none;
   writing-mode: vertical-rl;
   white-space: nowrap;
   font-size: 84px;
@@ -112,14 +115,19 @@ canvas.square { width: min(640px, 100%); }
 
 /* masthead, top left over the lattice, in Jost (a free Futura-style face) */
 .palette-plate { padding-top: 48px; }
+/* fixed to the top left; past the palette it shrinks to the question alone */
 .masthead {
-  position: absolute; left: 40px; top: 56px; width: 250px; z-index: 1;
+  position: fixed; left: 40px; top: 40px; width: 250px; z-index: 5;
   background: var(--paper); padding: 6px 10px 8px 0; font-family: var(--sans);
 }
 .masthead h2 { font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.005em; margin: 0; padding-bottom: 8px; border-bottom: 1px dotted #9a9a96; }
 .masthead .deck { font-weight: 500; font-size: 13.5px; line-height: 1.25; margin: 7px 0 0; padding-bottom: 7px; border-bottom: 1px dotted #9a9a96; }
 .masthead .note { font-weight: 300; font-style: italic; font-size: 11px; line-height: 1.35; color: #3c3f45; margin: 7px 0 0; }
 .masthead .byline { font-weight: 300; font-style: italic; font-size: 11px; color: #3c3f45; margin: 7px 0 0; }
+.masthead .deck, .masthead .note, .masthead .byline { transition: opacity 250ms; }
+.masthead h2 { transition: font-size 250ms, padding 250ms; }
+.masthead.compact h2 { font-size: 20px; padding-bottom: 0; border-bottom: 0; }
+.masthead.compact .deck, .masthead.compact .note, .masthead.compact .byline { display: none; }
 
 /* what colour is the Earth: a honeycomb band on a faint lattice */
 .palette { width: min(1400px, 100%); height: auto; display: block; margin-top: 0; }

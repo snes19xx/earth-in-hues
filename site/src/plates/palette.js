@@ -90,6 +90,8 @@ export async function mountPalette(parent) {
   element(head, "p", "note", "Each colour averages every pixel of that surface in NASA’s Blue Marble monthly composites, weighted by area. Pixels are decoded to linear light first, so bright and dark ground count fairly.");
   element(head, "p", "note", "Click a colour for its twelve months.");
   element(head, "p", "byline", "Sandesh Bhandari, 2026");
+  const compact = () => head.classList.toggle("compact", el.getBoundingClientRect().bottom < 200);
+  window.addEventListener("scroll", compact, { passive: true });
 
   const palette = await loadJson("palette.json");
   const height = R * 2 + (LATTICE.rows - 1) * ROW;
