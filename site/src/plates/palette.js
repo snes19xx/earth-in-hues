@@ -10,6 +10,7 @@ const ROW = 1.5 * R;
 const LATTICE = { cols: 15, rows: 4, width: 1400 };
 // the filled band: two rows of six on the lattice, rows 1 and 2, starting at column 4
 const BAND = { row: 1, col: 4, perRow: 6 };
+export const NARROW = "(max-width: 700px)";
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
 function svg(tag, attrs, parent) {
@@ -113,7 +114,12 @@ export async function mountPalette(parent) {
 
   const palette = await loadJson("palette.json");
   const height = R * 2 + (LATTICE.rows - 1) * ROW;
-  const board = svg("svg", { viewBox: `0 0 ${LATTICE.width} ${height}`, class: "palette" }, el);
+  // on a phone the full lattice shrinks the colours to specks, so frame just the band
+  // the band's two rows are offset by half a cell, so take its edges from both
+  const xs = [BAND.row, BAND.row + 1].flatMap((row) => [centre(BAND.col, row)[0], centre(BAND.col + BAND.perRow - 1, row)[0]]);
+  const bx0 = Math.min(...xs) - W * 0.6, bx1 = Math.max(...xs) + W * 0.6;
+  const band = `${bx0} ${R * 0.6} ${bx1 - bx0} ${height - R * 1.2}`;
+  const board = svg("svg", { viewBox: matchMedia(NARROW).matches ? band : `0 0 ${LATTICE.width} ${height}`, class: "palette" }, el);
 
   // faint empty lattice behind the colours
   const lattice = svg("g", { class: "lattice" }, board);

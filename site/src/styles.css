@@ -222,3 +222,17 @@ img.categorymap { width: min(1200px, 100%); height: auto; display: block; }
 .methods a { color: var(--navy, #1e3765); }
 .methods-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; opacity: 0.2; pointer-events: none; }
 .methods-backdrop .lattice polygon { fill: none; stroke: #9a9a96; stroke-width: 1; }
+
+/* phones: nothing pinned over the maps, and wide figures scroll sideways at a readable size */
+@media (max-width: 700px) {
+  .plate { padding: 40px 14px 36px; }
+  .masthead { position: static; width: auto; margin: 0 0 12px; padding: 0; }
+  .masthead.compact h2 { font-size: 34px; padding-bottom: 8px; border-bottom: 1px dotted #9a9a96; }
+  .masthead.compact .deck, .masthead.compact .note, .masthead.compact .byline { display: block; }
+  .chart-stack .chart, .months-frame { overflow-x: auto; max-width: 100%; }
+  .chart-stack .chart svg { width: 640px; max-width: none; }
+  .months-inner { width: 760px; }
+  .months-frame { width: 100%; }
+  .icosahedron { display: none; }
+  .controls { flex-wrap: wrap; justify-content: center; }
+}
