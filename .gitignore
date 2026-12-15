@@ -5,6 +5,9 @@ posters/
 *.hdf
 *.tif
 
+# tests stay local
+tests/
+site/tests/
 verify_claims.py
 
 data/earth_hues_timeseries.json
