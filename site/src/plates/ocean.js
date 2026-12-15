@@ -15,7 +15,7 @@ export async function mountOcean(parent) {
   await prepareStatic(plate);
   await prepareWorld(plate, "today");
 
-  const state = { view: "space", month: 6 };
+  const state = { view: "surface", month: 6 };
   const draw = () => plate.draw({ mode: "lookup", world: "today", level: "coupled", view: state.view, month: state.month });
   controls(bar, [["view", VIEW_OPTIONS], ["month", MONTH_OPTIONS]], state, draw);
   draw();
