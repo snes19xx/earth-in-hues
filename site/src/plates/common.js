@@ -64,3 +64,33 @@ export function element(parent, tag, className, text) {
   parent.append(el);
   return el;
 }
+
+const loaded = new Map();
+/** Fetch and decode an image once; later calls share the same promise. */
+export function preload(url) {
+  if (!loaded.has(url)) {
+    const img = new Image();
+    img.src = url;
+    loaded.set(url, img.decode().catch(() => {}));
+  }
+  return loaded.get(url);
+}
+
+/** A pre-rendered frame, sized ahead so the page doesn't jump while it loads. */
+export function frameImage(parent, className, width, height, alt) {
+  const img = element(parent, "img", className);
+  Object.assign(img, { width, height, alt, decoding: "async" });
+  return img;
+}
+
+/**
+ * Swap an image to a new frame once it has decoded, so the old frame stays until then.
+ * Neighbouring frames are fetched ahead only after the first change, once someone is using the plate.
+ */
+export async function showFrame(img, url, neighbours = []) {
+  const first = !img.dataset.want;
+  img.dataset.want = url;
+  await preload(url);
+  if (img.dataset.want === url) img.src = url;
+  if (!first) neighbours.forEach(preload);
+}

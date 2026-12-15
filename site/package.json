@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lookups": "node scripts/lookups.mjs",
+    "frames": "node scripts/frames.mjs",
     "check": "vite build && node scripts/browser.mjs"
   },
   "dependencies": {
