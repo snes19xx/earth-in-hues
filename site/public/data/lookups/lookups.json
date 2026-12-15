@@ -6,5 +6,19 @@
  "peirce": {
   "size": 1024,
   "definition": "+proj=peirce_q +shape=square +ellps=WGS84"
+ },
+ "gores": {
+  "size": [
+   2400,
+   1200
+  ],
+  "kind": "d3"
+ },
+ "airocean": {
+  "size": [
+   2000,
+   945
+  ],
+  "kind": "d3"
  }
 }
