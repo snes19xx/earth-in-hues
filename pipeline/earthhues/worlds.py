@@ -34,6 +34,14 @@ WORLD_MASK = {
     "city": "Urban Areas",
 }
 
+# land worlds borrow only snow-free pixels; their snow comes from the simulation instead
+SNOW_FREE = ["forest", "desert", "grass", "farm", "city"]
+# a pixel reads as snow when even its darkest channel is bright and it is near grey, or when
+# it is bluer than it is red and not dark (snow under a low winter sun); bare ground is redder
+SNOW_MIN_REFLECTANCE = 0.3
+SNOW_MAX_CHROMA = 0.2
+BLUE_SNOW_MIN_MEAN = 0.1
+
 SOLAR_CONSTANT = 1361.0
 STEFAN_BOLTZMANN = 5.670374419e-8
 CLIMATE_FILE = Path(__file__).with_name("climate_levels.json")
@@ -49,6 +57,7 @@ class WorldInputs:
     aod_tables: dict
     fill_codes: dict
     climate: dict
+    snow_rgb: np.ndarray = None  # linear reflectance of today's snow and ice, for simulated snow
 
 
 def world_dem(dem: np.ndarray, world: str) -> np.ndarray:
@@ -61,6 +70,19 @@ def world_dem(dem: np.ndarray, world: str) -> np.ndarray:
 def implied_temperature(albedo: float) -> float:
     """Effective temperature in Celsius; illustrative, since the albedo is visible-band only."""
     return float((SOLAR_CONSTANT * (1 - albedo) / (4 * STEFAN_BOLTZMANN)) ** 0.25 - 273.15)
+
+
+def snowy(surface: np.ndarray) -> np.ndarray:
+    """Pixels whose linear reflectance (3, rows, cols) reads as snow: bright and grey, or bluish."""
+    low, high = surface.min(axis=0), surface.max(axis=0)
+    grey = (low > SNOW_MIN_REFLECTANCE) & ((high - low) / np.maximum(high, 1e-6) < SNOW_MAX_CHROMA)
+    bluish = (surface[2] > surface[0]) & (surface.mean(axis=0) > BLUE_SNOW_MIN_MEAN)
+    return grey | bluish
+
+
+def with_snow(surface: np.ndarray, cover: np.ndarray, snow_rgb: np.ndarray) -> np.ndarray:
+    """Blend a surface (3, rows, cols) toward snow by a cover fraction per pixel (rows, cols)."""
+    return surface * (1 - cover) + np.asarray(snow_rgb).reshape(3, 1, 1) * cover
 
 
 def zonal(table_row: np.ndarray, lats: np.ndarray, width: int) -> np.ndarray:
@@ -117,6 +139,9 @@ def world_views(inputs: WorldInputs, world: str, month_index: int, level: str, o
         # delta method: today's observed clouds scaled by the model's world-over-control ratio
         ratio = np.asarray(entry["cloud_ratio"], dtype=np.float64)[month_index]
         clouds = np.clip(clouds_obs * ratio[band_index(lats)][:, None], 0.0, 1.0)
+        if entry.get("snow_cover") is not None and inputs.snow_rgb is not None:
+            cover = zonal(np.asarray(entry["snow_cover"], dtype=np.float64)[month_index], lats, width)
+            surface = with_snow(surface, cover, inputs.snow_rgb)
     else:
         clouds = zonal(inputs.cloud_tables[world][month_index], lats, width)
 
@@ -170,14 +195,21 @@ def build_inputs(sources: Sources, cloud_dir, aod_dir, ice_dir, cache_dir, verbo
     contrast = {w: [] for w in names}
     cloud = {w: [] for w in names}
     aero = {w: [] for w in names}
+    snow_sum, snow_weight = np.zeros(3), 0.0
 
     for index, month in enumerate(MONTHS):
         if verbose:
             print(f"  borrowing {month}")
         rgb, valid = read_month(sources, month)
         surface = with_sea_ice(surface_reflectance(rgb), ice[index], water)
+        snow = snowy(surface)
+        ice_sheet = masks["Snow and Ice"] & valid
+        snow_sum += [np.sum(surface[i][ice_sheet] * weights[ice_sheet]) for i in range(3)]
+        snow_weight += float(weights[ice_sheet].sum())
         for w in names:
             mask = masks[WORLD_MASK[w]] & valid
+            if w in SNOW_FREE:
+                mask &= ~snow
             means, wsum = band_means(surface, mask, lats, weights)
             surf[w].append(means)
             weight[w].append(wsum)
@@ -193,4 +225,5 @@ def build_inputs(sources: Sources, cloud_dir, aod_dir, ice_dir, cache_dir, verbo
         out["cloud"][w] = fill_bands(np.stack(cloud[w]), wsum)[0][..., 0]
         out["aod"][w] = fill_bands(np.stack(aero[w]), wsum)[0][..., 0]
 
-    return WorldInputs(out["surface"], out["contrast"], out["cloud"], out["aod"], out["codes"], load_climate())
+    return WorldInputs(out["surface"], out["contrast"], out["cloud"], out["aod"], out["codes"], load_climate(),
+                       snow_sum / snow_weight)

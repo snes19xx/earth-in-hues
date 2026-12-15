@@ -59,6 +59,14 @@ export function todayCloudZonal(bands) {
   });
 }
 
+/** Per (band, month) texels of a world's simulated snow cover in .r (0 where there's none). */
+export function snowTexels(tables, world) {
+  const bands = tables.bands, cover = tables.climate_snow?.[world];
+  const out = new Float32Array(bands * 12 * 4);
+  if (cover) for (let m = 0; m < 12; m++) for (let b = 0; b < bands; b++) out[4 * (m * bands + b)] = cover[m][b];
+  return { data: out, width: bands, height: 12 };
+}
+
 /**
  * Per (band, month) RGBA float texels for one world, south to north: its cloud fraction,
  * its AOD, today's cloud fraction (so the shader can rescale today's cloud pattern), and the

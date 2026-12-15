@@ -1,4 +1,4 @@
-import { aodUrl, cloudUrl, loadBitmap, loadMonths, loadTables, loadWorlds, surfaceUrl, todayCloudZonal, zonalTexels } from "../lib/data.js";
+import { aodUrl, cloudUrl, loadBitmap, loadMonths, loadTables, loadWorlds, surfaceUrl, snowTexels, todayCloudZonal, zonalTexels } from "../lib/data.js";
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -43,6 +43,7 @@ export async function prepareWorld(plate, world) {
   plate.setSurface(surface);
   if (world === "today") return null;
   plate.setZonal(zonalTexels(tables, world, await todayCloudZonal(tables.bands)));
+  plate.setSnow(snowTexels(tables, world), tables.snow_rgb ?? [1, 1, 1]);
   const kind = tables.world_aerosol[world];
   return kind ? tables.aerosol_types[kind] : null;
 }

@@ -6,7 +6,7 @@ import { srgbToLinear } from "./codec.js";
 export class WebGLUnavailable extends Error {}
 
 const PAPER = [0xfd, 0xfb, 0xf7].map((v) => srgbToLinear(v / 255));
-const UNITS = { u_lookup: 0, u_surface: 1, u_clouds: 2, u_aod: 3, u_elevation: 4, u_types: 5, u_zonal: 6, u_direct: 7 };
+const UNITS = { u_lookup: 0, u_surface: 1, u_clouds: 2, u_aod: 3, u_elevation: 4, u_types: 5, u_zonal: 6, u_direct: 7, u_snow: 8 };
 const VIEWS = { surface: 0, atmosphere: 1, space: 2 };
 const MODES = { lookup: 0, disk: 1, direct: 2, raw: 3 };
 
@@ -88,6 +88,7 @@ export function createPlate(canvas) {
   for (const name of ["u_surface", "u_clouds", "u_aod"]) imageArray(name, { width: 1, height: 1, layers: [new Uint8Array(4)] });
   floats("u_zonal", new Float32Array(4), 1, 1, 4);
   floats("u_direct", new Float32Array(4), 1, 1, 4);
+  floats("u_snow", new Float32Array(4), 1, 1, 4);
 
   gl.uniform1f(loc("u_cloudAlbedo"), cloudAlbedo());
   gl.uniform3fv(loc("u_paper"), PAPER);
@@ -110,6 +111,11 @@ export function createPlate(canvas) {
     setElevation: (bitmap) => image2d("u_elevation", bitmap),
     setTypes: (bitmap) => image2d("u_types", bitmap, true),
     setZonal: ({ data, width, height }) => floats("u_zonal", data, width, height, 4),
+    // simulated snow cover per (band, month) in .r, and the snow colour, for the climate level
+    setSnow: ({ data, width, height }, rgb) => {
+      floats("u_snow", data, width, height, 4);
+      gl.uniform3fv(loc("u_snowColour"), rgb);
+    },
 
     draw(state) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);

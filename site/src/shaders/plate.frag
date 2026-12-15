@@ -20,6 +20,8 @@ uniform sampler2D u_elevation;    // metres + 11000 packed in RGB
 uniform sampler2D u_types;        // today's Angstrom, SSA, g packed in RGB
 uniform sampler2D u_zonal;        // world cloud fraction and AOD per (band, month)
 uniform sampler2D u_direct;       // test samples, three rows of RGBA32F
+uniform sampler2D u_snow;         // simulated snow cover per (band, month) in .r, 0 without a simulation
+uniform vec3 u_snowColour;        // linear reflectance of today's snow and ice
 uniform int u_month;
 uniform int u_level;   // 0 paint, 1 coupled, 2 climate
 uniform int u_view;    // 0 surface, 1 surface and air, 2 surface, air and clouds
@@ -151,6 +153,10 @@ void main() {
   }
   vec2 uv = vec2((lon + 180.0) / 360.0, (90.0 - lat) / 180.0);
   vec3 surface = srgbToLinear(texture(u_surface, vec3(uv, float(month))).rgb);
+  if (!u_today && u_level == 2) {
+    int snowBand = clamp(int(floor((lat + 90.0) / BAND_DEG)), 0, BANDS - 1);
+    surface = mix(surface, u_snowColour, texelFetch(u_snow, ivec2(snowBand, month), 0).r);
+  }
   if (u_view == 0) { outColor = finish(surface); return; }
 
   float dem = u_flatDem ? 0.0 : elevationAt(uv);

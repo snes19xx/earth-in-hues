@@ -15,7 +15,7 @@ from .export import write_all
 from .hexgrid import write_hexgrid
 from .lookups import write_lookups
 from .palette import write_palette, write_stripes
-from .simulate import build_climate_levels
+from .simulate import WORLD_CONFIGS, build_climate_levels, save_climatology
 from .worlds import CLIMATE_FILE, build_inputs
 
 
@@ -96,6 +96,10 @@ def cmd_hexgrid(args) -> None:
 
 
 def cmd_climate(args) -> None:
+    if args.rebuild:
+        for rundir in sorted(Path(args.runs).iterdir()):
+            if rundir.name in WORLD_CONFIGS and any(rundir.glob("MOST.*[0-9].npz")):
+                print(f"  rebuilt {save_climatology(rundir.name, rundir, args.sims)}")
     levels = build_climate_levels(args.sims)
     CLIMATE_FILE.write_text(json.dumps(levels, indent=1))
     print(f"wrote {CLIMATE_FILE}: {[w for w, v in levels.items() if v['available']]} available")
@@ -158,6 +162,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     climate = subcommands.add_parser("climate", parents=[common], help="climate level from finished ExoPlaSim runs")
     climate.add_argument("--sims", default="raw/exoplasim/out", help="folder of <world>.npz climatologies")
+    climate.add_argument("--runs", default="raw/exoplasim/runs", help="folder of finished run folders, one per world")
+    climate.add_argument("--rebuild", action="store_true", help="rebuild the climatologies from the runs' yearly files first")
     climate.set_defaults(func=cmd_climate)
 
     palette = subcommands.add_parser("palette", parents=[common], help="observed colour of each category")

@@ -170,6 +170,8 @@ def write_all(inputs: WorldInputs, sources: Sources, cloud_dir, aod_dir, ice_dir
         "world_aerosol": WORLD_AEROSOL,
         "climate": inputs.climate,
         "climate_ratio": {w: (v.get("cloud_ratio") if v.get("available") else None) for w, v in inputs.climate.items()},
+        "climate_snow": {w: (v.get("snow_cover") if v.get("available") else None) for w, v in inputs.climate.items()},
+        "snow_rgb": [round(float(v), 4) for v in inputs.snow_rgb],
     }
     for name, data in (("worlds.json", payload), ("tables.json", tables)):
         (out / name).write_text(json.dumps(data, indent=1))
