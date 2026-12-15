@@ -343,18 +343,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#adadae",
+     "albedo": 0.4203,
+     "albedo_sun": 0.4122
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.408,
+     "albedo_sun": 0.3947
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4035,
+     "albedo_sun": 0.3873
+    },
+    {
+     "hex": "#a8a9ab",
+     "albedo": 0.3985,
+     "albedo_sun": 0.3806
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4073,
+     "albedo_sun": 0.3893
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4072,
+     "albedo_sun": 0.3882
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4087,
+     "albedo_sun": 0.3915
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4036,
+     "albedo_sun": 0.3848
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4005,
+     "albedo_sun": 0.3846
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4034,
+     "albedo_sun": 0.3921
+    },
+    {
+     "hex": "#abacad",
+     "albedo": 0.411,
+     "albedo_sun": 0.4037
+    },
+    {
+     "hex": "#acacae",
+     "albedo": 0.415,
+     "albedo_sun": 0.4085
+    }
    ]
   },
   "forest": {
@@ -483,18 +531,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#9a9d9d",
+     "albedo": 0.3328,
+     "albedo_sun": 0.3149
+    },
+    {
+     "hex": "#999b9c",
+     "albedo": 0.3266,
+     "albedo_sun": 0.3136
+    },
+    {
+     "hex": "#969899",
+     "albedo": 0.3131,
+     "albedo_sun": 0.3017
+    },
+    {
+     "hex": "#969899",
+     "albedo": 0.3114,
+     "albedo_sun": 0.3068
+    },
+    {
+     "hex": "#959798",
+     "albedo": 0.3085,
+     "albedo_sun": 0.3057
+    },
+    {
+     "hex": "#959798",
+     "albedo": 0.3085,
+     "albedo_sun": 0.2956
+    },
+    {
+     "hex": "#97999a",
+     "albedo": 0.3181,
+     "albedo_sun": 0.3074
+    },
+    {
+     "hex": "#97999a",
+     "albedo": 0.3165,
+     "albedo_sun": 0.3055
+    },
+    {
+     "hex": "#929495",
+     "albedo": 0.2954,
+     "albedo_sun": 0.2849
+    },
+    {
+     "hex": "#919395",
+     "albedo": 0.2919,
+     "albedo_sun": 0.2866
+    },
+    {
+     "hex": "#909394",
+     "albedo": 0.288,
+     "albedo_sun": 0.2807
+    },
+    {
+     "hex": "#929495",
+     "albedo": 0.2949,
+     "albedo_sun": 0.2756
+    }
    ]
   },
   "desert": {
@@ -623,18 +719,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#9e9386",
+     "albedo": 0.2918,
+     "albedo_sun": 0.247
+    },
+    {
+     "hex": "#9c9083",
+     "albedo": 0.2788,
+     "albedo_sun": 0.2315
+    },
+    {
+     "hex": "#9b9082",
+     "albedo": 0.2776,
+     "albedo_sun": 0.2448
+    },
+    {
+     "hex": "#9d9184",
+     "albedo": 0.2838,
+     "albedo_sun": 0.2708
+    },
+    {
+     "hex": "#9e9386",
+     "albedo": 0.2899,
+     "albedo_sun": 0.2913
+    },
+    {
+     "hex": "#9d9386",
+     "albedo": 0.2894,
+     "albedo_sun": 0.2906
+    },
+    {
+     "hex": "#9d9387",
+     "albedo": 0.2915,
+     "albedo_sun": 0.2683
+    },
+    {
+     "hex": "#9d9285",
+     "albedo": 0.2864,
+     "albedo_sun": 0.2526
+    },
+    {
+     "hex": "#9d9184",
+     "albedo": 0.2839,
+     "albedo_sun": 0.2575
+    },
+    {
+     "hex": "#9e9386",
+     "albedo": 0.2914,
+     "albedo_sun": 0.272
+    },
+    {
+     "hex": "#a09587",
+     "albedo": 0.299,
+     "albedo_sun": 0.2809
+    },
+    {
+     "hex": "#a19588",
+     "albedo": 0.3005,
+     "albedo_sun": 0.2726
+    }
    ]
   },
   "ice": {
@@ -763,18 +907,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#d9d9d5",
+     "albedo": 0.6847,
+     "albedo_sun": 0.6795
+    },
+    {
+     "hex": "#dadad6",
+     "albedo": 0.6905,
+     "albedo_sun": 0.6771
+    },
+    {
+     "hex": "#dadad5",
+     "albedo": 0.6897,
+     "albedo_sun": 0.6839
+    },
+    {
+     "hex": "#d9d9d4",
+     "albedo": 0.6835,
+     "albedo_sun": 0.6937
+    },
+    {
+     "hex": "#d8d9d4",
+     "albedo": 0.6788,
+     "albedo_sun": 0.7029
+    },
+    {
+     "hex": "#d7d7d2",
+     "albedo": 0.667,
+     "albedo_sun": 0.6915
+    },
+    {
+     "hex": "#d6d7d2",
+     "albedo": 0.6647,
+     "albedo_sun": 0.6697
+    },
+    {
+     "hex": "#d4d4cf",
+     "albedo": 0.6487,
+     "albedo_sun": 0.6394
+    },
+    {
+     "hex": "#d2d2cd",
+     "albedo": 0.6335,
+     "albedo_sun": 0.6292
+    },
+    {
+     "hex": "#d3d3ce",
+     "albedo": 0.6403,
+     "albedo_sun": 0.6483
+    },
+    {
+     "hex": "#d7d6d2",
+     "albedo": 0.6643,
+     "albedo_sun": 0.6765
+    },
+    {
+     "hex": "#d8d7d3",
+     "albedo": 0.6732,
+     "albedo_sun": 0.6787
+    }
    ]
   },
   "grass": {
@@ -903,18 +1095,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#a3a3a2",
+     "albedo": 0.3651,
+     "albedo_sun": 0.3394
+    },
+    {
+     "hex": "#a3a3a1",
+     "albedo": 0.3622,
+     "albedo_sun": 0.3409
+    },
+    {
+     "hex": "#a2a1a0",
+     "albedo": 0.3565,
+     "albedo_sun": 0.3381
+    },
+    {
+     "hex": "#a2a2a0",
+     "albedo": 0.3587,
+     "albedo_sun": 0.3472
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.35,
+     "albedo_sun": 0.34
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3503,
+     "albedo_sun": 0.339
+    },
+    {
+     "hex": "#9e9f9e",
+     "albedo": 0.3434,
+     "albedo_sun": 0.3319
+    },
+    {
+     "hex": "#9e9e9d",
+     "albedo": 0.3403,
+     "albedo_sun": 0.3256
+    },
+    {
+     "hex": "#9b9b9a",
+     "albedo": 0.3283,
+     "albedo_sun": 0.3136
+    },
+    {
+     "hex": "#9d9d9c",
+     "albedo": 0.3351,
+     "albedo_sun": 0.3233
+    },
+    {
+     "hex": "#9e9e9d",
+     "albedo": 0.3407,
+     "albedo_sun": 0.328
+    },
+    {
+     "hex": "#9f9f9d",
+     "albedo": 0.3435,
+     "albedo_sun": 0.3242
+    }
    ]
   },
   "farm": {
@@ -1043,18 +1283,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#9f9f9d",
+     "albedo": 0.3441,
+     "albedo_sun": 0.3266
+    },
+    {
+     "hex": "#a0a09e",
+     "albedo": 0.3495,
+     "albedo_sun": 0.3349
+    },
+    {
+     "hex": "#9f9f9d",
+     "albedo": 0.3441,
+     "albedo_sun": 0.3326
+    },
+    {
+     "hex": "#9d9d9b",
+     "albedo": 0.3343,
+     "albedo_sun": 0.3326
+    },
+    {
+     "hex": "#9a9a98",
+     "albedo": 0.3195,
+     "albedo_sun": 0.3197
+    },
+    {
+     "hex": "#999a98",
+     "albedo": 0.3194,
+     "albedo_sun": 0.3125
+    },
+    {
+     "hex": "#9c9d9b",
+     "albedo": 0.3325,
+     "albedo_sun": 0.3263
+    },
+    {
+     "hex": "#9b9c9b",
+     "albedo": 0.33,
+     "albedo_sun": 0.3236
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.315,
+     "albedo_sun": 0.3084
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3149,
+     "albedo_sun": 0.3114
+    },
+    {
+     "hex": "#969695",
+     "albedo": 0.3026,
+     "albedo_sun": 0.2984
+    },
+    {
+     "hex": "#989896",
+     "albedo": 0.3101,
+     "albedo_sun": 0.2942
+    }
    ]
   },
   "city": {
@@ -1183,18 +1471,66 @@
     }
    ],
    "climate": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "hex": "#9e9e9e",
+     "albedo": 0.3415,
+     "albedo_sun": 0.3335
+    },
+    {
+     "hex": "#9b9c9b",
+     "albedo": 0.3287,
+     "albedo_sun": 0.3244
+    },
+    {
+     "hex": "#979897",
+     "albedo": 0.3118,
+     "albedo_sun": 0.3101
+    },
+    {
+     "hex": "#969796",
+     "albedo": 0.3075,
+     "albedo_sun": 0.307
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3148,
+     "albedo_sun": 0.3146
+    },
+    {
+     "hex": "#979898",
+     "albedo": 0.3126,
+     "albedo_sun": 0.3162
+    },
+    {
+     "hex": "#989a99",
+     "albedo": 0.3184,
+     "albedo_sun": 0.3258
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3154,
+     "albedo_sun": 0.3212
+    },
+    {
+     "hex": "#959696",
+     "albedo": 0.3046,
+     "albedo_sun": 0.3077
+    },
+    {
+     "hex": "#959696",
+     "albedo": 0.3044,
+     "albedo_sun": 0.3057
+    },
+    {
+     "hex": "#969797",
+     "albedo": 0.3077,
+     "albedo_sun": 0.3045
+    },
+    {
+     "hex": "#989999",
+     "albedo": 0.3178,
+     "albedo_sun": 0.3104
+    }
    ]
   }
  },
@@ -1207,37 +1543,37 @@
   "ocean": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "forest": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "desert": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "ice": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "grass": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "farm": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   },
   "city": {
    "paint": true,
    "coupled": true,
-   "climate": false
+   "climate": true
   }
  },
  "temperature": {
@@ -1249,37 +1585,37 @@
   "ocean": {
    "paint": -24.98,
    "coupled": -27.43,
-   "climate": null
+   "climate": -27.5
   },
   "forest": {
    "paint": -25.01,
    "coupled": -26.82,
-   "climate": null
+   "climate": -18.41
   },
   "desert": {
    "paint": -32.58,
    "coupled": -23.81,
-   "climate": null
+   "climate": -15.45
   },
   "ice": {
    "paint": -49.54,
    "coupled": -47.79,
-   "climate": null
+   "climate": -62.61
   },
   "grass": {
    "paint": -27.35,
    "coupled": -24.15,
-   "climate": null
+   "climate": -21.59
   },
   "farm": {
    "paint": -26.3,
    "coupled": -22.89,
-   "climate": null
+   "climate": -20.26
   },
   "city": {
    "paint": -25.83,
    "coupled": -23.7,
-   "climate": null
+   "climate": -19.96
   }
  },
  "drift": {
