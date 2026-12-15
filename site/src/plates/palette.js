@@ -7,7 +7,7 @@ const SVG = "http://www.w3.org/2000/svg";
 const R = 58; // hexagon radius, centre to corner
 const W = Math.sqrt(3) * R; // pointy-top width
 const ROW = 1.5 * R;
-const LATTICE = { cols: 15, rows: 5, width: 1400 };
+const LATTICE = { cols: 15, rows: 4, width: 1400 };
 // the filled band: two rows of six on the lattice, rows 1 and 2, starting at column 4
 const BAND = { row: 1, col: 4, perRow: 6 };
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -86,9 +86,10 @@ export async function mountPalette(parent) {
   element(el, "h1", "title", "Earth in Hues");
   const head = element(el, "header", "masthead");
   element(head, "h2", null, "What colour is the Earth?");
-  element(head, "p", "deck", "The observed mean colour of each surface, over a year");
-  element(head, "p", "note", "NASA Blue Marble composites, averaged in linear light.");
-  element(head, "p", "byline", "· Sandesh Bhandari, 2026");
+  element(head, "p", "deck", "the observed mean colour of each surface, over a year");
+  element(head, "p", "note", "Each colour averages every pixel of that surface in NASA’s Blue Marble monthly composites, weighted by area. Pixels are decoded to linear light first, so bright and dark ground count fairly.");
+  element(head, "p", "note", "Click a colour for its twelve months.");
+  element(head, "p", "byline", "Sandesh Bhandari, 2026");
 
   const palette = await loadJson("palette.json");
   const height = R * 2 + (LATTICE.rows - 1) * ROW;

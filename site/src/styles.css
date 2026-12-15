@@ -52,6 +52,7 @@ code, .hex { font-family: var(--mono); color: var(--slate); font-size: 0.82em; }
   right: 36px;
   top: 40px;
   writing-mode: vertical-rl;
+  white-space: nowrap;
   font-size: 84px;
   line-height: 0.95;
   color: var(--accent);
@@ -109,15 +110,19 @@ canvas.square { width: min(640px, 100%); }
   margin-top: 4px;
 }
 
-/* masthead, top left, in Jost (a free Futura-style face) */
-.masthead { align-self: flex-start; max-width: 380px; margin: 0 0 40px 0; font-family: var(--sans); }
-.masthead h2 { font-weight: 500; font-size: 52px; line-height: 1.02; letter-spacing: -0.01em; margin: 0; padding-bottom: 14px; border-bottom: 2px dotted #9a9a96; }
-.masthead .deck { font-weight: 400; font-size: 18px; line-height: 1.3; margin: 12px 0 0; padding-bottom: 12px; border-bottom: 2px dotted #9a9a96; }
-.masthead .note, .masthead .byline { font-weight: 300; font-style: italic; font-size: 13px; color: var(--slate); margin: 10px 0 0; }
-.masthead .byline { margin-top: 6px; }
+/* masthead, top left over the lattice, in Jost (a free Futura-style face) */
+.palette-plate { padding-top: 48px; }
+.masthead {
+  position: absolute; left: 40px; top: 56px; width: 250px; z-index: 1;
+  background: var(--paper); padding: 6px 10px 8px 0; font-family: var(--sans);
+}
+.masthead h2 { font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.005em; margin: 0; padding-bottom: 8px; border-bottom: 1px dotted #9a9a96; }
+.masthead .deck { font-weight: 500; font-size: 13.5px; line-height: 1.25; margin: 7px 0 0; padding-bottom: 7px; border-bottom: 1px dotted #9a9a96; }
+.masthead .note { font-weight: 300; font-style: italic; font-size: 11px; line-height: 1.35; color: #3c3f45; margin: 7px 0 0; }
+.masthead .byline { font-weight: 300; font-style: italic; font-size: 11px; color: #3c3f45; margin: 7px 0 0; }
 
 /* what colour is the Earth: a honeycomb band on a faint lattice */
-.palette { width: min(1400px, 100%); height: auto; display: block; margin-top: 8px; }
+.palette { width: min(1400px, 100%); height: auto; display: block; margin-top: 0; }
 .palette .lattice polygon { fill: none; stroke: #e6e2da; stroke-width: 1; }
 .palette .cell { cursor: pointer; opacity: 0; animation: cell-in 700ms cubic-bezier(.2, .7, .2, 1) forwards; outline: none; }
 .palette .cell polygon { stroke: #151516; stroke-width: 1.5; transition: stroke-width 200ms; }
