@@ -23260,6 +23260,26 @@
    "source": "unverified: typical AERONET values for this type; check against Dubovik et al. (2002), J. Atmos. Sci. 59, 590-608, Table 1"
   }
  },
+ "today_rasters": {
+  "aod": [
+   0.0,
+   1.0
+  ],
+  "aerosol_types_rgb": {
+   "angstrom": [
+    0.0,
+    2.5
+   ],
+   "ssa": [
+    0.8,
+    1.0
+   ],
+   "g": [
+    0.5,
+    0.9
+   ]
+  }
+ },
  "world_aerosol": {
   "ocean": "sea_salt",
   "forest": "organic",
