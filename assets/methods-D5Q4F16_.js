@@ -1,0 +1,1 @@
+import{t as e}from"./palette-mcTTsh-q.js";document.body.prepend(e([],`methods-backdrop`,{rows:11}));

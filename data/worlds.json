@@ -1,0 +1,1933 @@
+{
+ "worlds": [
+  "today",
+  "ocean",
+  "forest",
+  "desert",
+  "ice",
+  "grass",
+  "farm",
+  "city"
+ ],
+ "levels": [
+  "paint",
+  "coupled",
+  "climate"
+ ],
+ "months": [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sept",
+  "oct",
+  "nov",
+  "dec"
+ ],
+ "summary": {
+  "today": {
+   "paint": [
+    {
+     "hex": "#aeaeae",
+     "albedo": 0.4228,
+     "albedo_sun": 0.4087
+    },
+    {
+     "hex": "#acacac",
+     "albedo": 0.4114,
+     "albedo_sun": 0.392
+    },
+    {
+     "hex": "#acacac",
+     "albedo": 0.4121,
+     "albedo_sun": 0.3878
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4067,
+     "albedo_sun": 0.3843
+    },
+    {
+     "hex": "#acabab",
+     "albedo": 0.4094,
+     "albedo_sun": 0.389
+    },
+    {
+     "hex": "#acabab",
+     "albedo": 0.4082,
+     "albedo_sun": 0.3886
+    },
+    {
+     "hex": "#ababaa",
+     "albedo": 0.4051,
+     "albedo_sun": 0.3837
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3998,
+     "albedo_sun": 0.3772
+    },
+    {
+     "hex": "#a9a9a8",
+     "albedo": 0.3956,
+     "albedo_sun": 0.3761
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3989,
+     "albedo_sun": 0.3858
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4068,
+     "albedo_sun": 0.3969
+    },
+    {
+     "hex": "#adacac",
+     "albedo": 0.4149,
+     "albedo_sun": 0.4063
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#aeaeae",
+     "albedo": 0.4219,
+     "albedo_sun": 0.4086
+    },
+    {
+     "hex": "#acabac",
+     "albedo": 0.4103,
+     "albedo_sun": 0.3917
+    },
+    {
+     "hex": "#acacab",
+     "albedo": 0.4105,
+     "albedo_sun": 0.3868
+    },
+    {
+     "hex": "#abaaaa",
+     "albedo": 0.4048,
+     "albedo_sun": 0.3824
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4081,
+     "albedo_sun": 0.3873
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4069,
+     "albedo_sun": 0.3867
+    },
+    {
+     "hex": "#abaaaa",
+     "albedo": 0.4042,
+     "albedo_sun": 0.3825
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3991,
+     "albedo_sun": 0.3764
+    },
+    {
+     "hex": "#a9a9a8",
+     "albedo": 0.3949,
+     "albedo_sun": 0.3755
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3984,
+     "albedo_sun": 0.3855
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4064,
+     "albedo_sun": 0.3968
+    },
+    {
+     "hex": "#acacac",
+     "albedo": 0.4144,
+     "albedo_sun": 0.4062
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#aeaeae",
+     "albedo": 0.4219,
+     "albedo_sun": 0.4086
+    },
+    {
+     "hex": "#acabac",
+     "albedo": 0.4103,
+     "albedo_sun": 0.3917
+    },
+    {
+     "hex": "#acacab",
+     "albedo": 0.4105,
+     "albedo_sun": 0.3868
+    },
+    {
+     "hex": "#abaaaa",
+     "albedo": 0.4048,
+     "albedo_sun": 0.3824
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4081,
+     "albedo_sun": 0.3873
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4069,
+     "albedo_sun": 0.3867
+    },
+    {
+     "hex": "#abaaaa",
+     "albedo": 0.4042,
+     "albedo_sun": 0.3825
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3991,
+     "albedo_sun": 0.3764
+    },
+    {
+     "hex": "#a9a9a8",
+     "albedo": 0.3949,
+     "albedo_sun": 0.3755
+    },
+    {
+     "hex": "#aaa9a9",
+     "albedo": 0.3984,
+     "albedo_sun": 0.3855
+    },
+    {
+     "hex": "#ababab",
+     "albedo": 0.4064,
+     "albedo_sun": 0.3968
+    },
+    {
+     "hex": "#acacac",
+     "albedo": 0.4144,
+     "albedo_sun": 0.4062
+    }
+   ]
+  },
+  "ocean": {
+   "paint": [
+    {
+     "hex": "#a8a8aa",
+     "albedo": 0.3945,
+     "albedo_sun": 0.3878
+    },
+    {
+     "hex": "#a5a6a7",
+     "albedo": 0.3811,
+     "albedo_sun": 0.3689
+    },
+    {
+     "hex": "#a5a6a7",
+     "albedo": 0.3815,
+     "albedo_sun": 0.3646
+    },
+    {
+     "hex": "#a4a5a7",
+     "albedo": 0.3777,
+     "albedo_sun": 0.3572
+    },
+    {
+     "hex": "#a6a7a8",
+     "albedo": 0.3851,
+     "albedo_sun": 0.363
+    },
+    {
+     "hex": "#a6a6a8",
+     "albedo": 0.3846,
+     "albedo_sun": 0.3605
+    },
+    {
+     "hex": "#a6a7a8",
+     "albedo": 0.3855,
+     "albedo_sun": 0.3626
+    },
+    {
+     "hex": "#a5a6a7",
+     "albedo": 0.3816,
+     "albedo_sun": 0.3583
+    },
+    {
+     "hex": "#a4a5a6",
+     "albedo": 0.3765,
+     "albedo_sun": 0.3581
+    },
+    {
+     "hex": "#a5a6a7",
+     "albedo": 0.3803,
+     "albedo_sun": 0.3697
+    },
+    {
+     "hex": "#a6a7a8",
+     "albedo": 0.3852,
+     "albedo_sun": 0.3802
+    },
+    {
+     "hex": "#a7a8a9",
+     "albedo": 0.3902,
+     "albedo_sun": 0.3867
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#acadae",
+     "albedo": 0.4172,
+     "albedo_sun": 0.4051
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4031,
+     "albedo_sun": 0.3891
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4017,
+     "albedo_sun": 0.3851
+    },
+    {
+     "hex": "#a8a9aa",
+     "albedo": 0.3968,
+     "albedo_sun": 0.3798
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4076,
+     "albedo_sun": 0.3913
+    },
+    {
+     "hex": "#abacad",
+     "albedo": 0.411,
+     "albedo_sun": 0.3956
+    },
+    {
+     "hex": "#abacad",
+     "albedo": 0.4134,
+     "albedo_sun": 0.398
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4092,
+     "albedo_sun": 0.3907
+    },
+    {
+     "hex": "#aaaaac",
+     "albedo": 0.4048,
+     "albedo_sun": 0.389
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4015,
+     "albedo_sun": 0.3892
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4061,
+     "albedo_sun": 0.3953
+    },
+    {
+     "hex": "#ababad",
+     "albedo": 0.4099,
+     "albedo_sun": 0.402
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#acacae",
+     "albedo": 0.4156,
+     "albedo_sun": 0.4066
+    },
+    {
+     "hex": "#a9aaac",
+     "albedo": 0.4039,
+     "albedo_sun": 0.3901
+    },
+    {
+     "hex": "#aaaaac",
+     "albedo": 0.4052,
+     "albedo_sun": 0.3889
+    },
+    {
+     "hex": "#a9a9ab",
+     "albedo": 0.4001,
+     "albedo_sun": 0.3828
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4082,
+     "albedo_sun": 0.391
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4061,
+     "albedo_sun": 0.3877
+    },
+    {
+     "hex": "#ababad",
+     "albedo": 0.4099,
+     "albedo_sun": 0.3924
+    },
+    {
+     "hex": "#aaaaac",
+     "albedo": 0.405,
+     "albedo_sun": 0.3864
+    },
+    {
+     "hex": "#a9aaab",
+     "albedo": 0.4036,
+     "albedo_sun": 0.3884
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.4071,
+     "albedo_sun": 0.3957
+    },
+    {
+     "hex": "#aaabac",
+     "albedo": 0.408,
+     "albedo_sun": 0.3999
+    },
+    {
+     "hex": "#abacad",
+     "albedo": 0.4116,
+     "albedo_sun": 0.4047
+    }
+   ]
+  },
+  "forest": {
+   "paint": [
+    {
+     "hex": "#a5a6a7",
+     "albedo": 0.3819,
+     "albedo_sun": 0.3823
+    },
+    {
+     "hex": "#a3a4a5",
+     "albedo": 0.3715,
+     "albedo_sun": 0.3681
+    },
+    {
+     "hex": "#a3a4a4",
+     "albedo": 0.3691,
+     "albedo_sun": 0.3643
+    },
+    {
+     "hex": "#a2a3a3",
+     "albedo": 0.3639,
+     "albedo_sun": 0.3567
+    },
+    {
+     "hex": "#a3a4a5",
+     "albedo": 0.371,
+     "albedo_sun": 0.3631
+    },
+    {
+     "hex": "#a3a4a5",
+     "albedo": 0.3718,
+     "albedo_sun": 0.3607
+    },
+    {
+     "hex": "#a3a5a5",
+     "albedo": 0.3721,
+     "albedo_sun": 0.3622
+    },
+    {
+     "hex": "#a2a4a5",
+     "albedo": 0.3696,
+     "albedo_sun": 0.3601
+    },
+    {
+     "hex": "#a2a3a4",
+     "albedo": 0.3648,
+     "albedo_sun": 0.358
+    },
+    {
+     "hex": "#a2a4a4",
+     "albedo": 0.3679,
+     "albedo_sun": 0.3649
+    },
+    {
+     "hex": "#a3a4a5",
+     "albedo": 0.3701,
+     "albedo_sun": 0.3694
+    },
+    {
+     "hex": "#a4a5a6",
+     "albedo": 0.3764,
+     "albedo_sun": 0.3763
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#a7a8a8",
+     "albedo": 0.3894,
+     "albedo_sun": 0.3909
+    },
+    {
+     "hex": "#a6a7a8",
+     "albedo": 0.3845,
+     "albedo_sun": 0.3836
+    },
+    {
+     "hex": "#a5a6a6",
+     "albedo": 0.3789,
+     "albedo_sun": 0.3755
+    },
+    {
+     "hex": "#a8a9a9",
+     "albedo": 0.3955,
+     "albedo_sun": 0.3849
+    },
+    {
+     "hex": "#a7a8a9",
+     "albedo": 0.3921,
+     "albedo_sun": 0.3879
+    },
+    {
+     "hex": "#a7a8a9",
+     "albedo": 0.3913,
+     "albedo_sun": 0.388
+    },
+    {
+     "hex": "#a1a2a3",
+     "albedo": 0.3612,
+     "albedo_sun": 0.3653
+    },
+    {
+     "hex": "#a1a3a4",
+     "albedo": 0.3639,
+     "albedo_sun": 0.3646
+    },
+    {
+     "hex": "#a3a4a5",
+     "albedo": 0.372,
+     "albedo_sun": 0.3639
+    },
+    {
+     "hex": "#a9aaaa",
+     "albedo": 0.399,
+     "albedo_sun": 0.3974
+    },
+    {
+     "hex": "#abacad",
+     "albedo": 0.412,
+     "albedo_sun": 0.4218
+    },
+    {
+     "hex": "#a5a7a7",
+     "albedo": 0.3842,
+     "albedo_sun": 0.385
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#999b9b",
+     "albedo": 0.3241,
+     "albedo_sun": 0.3142
+    },
+    {
+     "hex": "#97999a",
+     "albedo": 0.3164,
+     "albedo_sun": 0.3066
+    },
+    {
+     "hex": "#999b9b",
+     "albedo": 0.3246,
+     "albedo_sun": 0.3117
+    },
+    {
+     "hex": "#999a9b",
+     "albedo": 0.3225,
+     "albedo_sun": 0.3107
+    },
+    {
+     "hex": "#979899",
+     "albedo": 0.314,
+     "albedo_sun": 0.3046
+    },
+    {
+     "hex": "#969898",
+     "albedo": 0.3105,
+     "albedo_sun": 0.2992
+    },
+    {
+     "hex": "#949697",
+     "albedo": 0.3039,
+     "albedo_sun": 0.2908
+    },
+    {
+     "hex": "#939596",
+     "albedo": 0.3005,
+     "albedo_sun": 0.2884
+    },
+    {
+     "hex": "#999b9c",
+     "albedo": 0.3256,
+     "albedo_sun": 0.3145
+    },
+    {
+     "hex": "#9a9c9d",
+     "albedo": 0.332,
+     "albedo_sun": 0.3238
+    },
+    {
+     "hex": "#989a9b",
+     "albedo": 0.3228,
+     "albedo_sun": 0.3184
+    },
+    {
+     "hex": "#999b9c",
+     "albedo": 0.3269,
+     "albedo_sun": 0.3196
+    }
+   ]
+  },
+  "desert": {
+   "paint": [
+    {
+     "hex": "#b6b1ac",
+     "albedo": 0.4398,
+     "albedo_sun": 0.4389
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4312,
+     "albedo_sun": 0.4286
+    },
+    {
+     "hex": "#b4afaa",
+     "albedo": 0.4283,
+     "albedo_sun": 0.4284
+    },
+    {
+     "hex": "#b3aea9",
+     "albedo": 0.4226,
+     "albedo_sun": 0.4235
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4314,
+     "albedo_sun": 0.43
+    },
+    {
+     "hex": "#b4b0ab",
+     "albedo": 0.4323,
+     "albedo_sun": 0.4296
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4312,
+     "albedo_sun": 0.429
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4308,
+     "albedo_sun": 0.4283
+    },
+    {
+     "hex": "#b4afaa",
+     "albedo": 0.4288,
+     "albedo_sun": 0.4274
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4312,
+     "albedo_sun": 0.4316
+    },
+    {
+     "hex": "#b4afab",
+     "albedo": 0.4313,
+     "albedo_sun": 0.4325
+    },
+    {
+     "hex": "#b5b0ab",
+     "albedo": 0.436,
+     "albedo_sun": 0.4349
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#a4998e",
+     "albedo": 0.3196,
+     "albedo_sun": 0.2867
+    },
+    {
+     "hex": "#a3988e",
+     "albedo": 0.3165,
+     "albedo_sun": 0.2951
+    },
+    {
+     "hex": "#a49a91",
+     "albedo": 0.3254,
+     "albedo_sun": 0.3149
+    },
+    {
+     "hex": "#a0958a",
+     "albedo": 0.3019,
+     "albedo_sun": 0.3153
+    },
+    {
+     "hex": "#a79d94",
+     "albedo": 0.3401,
+     "albedo_sun": 0.33
+    },
+    {
+     "hex": "#a69b92",
+     "albedo": 0.3317,
+     "albedo_sun": 0.3245
+    },
+    {
+     "hex": "#a89f96",
+     "albedo": 0.3462,
+     "albedo_sun": 0.3302
+    },
+    {
+     "hex": "#a9a098",
+     "albedo": 0.3557,
+     "albedo_sun": 0.3408
+    },
+    {
+     "hex": "#a4988e",
+     "albedo": 0.3189,
+     "albedo_sun": 0.306
+    },
+    {
+     "hex": "#a4988d",
+     "albedo": 0.3174,
+     "albedo_sun": 0.3032
+    },
+    {
+     "hex": "#a4998f",
+     "albedo": 0.3229,
+     "albedo_sun": 0.3082
+    },
+    {
+     "hex": "#a89d93",
+     "albedo": 0.3402,
+     "albedo_sun": 0.3107
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#948370",
+     "albedo": 0.2285,
+     "albedo_sun": 0.2199
+    },
+    {
+     "hex": "#91806d",
+     "albedo": 0.218,
+     "albedo_sun": 0.2105
+    },
+    {
+     "hex": "#907f6c",
+     "albedo": 0.2139,
+     "albedo_sun": 0.2164
+    },
+    {
+     "hex": "#907f6c",
+     "albedo": 0.2133,
+     "albedo_sun": 0.2256
+    },
+    {
+     "hex": "#938270",
+     "albedo": 0.2261,
+     "albedo_sun": 0.234
+    },
+    {
+     "hex": "#92816f",
+     "albedo": 0.2225,
+     "albedo_sun": 0.2308
+    },
+    {
+     "hex": "#90806f",
+     "albedo": 0.2187,
+     "albedo_sun": 0.2259
+    },
+    {
+     "hex": "#90806f",
+     "albedo": 0.2191,
+     "albedo_sun": 0.2253
+    },
+    {
+     "hex": "#91806f",
+     "albedo": 0.2205,
+     "albedo_sun": 0.2265
+    },
+    {
+     "hex": "#92816f",
+     "albedo": 0.2224,
+     "albedo_sun": 0.2297
+    },
+    {
+     "hex": "#93816f",
+     "albedo": 0.2243,
+     "albedo_sun": 0.2283
+    },
+    {
+     "hex": "#95836f",
+     "albedo": 0.2286,
+     "albedo_sun": 0.2233
+    }
+   ]
+  },
+  "ice": {
+   "paint": [
+    {
+     "hex": "#c7c6c5",
+     "albedo": 0.5652,
+     "albedo_sun": 0.5549
+    },
+    {
+     "hex": "#c8c8c7",
+     "albedo": 0.5771,
+     "albedo_sun": 0.5688
+    },
+    {
+     "hex": "#c9c9c8",
+     "albedo": 0.5816,
+     "albedo_sun": 0.5769
+    },
+    {
+     "hex": "#cac9c8",
+     "albedo": 0.5828,
+     "albedo_sun": 0.5853
+    },
+    {
+     "hex": "#c9c9c7",
+     "albedo": 0.5804,
+     "albedo_sun": 0.589
+    },
+    {
+     "hex": "#c9c9c7",
+     "albedo": 0.5788,
+     "albedo_sun": 0.5909
+    },
+    {
+     "hex": "#c7c7c5",
+     "albedo": 0.567,
+     "albedo_sun": 0.5735
+    },
+    {
+     "hex": "#c5c5c3",
+     "albedo": 0.5549,
+     "albedo_sun": 0.5551
+    },
+    {
+     "hex": "#c5c4c2",
+     "albedo": 0.549,
+     "albedo_sun": 0.5441
+    },
+    {
+     "hex": "#c4c4c2",
+     "albedo": 0.5466,
+     "albedo_sun": 0.5407
+    },
+    {
+     "hex": "#c6c5c4",
+     "albedo": 0.5576,
+     "albedo_sun": 0.55
+    },
+    {
+     "hex": "#c6c5c4",
+     "albedo": 0.5587,
+     "albedo_sun": 0.55
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#c5c5c4",
+     "albedo": 0.5575,
+     "albedo_sun": 0.5475
+    },
+    {
+     "hex": "#c4c5c4",
+     "albedo": 0.5537,
+     "albedo_sun": 0.5414
+    },
+    {
+     "hex": "#c7c7c6",
+     "albedo": 0.5712,
+     "albedo_sun": 0.561
+    },
+    {
+     "hex": "#cacac8",
+     "albedo": 0.5841,
+     "albedo_sun": 0.5836
+    },
+    {
+     "hex": "#cbcac8",
+     "albedo": 0.588,
+     "albedo_sun": 0.5976
+    },
+    {
+     "hex": "#c9c9c7",
+     "albedo": 0.5784,
+     "albedo_sun": 0.591
+    },
+    {
+     "hex": "#c9c8c6",
+     "albedo": 0.5748,
+     "albedo_sun": 0.5866
+    },
+    {
+     "hex": "#c7c6c3",
+     "albedo": 0.561,
+     "albedo_sun": 0.5616
+    },
+    {
+     "hex": "#c6c6c3",
+     "albedo": 0.5573,
+     "albedo_sun": 0.5491
+    },
+    {
+     "hex": "#c6c5c3",
+     "albedo": 0.5555,
+     "albedo_sun": 0.5451
+    },
+    {
+     "hex": "#c5c5c4",
+     "albedo": 0.5575,
+     "albedo_sun": 0.55
+    },
+    {
+     "hex": "#c5c5c4",
+     "albedo": 0.5578,
+     "albedo_sun": 0.5518
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#d1d1cd",
+     "albedo": 0.6275,
+     "albedo_sun": 0.5991
+    },
+    {
+     "hex": "#d5d5d2",
+     "albedo": 0.6575,
+     "albedo_sun": 0.6327
+    },
+    {
+     "hex": "#d6d6d3",
+     "albedo": 0.6648,
+     "albedo_sun": 0.6523
+    },
+    {
+     "hex": "#d6d6d2",
+     "albedo": 0.6606,
+     "albedo_sun": 0.6695
+    },
+    {
+     "hex": "#d6d5d1",
+     "albedo": 0.6575,
+     "albedo_sun": 0.6871
+    },
+    {
+     "hex": "#d4d4cf",
+     "albedo": 0.6457,
+     "albedo_sun": 0.6824
+    },
+    {
+     "hex": "#d1d0cb",
+     "albedo": 0.6225,
+     "albedo_sun": 0.6472
+    },
+    {
+     "hex": "#cccbc6",
+     "albedo": 0.5901,
+     "albedo_sun": 0.5919
+    },
+    {
+     "hex": "#cac9c4",
+     "albedo": 0.5732,
+     "albedo_sun": 0.5596
+    },
+    {
+     "hex": "#cac9c5",
+     "albedo": 0.5769,
+     "albedo_sun": 0.558
+    },
+    {
+     "hex": "#cdcdc9",
+     "albedo": 0.6013,
+     "albedo_sun": 0.5805
+    },
+    {
+     "hex": "#cfceca",
+     "albedo": 0.6108,
+     "albedo_sun": 0.5857
+    }
+   ]
+  },
+  "grass": {
+   "paint": [
+    {
+     "hex": "#a9a9a8",
+     "albedo": 0.3935,
+     "albedo_sun": 0.3947
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3852,
+     "albedo_sun": 0.3822
+    },
+    {
+     "hex": "#a7a6a5",
+     "albedo": 0.382,
+     "albedo_sun": 0.3782
+    },
+    {
+     "hex": "#a5a5a4",
+     "albedo": 0.3762,
+     "albedo_sun": 0.3707
+    },
+    {
+     "hex": "#a7a6a6",
+     "albedo": 0.3821,
+     "albedo_sun": 0.3763
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3846,
+     "albedo_sun": 0.3767
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3846,
+     "albedo_sun": 0.3774
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3825,
+     "albedo_sun": 0.3741
+    },
+    {
+     "hex": "#a6a5a5",
+     "albedo": 0.3775,
+     "albedo_sun": 0.3716
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3809,
+     "albedo_sun": 0.3779
+    },
+    {
+     "hex": "#a7a6a6",
+     "albedo": 0.3826,
+     "albedo_sun": 0.3821
+    },
+    {
+     "hex": "#a8a8a7",
+     "albedo": 0.389,
+     "albedo_sun": 0.3893
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#a4a4a3",
+     "albedo": 0.3687,
+     "albedo_sun": 0.3649
+    },
+    {
+     "hex": "#a1a09f",
+     "albedo": 0.3527,
+     "albedo_sun": 0.3407
+    },
+    {
+     "hex": "#a3a3a2",
+     "albedo": 0.364,
+     "albedo_sun": 0.3537
+    },
+    {
+     "hex": "#a2a2a1",
+     "albedo": 0.3607,
+     "albedo_sun": 0.3508
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3504,
+     "albedo_sun": 0.3394
+    },
+    {
+     "hex": "#a1a1a0",
+     "albedo": 0.355,
+     "albedo_sun": 0.3543
+    },
+    {
+     "hex": "#a1a1a1",
+     "albedo": 0.3567,
+     "albedo_sun": 0.348
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3508,
+     "albedo_sun": 0.3427
+    },
+    {
+     "hex": "#9c9c9b",
+     "albedo": 0.3321,
+     "albedo_sun": 0.323
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.3459,
+     "albedo_sun": 0.3401
+    },
+    {
+     "hex": "#a2a2a1",
+     "albedo": 0.3604,
+     "albedo_sun": 0.3539
+    },
+    {
+     "hex": "#a2a2a1",
+     "albedo": 0.3597,
+     "albedo_sun": 0.3509
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#9f9e9d",
+     "albedo": 0.3414,
+     "albedo_sun": 0.332
+    },
+    {
+     "hex": "#9d9d9b",
+     "albedo": 0.3348,
+     "albedo_sun": 0.3238
+    },
+    {
+     "hex": "#9e9e9c",
+     "albedo": 0.3387,
+     "albedo_sun": 0.327
+    },
+    {
+     "hex": "#9e9e9c",
+     "albedo": 0.3381,
+     "albedo_sun": 0.3291
+    },
+    {
+     "hex": "#9d9d9c",
+     "albedo": 0.3353,
+     "albedo_sun": 0.3311
+    },
+    {
+     "hex": "#9d9d9c",
+     "albedo": 0.3347,
+     "albedo_sun": 0.3299
+    },
+    {
+     "hex": "#9b9b9a",
+     "albedo": 0.3263,
+     "albedo_sun": 0.3178
+    },
+    {
+     "hex": "#999998",
+     "albedo": 0.3165,
+     "albedo_sun": 0.3055
+    },
+    {
+     "hex": "#9c9c9b",
+     "albedo": 0.3298,
+     "albedo_sun": 0.3202
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.3451,
+     "albedo_sun": 0.3382
+    },
+    {
+     "hex": "#9f9f9d",
+     "albedo": 0.3431,
+     "albedo_sun": 0.3386
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3504,
+     "albedo_sun": 0.3443
+    }
+   ]
+  },
+  "farm": {
+   "paint": [
+    {
+     "hex": "#a9a9a8",
+     "albedo": 0.3934,
+     "albedo_sun": 0.3955
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3842,
+     "albedo_sun": 0.3828
+    },
+    {
+     "hex": "#a7a6a5",
+     "albedo": 0.3817,
+     "albedo_sun": 0.3789
+    },
+    {
+     "hex": "#a6a5a4",
+     "albedo": 0.3754,
+     "albedo_sun": 0.3704
+    },
+    {
+     "hex": "#a7a7a5",
+     "albedo": 0.3824,
+     "albedo_sun": 0.376
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3841,
+     "albedo_sun": 0.3751
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3845,
+     "albedo_sun": 0.377
+    },
+    {
+     "hex": "#a6a7a5",
+     "albedo": 0.3818,
+     "albedo_sun": 0.3743
+    },
+    {
+     "hex": "#a5a6a5",
+     "albedo": 0.377,
+     "albedo_sun": 0.3716
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3799,
+     "albedo_sun": 0.378
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3815,
+     "albedo_sun": 0.3817
+    },
+    {
+     "hex": "#a8a8a7",
+     "albedo": 0.3891,
+     "albedo_sun": 0.3889
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#a1a09f",
+     "albedo": 0.3524,
+     "albedo_sun": 0.3355
+    },
+    {
+     "hex": "#9e9e9c",
+     "albedo": 0.3396,
+     "albedo_sun": 0.3297
+    },
+    {
+     "hex": "#a3a2a1",
+     "albedo": 0.3608,
+     "albedo_sun": 0.3529
+    },
+    {
+     "hex": "#9b9b99",
+     "albedo": 0.3252,
+     "albedo_sun": 0.3232
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3508,
+     "albedo_sun": 0.3427
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.345,
+     "albedo_sun": 0.3478
+    },
+    {
+     "hex": "#a2a3a2",
+     "albedo": 0.3625,
+     "albedo_sun": 0.3606
+    },
+    {
+     "hex": "#a5a6a5",
+     "albedo": 0.3777,
+     "albedo_sun": 0.3684
+    },
+    {
+     "hex": "#9e9f9e",
+     "albedo": 0.3437,
+     "albedo_sun": 0.3394
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.346,
+     "albedo_sun": 0.3449
+    },
+    {
+     "hex": "#9e9f9e",
+     "albedo": 0.3434,
+     "albedo_sun": 0.3277
+    },
+    {
+     "hex": "#9e9e9d",
+     "albedo": 0.3395,
+     "albedo_sun": 0.3228
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#9f9e9d",
+     "albedo": 0.3416,
+     "albedo_sun": 0.3327
+    },
+    {
+     "hex": "#9c9c9a",
+     "albedo": 0.3306,
+     "albedo_sun": 0.3205
+    },
+    {
+     "hex": "#9e9e9c",
+     "albedo": 0.3374,
+     "albedo_sun": 0.3261
+    },
+    {
+     "hex": "#9e9d9c",
+     "albedo": 0.3365,
+     "albedo_sun": 0.3272
+    },
+    {
+     "hex": "#9d9c9b",
+     "albedo": 0.3324,
+     "albedo_sun": 0.3263
+    },
+    {
+     "hex": "#9c9c9b",
+     "albedo": 0.3319,
+     "albedo_sun": 0.3238
+    },
+    {
+     "hex": "#9a9a99",
+     "albedo": 0.321,
+     "albedo_sun": 0.3123
+    },
+    {
+     "hex": "#989897",
+     "albedo": 0.313,
+     "albedo_sun": 0.3032
+    },
+    {
+     "hex": "#9c9d9b",
+     "albedo": 0.3322,
+     "albedo_sun": 0.3232
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.3454,
+     "albedo_sun": 0.3388
+    },
+    {
+     "hex": "#9f9f9d",
+     "albedo": 0.343,
+     "albedo_sun": 0.3392
+    },
+    {
+     "hex": "#a0a09e",
+     "albedo": 0.348,
+     "albedo_sun": 0.3417
+    }
+   ]
+  },
+  "city": {
+   "paint": [
+    {
+     "hex": "#a8a8a7",
+     "albedo": 0.391,
+     "albedo_sun": 0.3939
+    },
+    {
+     "hex": "#a6a7a5",
+     "albedo": 0.3814,
+     "albedo_sun": 0.3805
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3786,
+     "albedo_sun": 0.3763
+    },
+    {
+     "hex": "#a5a5a4",
+     "albedo": 0.3734,
+     "albedo_sun": 0.3676
+    },
+    {
+     "hex": "#a6a7a5",
+     "albedo": 0.3814,
+     "albedo_sun": 0.3733
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3843,
+     "albedo_sun": 0.3738
+    },
+    {
+     "hex": "#a7a8a6",
+     "albedo": 0.3859,
+     "albedo_sun": 0.3772
+    },
+    {
+     "hex": "#a6a7a6",
+     "albedo": 0.383,
+     "albedo_sun": 0.3748
+    },
+    {
+     "hex": "#a5a6a5",
+     "albedo": 0.378,
+     "albedo_sun": 0.3724
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3795,
+     "albedo_sun": 0.3775
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3801,
+     "albedo_sun": 0.3805
+    },
+    {
+     "hex": "#a7a7a6",
+     "albedo": 0.3859,
+     "albedo_sun": 0.3875
+    }
+   ],
+   "coupled": [
+    {
+     "hex": "#acacac",
+     "albedo": 0.4127,
+     "albedo_sun": 0.4019
+    },
+    {
+     "hex": "#a1a2a1",
+     "albedo": 0.3577,
+     "albedo_sun": 0.355
+    },
+    {
+     "hex": "#a3a3a3",
+     "albedo": 0.3662,
+     "albedo_sun": 0.3673
+    },
+    {
+     "hex": "#a5a6a5",
+     "albedo": 0.3792,
+     "albedo_sun": 0.38
+    },
+    {
+     "hex": "#acacab",
+     "albedo": 0.4112,
+     "albedo_sun": 0.4097
+    },
+    {
+     "hex": "#b0b0b0",
+     "albedo": 0.4324,
+     "albedo_sun": 0.4273
+    },
+    {
+     "hex": "#b0b1b0",
+     "albedo": 0.4369,
+     "albedo_sun": 0.4286
+    },
+    {
+     "hex": "#b0b0b0",
+     "albedo": 0.4327,
+     "albedo_sun": 0.4308
+    },
+    {
+     "hex": "#a4a4a4",
+     "albedo": 0.3706,
+     "albedo_sun": 0.3701
+    },
+    {
+     "hex": "#a0a1a0",
+     "albedo": 0.3516,
+     "albedo_sun": 0.3493
+    },
+    {
+     "hex": "#a6a6a6",
+     "albedo": 0.3805,
+     "albedo_sun": 0.3775
+    },
+    {
+     "hex": "#a8a9a9",
+     "albedo": 0.3953,
+     "albedo_sun": 0.3966
+    }
+   ],
+   "climate": [
+    {
+     "hex": "#9b9c9b",
+     "albedo": 0.3283,
+     "albedo_sun": 0.326
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3163,
+     "albedo_sun": 0.3113
+    },
+    {
+     "hex": "#999998",
+     "albedo": 0.3179,
+     "albedo_sun": 0.3163
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3159,
+     "albedo_sun": 0.3204
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3153,
+     "albedo_sun": 0.3221
+    },
+    {
+     "hex": "#989997",
+     "albedo": 0.3139,
+     "albedo_sun": 0.3163
+    },
+    {
+     "hex": "#989998",
+     "albedo": 0.3166,
+     "albedo_sun": 0.3172
+    },
+    {
+     "hex": "#979897",
+     "albedo": 0.3114,
+     "albedo_sun": 0.311
+    },
+    {
+     "hex": "#999a99",
+     "albedo": 0.3215,
+     "albedo_sun": 0.325
+    },
+    {
+     "hex": "#9a9b9a",
+     "albedo": 0.3247,
+     "albedo_sun": 0.3292
+    },
+    {
+     "hex": "#979897",
+     "albedo": 0.3123,
+     "albedo_sun": 0.317
+    },
+    {
+     "hex": "#989999",
+     "albedo": 0.3172,
+     "albedo_sun": 0.3175
+    }
+   ]
+  }
+ },
+ "available": {
+  "today": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "ocean": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "forest": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "desert": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "ice": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "grass": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "farm": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  },
+  "city": {
+   "paint": true,
+   "coupled": true,
+   "climate": true
+  }
+ },
+ "temperature": {
+  "today": {
+   "paint": -27.15,
+   "coupled": -27.07,
+   "climate": -27.07
+  },
+  "ocean": {
+   "paint": -25.01,
+   "coupled": -27.44,
+   "climate": -27.47
+  },
+  "forest": {
+   "paint": -24.75,
+   "coupled": -26.59,
+   "climate": -19.35
+  },
+  "desert": {
+   "paint": -31.34,
+   "coupled": -19.84,
+   "climate": -11.98
+  },
+  "ice": {
+   "paint": -47.11,
+   "coupled": -46.97,
+   "climate": -54.7
+  },
+  "grass": {
+   "paint": -26.11,
+   "coupled": -22.94,
+   "climate": -21.17
+  },
+  "farm": {
+   "paint": -26.1,
+   "coupled": -22.41,
+   "climate": -20.99
+  },
+  "city": {
+   "paint": -25.98,
+   "coupled": -27.3,
+   "climate": -20.33
+  }
+ },
+ "drift": {
+  "today": [
+   0.0,
+   4.123,
+   4.123,
+   6.403,
+   5.196,
+   5.196,
+   6.403,
+   8.124,
+   9.274,
+   8.124,
+   5.196,
+   3.464
+  ],
+  "ocean": [
+   0.0,
+   5.196,
+   5.196,
+   6.928,
+   3.464,
+   1.732,
+   1.732,
+   3.464,
+   4.123,
+   5.196,
+   3.464,
+   2.449
+  ],
+  "forest": [
+   0.0,
+   1.414,
+   3.464,
+   1.732,
+   1.0,
+   1.0,
+   9.849,
+   8.775,
+   6.403,
+   3.464,
+   7.55,
+   2.449
+  ],
+  "desert": [
+   0.0,
+   1.414,
+   3.162,
+   6.928,
+   7.81,
+   4.899,
+   10.77,
+   13.191,
+   1.0,
+   1.414,
+   1.0,
+   7.55
+  ],
+  "ice": [
+   0.0,
+   1.0,
+   3.464,
+   8.124,
+   8.775,
+   6.403,
+   5.385,
+   2.449,
+   1.732,
+   1.414,
+   0.0,
+   0.0
+  ],
+  "grass": [
+   0.0,
+   6.403,
+   1.732,
+   3.464,
+   6.928,
+   5.196,
+   4.69,
+   6.928,
+   13.856,
+   8.66,
+   3.464,
+   3.464
+  ],
+  "farm": [
+   0.0,
+   4.69,
+   3.464,
+   9.849,
+   1.0,
+   2.449,
+   4.359,
+   9.381,
+   3.317,
+   2.449,
+   3.317,
+   4.123
+  ],
+  "city": [
+   0.0,
+   18.493,
+   15.588,
+   11.576,
+   1.0,
+   6.928,
+   7.55,
+   6.928,
+   13.856,
+   20.224,
+   10.392,
+   5.831
+  ]
+ },
+ "drift_categories": {
+  "Oceans": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.414,
+   1.414,
+   1.414,
+   1.0,
+   0.0
+  ],
+  "Fresh Water": [
+   0.0,
+   3.464,
+   5.831,
+   4.123,
+   1.414,
+   6.557,
+   19.105,
+   26.646,
+   27.749,
+   24.29,
+   13.928,
+   5.831
+  ],
+  "Snow and Ice": [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.414,
+   1.414,
+   1.414,
+   1.414,
+   1.0,
+   0.0
+  ],
+  "Deserts": [
+   0.0,
+   2.236,
+   3.742,
+   4.123,
+   3.464,
+   3.0,
+   1.414,
+   1.414,
+   3.742,
+   3.742,
+   1.414,
+   1.414
+  ],
+  "Forests": [
+   0.0,
+   2.236,
+   3.162,
+   6.708,
+   27.946,
+   65.031,
+   89.118,
+   91.356,
+   92.531,
+   88.369,
+   72.208,
+   33.121
+  ],
+  "Grasslands": [
+   0.0,
+   5.831,
+   8.246,
+   4.583,
+   23.958,
+   45.717,
+   89.911,
+   111.023,
+   112.947,
+   94.08,
+   59.975,
+   29.58
+  ],
+  "Shrublands": [
+   0.0,
+   1.732,
+   4.899,
+   5.477,
+   5.385,
+   6.782,
+   92.785,
+   146.717,
+   145.276,
+   91.853,
+   18.138,
+   1.414
+  ],
+  "Croplands": [
+   0.0,
+   18.547,
+   24.839,
+   9.899,
+   62.777,
+   72.622,
+   78.861,
+   87.824,
+   92.919,
+   93.386,
+   87.098,
+   56.125
+  ],
+  "Wetlands": [
+   0.0,
+   3.742,
+   7.0,
+   11.358,
+   9.539,
+   33.66,
+   182.299,
+   235.002,
+   237.914,
+   206.497,
+   80.331,
+   22.517
+  ],
+  "Urban Areas": [
+   0.0,
+   18.028,
+   20.833,
+   4.243,
+   15.395,
+   19.442,
+   21.448,
+   24.658,
+   26.646,
+   27.821,
+   28.231,
+   19.672
+  ],
+  "Mountains": [
+   0.0,
+   7.55,
+   6.928,
+   4.583,
+   14.866,
+   24.062,
+   39.128,
+   46.669,
+   48.929,
+   42.438,
+   29.749,
+   16.882
+  ],
+  "Total Land Mean": [
+   0.0,
+   4.123,
+   6.403,
+   2.828,
+   11.533,
+   22.361,
+   47.212,
+   56.471,
+   58.189,
+   49.487,
+   30.903,
+   15.652
+  ],
+  "Total Ocean Mean": [
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.414,
+   1.414,
+   1.732,
+   1.732,
+   1.732,
+   1.732,
+   1.414
+  ],
+  "Total Earth Mean": [
+   0.0,
+   2.449,
+   3.317,
+   1.732,
+   7.483,
+   14.142,
+   26.796,
+   33.181,
+   33.675,
+   29.086,
+   18.601,
+   9.381
+  ]
+ }
+}
