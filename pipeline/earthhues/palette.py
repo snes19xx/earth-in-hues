@@ -52,3 +52,32 @@ def write_palette(categories_json, out_dir) -> Path:
     path = Path(out_dir) / "palette.json"
     path.write_text(json.dumps(build_palette(json.loads(Path(categories_json).read_text())), indent=1))
     return path
+
+
+# the colour stripes figure: surfaces in the original order, then the three totals
+STRIPES = [
+    ("Oceans", "Oceans"),
+    ("Fresh Water", "Fresh Water"),
+    ("Snow and Ice", "Snow and Ice"),
+    ("Deserts", "Deserts"),
+    ("Mountains", "Mountains"),
+    ("Forests", "Forests"),
+    ("Grasslands", "Grasslands"),
+    ("Shrublands", "Shrublands"),
+    ("Croplands", "Croplands"),
+    ("Wetlands", "Wetlands"),
+    ("Urban Areas", "Urban Areas"),
+    ("Total land", "Total Land Mean"),
+    ("Total ocean", "Total Ocean Mean"),
+    ("Total Earth", "Total Earth Mean"),
+]
+
+
+def build_stripes(records: list[dict]) -> list[dict]:
+    return [{"name": name, "months": [r[key] for r in records], "total": key.startswith("Total")} for name, key in STRIPES]
+
+
+def write_stripes(categories_json, out_dir) -> Path:
+    path = Path(out_dir) / "stripes.json"
+    path.write_text(json.dumps(build_stripes(json.loads(Path(categories_json).read_text())), indent=1))
+    return path

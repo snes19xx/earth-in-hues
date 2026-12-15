@@ -14,7 +14,7 @@ from .sources import Sources
 from .export import write_all
 from .hexgrid import write_hexgrid
 from .lookups import write_lookups
-from .palette import write_palette
+from .palette import write_palette, write_stripes
 from .simulate import build_climate_levels
 from .worlds import CLIMATE_FILE, build_inputs
 
@@ -102,7 +102,8 @@ def cmd_climate(args) -> None:
 
 
 def cmd_palette(args) -> None:
-    print(f"wrote {write_palette(Path(args.out) / 'earth_hues.json', args.web)}")
+    source = Path(args.out) / "earth_hues.json"
+    print(f"wrote {write_palette(source, args.web)} and {write_stripes(source, args.web)}")
 
 
 def build_parser() -> argparse.ArgumentParser:

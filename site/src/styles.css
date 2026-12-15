@@ -171,3 +171,17 @@ canvas.square { width: min(640px, 100%); }
   .disks canvas { width: 160px; height: 160px; }
   .title { position: static; writing-mode: horizontal-tb; font-size: 48px; margin-bottom: 24px; }
 }
+
+/* charts, in the juneplot style */
+.chart { margin: 0; }
+.chart h3 { font-weight: normal; font-size: 20px; margin: 0 0 2px; }
+.chart-subtitle { font-family: var(--italic); font-style: italic; font-size: 14px; color: var(--slate); margin: 0 0 10px; }
+.chart svg { display: block; max-width: 100%; height: auto; }
+.chart svg text { font-family: var(--serif); fill: var(--ink); }
+.chart .unit { font-family: var(--italic); font-style: italic; font-size: 12px; fill: var(--slate); }
+.chart .end-label { font-size: 12px; }
+.chart .row-label { font-size: 13px; fill: var(--slate); }
+.chart .row-label.total { fill: var(--ink); }
+.chart-note { font-family: var(--italic); font-style: italic; font-size: 12px; color: var(--slate); margin: 6px 0 0; }
+.chart-row { display: flex; flex-wrap: wrap; gap: 56px; justify-content: center; align-items: flex-start; }
+.chart .value-label { font-size: 12px; fill: var(--slate); }
