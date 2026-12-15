@@ -82,11 +82,11 @@ def _with_aerosol(surface, dem, lats, month_index, clouds, tau550, angstrom, ssa
     mu = cos_solar_zenith(lats, month_index)[None, :, None]
     tau_a = spectral_depth(tau550, angstrom)
     lit = daylight(lats, month_index)[None, :, None]
-    atmosphere = top_of_atmosphere_with_aerosol(surface, tau, mu, tau_a, ssa, g)
+    atmosphere = surface + (top_of_atmosphere_with_aerosol(surface, tau, mu, tau_a, ssa, g) - surface) * lit
     return {
         "surface": surface,
-        "atmosphere": surface + (atmosphere - surface) * lit,
-        "space": surface + (add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)) - surface) * lit,
+        "atmosphere": atmosphere,
+        "space": add_clouds(atmosphere, clouds[None], cloud_albedo(CLOUD_OPTICAL_THICKNESS)),
     }
 
 

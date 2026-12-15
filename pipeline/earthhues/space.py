@@ -39,17 +39,17 @@ def month_views(
 def views_from_surface(surface, dem, lats, month_index: int, cloud_fraction, thickness: float = CLOUD_OPTICAL_THICKNESS):
     """Surface, surface plus air, and surface plus air and clouds, all linear reflectance.
 
-    Where the sun never rises that month there is no lit air or cloud to see, so the
-    air and space views fall back to the surface itself, through a short twilight.
+    Where the sun never rises that month the air's scattered light fades out (it would
+    blow up at a grazing sun); surface and clouds stay.
     """
     tau = optical_depth(dem)
     mu = cos_solar_zenith(lats, month_index)[None, :, None]
     lit = daylight(lats, month_index)[None, :, None]
-    atmosphere = top_of_atmosphere(surface, tau, mu)
+    atmosphere = surface + (top_of_atmosphere(surface, tau, mu) - surface) * lit
     return {
         "surface": surface,
-        "atmosphere": surface + (atmosphere - surface) * lit,
-        "space": surface + (add_clouds(atmosphere, cloud_fraction[None, :, :], cloud_albedo(thickness)) - surface) * lit,
+        "atmosphere": atmosphere,
+        "space": add_clouds(atmosphere, cloud_fraction[None, :, :], cloud_albedo(thickness)),
     }
 
 

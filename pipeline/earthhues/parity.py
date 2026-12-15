@@ -21,7 +21,7 @@ def sample(surface, dem, lat, month, cloud, aod, kind) -> dict:
     lit = daylight(np.array([lat]), month)[None, :, None]
     clear = top_of_atmosphere_with_aerosol(s, tau, mu, tau_a, t["ssa"], t["g"])
     atmosphere = s + (clear - s) * lit
-    space = s + (add_clouds(clear, np.array([[[cloud]]]), cloud_albedo()) - s) * lit
+    space = add_clouds(atmosphere, np.array([[[cloud]]]), cloud_albedo())
     return {
         "surface": [float(v) for v in surface],
         "dem": float(dem),

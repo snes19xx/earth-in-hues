@@ -85,9 +85,10 @@ export function pixel(s) {
   const mu = cosSolarZenith(s.lat, s.month);
   const lit = daylight(s.lat, s.month);
   const clear = withAerosol(s.surface, tau, mu, spectralDepth(s.aod, s.angstrom), s.ssa, s.g);
+  const air = clear.map((v, i) => s.surface[i] + (v - s.surface[i]) * lit);
   return {
     surface: s.surface,
-    atmosphere: clear.map((v, i) => s.surface[i] + (v - s.surface[i]) * lit),
-    space: addClouds(clear, s.cloud).map((v, i) => s.surface[i] + (v - s.surface[i]) * lit),
+    atmosphere: air,
+    space: addClouds(air, s.cloud),
   };
 }
