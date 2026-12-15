@@ -86,7 +86,7 @@ export function createPlate(canvas) {
   const blank = { width: 1, height: 1, data: new Uint8Array(4) };
   for (const name of ["u_lookup", "u_elevation", "u_types"]) image2d(name, blank);
   for (const name of ["u_surface", "u_clouds", "u_aod"]) imageArray(name, { width: 1, height: 1, layers: [new Uint8Array(4)] });
-  floats("u_zonal", new Float32Array(2), 1, 1, 2);
+  floats("u_zonal", new Float32Array(4), 1, 1, 4);
   floats("u_direct", new Float32Array(4), 1, 1, 4);
 
   gl.uniform1f(loc("u_cloudAlbedo"), cloudAlbedo());
@@ -109,7 +109,7 @@ export function createPlate(canvas) {
     setAod: (bitmaps) => imageArray("u_aod", { width: bitmaps[0].width, height: bitmaps[0].height, layers: bitmaps }),
     setElevation: (bitmap) => image2d("u_elevation", bitmap),
     setTypes: (bitmap) => image2d("u_types", bitmap, true),
-    setZonal: ({ data, width, height }) => floats("u_zonal", data, width, height, 2),
+    setZonal: ({ data, width, height }) => floats("u_zonal", data, width, height, 4),
 
     draw(state) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);

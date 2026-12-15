@@ -152,8 +152,10 @@ void main() {
     }
   } else {
     int band = clamp(int(floor((lat + 90.0) / BAND_DEG)), 0, BANDS - 1);
-    vec2 z = texelFetch(u_zonal, ivec2(band, month), 0).rg;
-    cloud = z.r;
+    vec4 z = texelFetch(u_zonal, ivec2(band, month), 0);
+    // the world's band cloud amount, drawn with today's cloud pattern rescaled to that mean
+    float pattern = texture(u_clouds, vec3(uv, float(month))).r;
+    cloud = clamp(pattern * z.r / max(z.b, 0.02), 0.0, 1.0);
     tau550 = u_clean ? 0.0 : z.g;
     type = u_type;
   }

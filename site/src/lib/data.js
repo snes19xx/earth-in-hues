@@ -32,14 +32,46 @@ export function loadBitmap(url) {
 
 export const loadMonths = (urlFor) => Promise.all(Array.from({ length: 12 }, (_, m) => loadBitmap(urlFor(m))));
 
-/** Cloud fraction and AOD per (band, month) for one world, RG float texels, south to north. */
-export function zonalTexels(tables, world) {
+/** Mean of the red channel (0-1) per latitude band, south to north; image rows run north to south. */
+export function bandMeans(pixels, width, height, bands) {
+  const sums = new Float64Array(bands);
+  const counts = new Float64Array(bands);
+  for (let y = 0; y < height; y++) {
+    const band = Math.min(bands - 1, Math.floor(((height - 1 - y) * bands) / height));
+    for (let x = 0; x < width; x++) sums[band] += pixels[4 * (y * width + x)] / 255;
+    counts[band] += width;
+  }
+  return Float32Array.from(sums, (s, b) => s / counts[b]);
+}
+
+/** Today's cloud fraction per (month, band), from the 12 cloud rasters. */
+export function todayCloudZonal(bands) {
+  return once(`today-cloud-zonal-${bands}`, async () => {
+    const bitmaps = await loadMonths(cloudUrl);
+    const out = new Float32Array(12 * bands);
+    bitmaps.forEach((bitmap, m) => {
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(bitmap, 0, 0);
+      out.set(bandMeans(ctx.getImageData(0, 0, bitmap.width, bitmap.height).data, bitmap.width, bitmap.height, bands), m * bands);
+    });
+    return out;
+  });
+}
+
+/**
+ * Per (band, month) RGBA float texels for one world, south to north: its cloud fraction,
+ * its AOD, and today's cloud fraction (so the shader can rescale today's cloud pattern).
+ */
+export function zonalTexels(tables, world, todayZonal) {
   const bands = tables.bands;
-  const out = new Float32Array(bands * 12 * 2);
+  const out = new Float32Array(bands * 12 * 4);
   for (let m = 0; m < 12; m++) {
     for (let b = 0; b < bands; b++) {
-      out[2 * (m * bands + b)] = tables.clouds[world][m][b];
-      out[2 * (m * bands + b) + 1] = tables.aod[world][m][b];
+      const k = 4 * (m * bands + b);
+      out[k] = tables.clouds[world][m][b];
+      out[k + 1] = tables.aod[world][m][b];
+      out[k + 2] = todayZonal[m * bands + b];
     }
   }
   return { data: out, width: bands, height: 12 };
