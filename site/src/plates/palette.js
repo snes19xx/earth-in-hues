@@ -3,30 +3,49 @@ import { loadJson } from "../lib/data.js";
 import { rgbOf, seasonCards } from "../lib/palette.js";
 import { element, section } from "./common.js";
 
-const IMAGES = `${import.meta.env.BASE_URL}images/`;
+const SVG = "http://www.w3.org/2000/svg";
+const R = 58; // hexagon radius, centre to corner
+const W = Math.sqrt(3) * R; // pointy-top width
+const ROW = 1.5 * R;
+const LATTICE = { cols: 15, rows: 5, width: 1400 };
+// the filled band: two rows of six on the lattice, rows 1 and 2, starting at column 4
+const BAND = { row: 1, col: 4, perRow: 6 };
+const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
-// light text on dark swatches, ink on pale ones
+function svg(tag, attrs, parent) {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent?.append(el);
+  return el;
+}
+
+function hexPoints(cx, cy, r) {
+  return Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 180) * (60 * i - 90);
+    return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+}
+
+function centre(col, row) {
+  return [W / 2 + col * W + (row % 2) * (W / 2), R + row * ROW];
+}
+
 function inkFor(hex) {
   const [r, g, b] = rgbOf(hex).map((v) => v / 255);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? "#151516" : "#f2eee6";
 }
 
-function card(entry, hasPhoto, large) {
-  const el = document.createElement(large ? "div" : "button");
-  el.className = `pcard${large ? " large" : ""}${hasPhoto ? " photo" : ""}`;
-  el.style.setProperty("--c", entry.hex);
-  el.style.setProperty("--ink", inkFor(entry.hex));
-  if (hasPhoto) el.style.backgroundImage = `url(${IMAGES}${entry.slug}${large ? "" : "-small"}.webp)`;
-  if (!large) el.setAttribute("aria-label", `${entry.name}, ${entry.hex}`);
-
-  const square = element(el, "div", "psq");
-  element(square, "div", "pname", entry.name);
-  if (large) element(square, "div", "plabel", "annual mean colour");
-  element(square, "div", "phex", entry.hex);
-  if (large) element(square, "div", "pmonths-label", "January to December");
-  const strip = element(square, "div", "pmonths");
-  for (const hex of entry.months) element(strip, "i").style.background = hex;
-  return el;
+function label(parent, x, y, entry, scale = 1) {
+  const ink = inkFor(entry.hex);
+  const words = entry.name.toUpperCase().split(" ");
+  const lines = words.length > 2 ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")] : words.length === 2 && entry.name.length > 10 ? words : [entry.name.toUpperCase()];
+  const top = y - (lines.length * 12 * scale) / 2;
+  lines.forEach((line, i) => {
+    const t = svg("text", { x, y: top + i * 12 * scale + 4 * scale, "text-anchor": "middle", class: "hname", fill: ink, "font-size": 9.5 * scale }, parent);
+    t.textContent = line;
+  });
+  const h = svg("text", { x, y: top + lines.length * 12 * scale + 9 * scale, "text-anchor": "middle", class: "hhex", fill: ink, "font-size": 8.5 * scale }, parent);
+  h.textContent = entry.hex;
 }
 
 function seasonRow(entry) {
@@ -44,42 +63,69 @@ function seasonRow(entry) {
   return row;
 }
 
+function detail(entry) {
+  const panel = document.createElement("div");
+  panel.className = "ppanel";
+  const big = svg("svg", { viewBox: "0 0 440 420", width: 440, height: 420, class: "hbig" }, panel);
+  svg("polygon", { points: hexPoints(220, 210, 205), fill: entry.hex, stroke: "#151516", "stroke-width": 2 }, big);
+  label(big, 220, 210, entry, 2.8);
+
+  const strip = svg("svg", { viewBox: "0 0 816 100", width: 816, height: 100, class: "hmonths" }, panel);
+  entry.months.forEach((hex, m) => {
+    const x = 34 + m * 68;
+    svg("polygon", { points: hexPoints(x, 38, 34), fill: hex, stroke: "#151516", "stroke-width": 1.2 }, strip);
+    const t = svg("text", { x, y: 96, "text-anchor": "middle", class: "hmonth" }, strip);
+    t.textContent = MONTHS[m];
+  });
+  panel.append(seasonRow(entry));
+  return panel;
+}
+
 export async function mountPalette(parent) {
   const el = section(parent, "plate palette-plate");
+  element(el, "h1", "title", "Earth in Hues");
   const head = element(el, "header", "masthead");
-  element(head, "h1", null, "What colour is the Earth?");
+  element(head, "h2", null, "What colour is the Earth?");
   element(head, "p", "deck", "The observed mean colour of each surface, over a year");
   element(head, "p", "note", "NASA Blue Marble composites, averaged in linear light.");
   element(head, "p", "byline", "· Sandesh Bhandari, 2026");
-  const grid = element(el, "div", "palette");
 
-  const [palette, photos] = await Promise.all([loadJson("palette.json"), loadJson("photos.json")]);
+  const palette = await loadJson("palette.json");
+  const height = R * 2 + (LATTICE.rows - 1) * ROW;
+  const board = svg("svg", { viewBox: `0 0 ${LATTICE.width} ${height}`, class: "palette" }, el);
+
+  // faint empty lattice behind the colours
+  const lattice = svg("g", { class: "lattice" }, board);
+  for (let row = 0; row < LATTICE.rows; row++) {
+    for (let col = -1; col < LATTICE.cols; col++) {
+      const [x, y] = centre(col, row);
+      svg("polygon", { points: hexPoints(x, y, R) }, lattice);
+    }
+  }
 
   const overlay = element(document.body, "div", "poverlay");
   const close = () => overlay.classList.remove("open");
   overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-
   const open = (entry) => {
-    const panel = document.createElement("div");
-    panel.className = "ppanel";
+    const panel = detail(entry);
     const shut = element(panel, "button", "pclose", "×");
     shut.setAttribute("aria-label", "Close");
     shut.onclick = close;
-    panel.append(card(entry, Boolean(photos[entry.slug]), true), seasonRow(entry));
-    if (photos[entry.slug]) {
-      const credit = element(panel, "a", "pcredit", `Photo: ${photos[entry.slug].credit}`);
-      credit.href = photos[entry.slug].url;
-    }
     overlay.replaceChildren(panel);
     overlay.classList.add("open");
   };
 
   palette.forEach((entry, i) => {
-    const small = card(entry, Boolean(photos[entry.slug]), false);
-    small.style.animationDelay = `${i * 50}ms`;
-    small.onclick = () => open(entry);
-    grid.append(small);
+    const row = BAND.row + Math.floor(i / BAND.perRow);
+    const [x, y] = centre(BAND.col + (i % BAND.perRow), row);
+    const cell = svg("g", { class: "cell", tabindex: 0, role: "button", "aria-label": `${entry.name}, ${entry.hex}` }, board);
+    cell.style.animationDelay = `${i * 45}ms`;
+    cell.style.transformOrigin = `${x}px ${y}px`;
+    svg("polygon", { points: hexPoints(x, y, R), fill: entry.hex }, cell);
+    label(cell, x, y, entry);
+    cell.addEventListener("click", () => open(entry));
+    cell.addEventListener("keydown", (e) => { if (e.key === "Enter") open(entry); });
   });
   return { name: "palette" };
 }

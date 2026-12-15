@@ -111,32 +111,21 @@ canvas.square { width: min(640px, 100%); }
 
 /* masthead, top left, in Jost (a free Futura-style face) */
 .masthead { align-self: flex-start; max-width: 380px; margin: 0 0 40px 0; font-family: var(--sans); }
-.masthead h1 { font-weight: 500; font-size: 52px; line-height: 1.02; letter-spacing: -0.01em; margin: 0; padding-bottom: 14px; border-bottom: 2px dotted #9a9a96; }
+.masthead h2 { font-weight: 500; font-size: 52px; line-height: 1.02; letter-spacing: -0.01em; margin: 0; padding-bottom: 14px; border-bottom: 2px dotted #9a9a96; }
 .masthead .deck { font-weight: 400; font-size: 18px; line-height: 1.3; margin: 12px 0 0; padding-bottom: 12px; border-bottom: 2px dotted #9a9a96; }
 .masthead .note, .masthead .byline { font-weight: 300; font-style: italic; font-size: 13px; color: var(--slate); margin: 10px 0 0; }
 .masthead .byline { margin-top: 6px; }
 
-/* what colour is the Earth: small cards, two rows */
-.palette { display: grid; grid-template-columns: repeat(6, 160px); gap: 18px; }
-.pcard {
-  position: relative; display: block; width: 160px; aspect-ratio: 2 / 3; padding: 0; border: 0; cursor: pointer; font: inherit;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 80%, white), color-mix(in srgb, var(--c) 72%, black));
-  background-size: cover; background-position: center;
-  box-shadow: 0 14px 28px -18px rgba(21, 21, 22, 0.55);
-  opacity: 0; transform: translateY(14px);
-  animation: card-in 700ms cubic-bezier(.2, .7, .2, 1) forwards;
-  transition: transform 400ms cubic-bezier(.2, .7, .2, 1), box-shadow 400ms;
-}
-.pcard:not(.large):hover { transform: translateY(-4px); box-shadow: 0 22px 34px -18px rgba(21, 21, 22, 0.6); }
-.pcard .psq {
-  position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: var(--c); color: var(--ink); text-align: left; padding: 9px;
-}
-.pcard .pname { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; }
-.pcard .phex { font-family: var(--mono); font-size: 9px; opacity: .8; margin-top: 3px; }
-.pcard .pmonths { position: absolute; left: 9px; right: 9px; bottom: 9px; height: 8px; display: grid; grid-template-columns: repeat(12, 1fr); }
-.pcard .pmonths i { display: block; }
-@keyframes card-in { to { opacity: 1; transform: none; } }
+/* what colour is the Earth: a honeycomb band on a faint lattice */
+.palette { width: min(1400px, 100%); height: auto; display: block; margin-top: 8px; }
+.palette .lattice polygon { fill: none; stroke: #e6e2da; stroke-width: 1; }
+.palette .cell { cursor: pointer; opacity: 0; animation: cell-in 700ms cubic-bezier(.2, .7, .2, 1) forwards; outline: none; }
+.palette .cell polygon { stroke: #151516; stroke-width: 1.5; transition: stroke-width 200ms; }
+.palette .cell:hover polygon, .palette .cell:focus polygon { stroke-width: 3.5; }
+.hname { font-family: var(--serif); letter-spacing: .1em; }
+.hhex { font-family: var(--mono); opacity: .8; }
+.hmonth { font-family: var(--serif); font-size: 16px; fill: var(--slate); }
+@keyframes cell-in { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
 
 /* the overlay: one large card with its four season cards */
 .poverlay {
@@ -147,25 +136,15 @@ canvas.square { width: min(640px, 100%); }
 .poverlay.open { opacity: 1; pointer-events: auto; }
 .ppanel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px); transition: transform 400ms cubic-bezier(.2, .7, .2, 1); }
 .poverlay.open .ppanel { transform: none; }
-.pcard.large { width: 380px; cursor: default; animation: none; opacity: 1; transform: none; }
-.pcard.large .psq { width: 56%; padding: 18px; }
-.pcard.large .pname { font-size: 15px; }
-.pcard.large .plabel { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; margin-top: 12px; opacity: .8; }
-.pcard.large .phex { font-size: 12px; margin-top: 2px; }
-.pcard.large .pmonths-label { position: absolute; left: 18px; bottom: 36px; font-family: var(--italic); font-style: italic; font-size: 11px; opacity: .75; }
-.pcard.large .pmonths { left: 18px; right: 18px; bottom: 18px; height: 14px; }
-.seasons { display: grid; grid-template-columns: repeat(4, 150px); }
-.season { position: relative; height: 120px; padding: 9px 10px; }
-.season .srgb { font-family: var(--mono); font-size: 9px; white-space: pre; opacity: .8; line-height: 1.5; }
-.season .svhex { position: absolute; right: 6px; top: 9px; writing-mode: vertical-rl; font-family: var(--mono); font-size: 9px; opacity: .85; }
-.season .stitle { position: absolute; left: 10px; bottom: 24px; font-size: 16px; }
-.season .ssub { position: absolute; left: 10px; bottom: 8px; font-family: var(--italic); font-style: italic; font-size: 10px; opacity: .8; }
+.seasons { display: grid; grid-template-columns: repeat(4, 204px); }
+.season { position: relative; height: 160px; padding: 12px 14px; }
+.season .srgb { font-family: var(--mono); font-size: 12px; white-space: pre; opacity: .8; line-height: 1.5; }
+.season .svhex { position: absolute; right: 8px; top: 12px; writing-mode: vertical-rl; font-family: var(--mono); font-size: 12px; opacity: .85; }
+.season .stitle { position: absolute; left: 14px; bottom: 32px; font-size: 22px; }
+.season .ssub { position: absolute; left: 14px; bottom: 12px; font-family: var(--italic); font-style: italic; font-size: 14px; opacity: .8; }
 .pclose { position: absolute; right: -38px; top: -6px; background: none; border: 0; font: 28px var(--serif); color: var(--slate); cursor: pointer; }
-.pcredit { font-family: var(--italic); font-style: italic; font-size: 11px; color: var(--slate); }
 
 @media (max-width: 1100px) {
-  .palette { grid-template-columns: repeat(3, 120px); }
-  .pcard { width: 120px; }
   .seasons { grid-template-columns: repeat(2, 150px); }
   .disks { grid-template-columns: repeat(2, 160px); }
   .disks canvas { width: 160px; height: 160px; }
