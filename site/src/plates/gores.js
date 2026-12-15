@@ -1,7 +1,7 @@
 import { lookupUrl, loadBitmap } from "../lib/data.js";
 import { createPlate } from "../lib/renderer.js";
 import { controls } from "../ui/controls.js";
-import { element, MONTHS, prepareStatic, prepareWorld, section, VIEW_OPTIONS, WORLD_OPTIONS } from "./common.js";
+import { element, MONTHS, prepareStatic, prepareWorld, section, VIEW_OPTIONS } from "./common.js";
 
 export async function mountGores(parent) {
   const el = section(parent, "plate gores-plate");
@@ -15,14 +15,11 @@ export async function mountGores(parent) {
   const plate = createPlate(canvas);
   plate.setLookup(await loadBitmap(lookupUrl("gores")));
   await prepareStatic(plate);
+  await prepareWorld(plate, "today");
 
-  const state = { world: "today", view: "space" };
-  let type = await prepareWorld(plate, state.world);
-  const draw = () => plate.draw({ mode: "lookup", world: state.world, level: "coupled", view: state.view, goreMonths: true, type });
-  controls(bar, [["world", WORLD_OPTIONS], ["view", VIEW_OPTIONS]], state, async (key) => {
-    if (key === "world") type = await prepareWorld(plate, state.world);
-    draw();
-  });
+  const state = { view: "space" };
+  const draw = () => plate.draw({ mode: "lookup", world: "today", level: "coupled", view: state.view, goreMonths: true });
+  controls(bar, [["view", VIEW_OPTIONS]], state, draw);
   draw();
   return { name: "gores", redraw: draw };
 }

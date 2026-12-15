@@ -46,10 +46,12 @@ function seasonRow(entry) {
 
 export async function mountPalette(parent) {
   const el = section(parent, "plate palette-plate");
-  element(el, "h1", "title", "Earth in Hues");
-  element(el, "h2", "question", "What colour is the Earth?");
+  const head = element(el, "header", "masthead");
+  element(head, "h1", null, "What colour is the Earth?");
+  element(head, "p", "deck", "The observed mean colour of each surface, over a year");
+  element(head, "p", "note", "NASA Blue Marble composites, averaged in linear light.");
+  element(head, "p", "byline", "· Sandesh Bhandari, 2026");
   const grid = element(el, "div", "palette");
-  element(el, "p", "caption", "Observed mean colour over a year, averaged in linear light.");
 
   const [palette, photos] = await Promise.all([loadJson("palette.json"), loadJson("photos.json")]);
 
