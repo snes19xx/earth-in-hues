@@ -32,314 +32,314 @@
   "today": {
    "paint": [
     {
-     "hex": "#adadaf",
-     "albedo": 0.4206,
-     "albedo_sun": 0.4095
+     "hex": "#a9a9a9",
+     "albedo": 0.3964,
+     "albedo_sun": 0.4077
     },
     {
-     "hex": "#ababac",
-     "albedo": 0.4085,
-     "albedo_sun": 0.3931
+     "hex": "#a9a9a9",
+     "albedo": 0.397,
+     "albedo_sun": 0.3911
     },
     {
-     "hex": "#abaaab",
-     "albedo": 0.4056,
-     "albedo_sun": 0.3872
+     "hex": "#aaaaaa",
+     "albedo": 0.4019,
+     "albedo_sun": 0.3851
     },
     {
-     "hex": "#a9a9aa",
-     "albedo": 0.3975,
-     "albedo_sun": 0.3799
+     "hex": "#a8a7a7",
+     "albedo": 0.3884,
+     "albedo_sun": 0.3778
     },
     {
-     "hex": "#aaaaab",
-     "albedo": 0.4028,
-     "albedo_sun": 0.386
+     "hex": "#a6a6a6",
+     "albedo": 0.3808,
+     "albedo_sun": 0.3839
     },
     {
-     "hex": "#aaaaab",
-     "albedo": 0.4046,
-     "albedo_sun": 0.3875
+     "hex": "#a5a5a5",
+     "albedo": 0.3752,
+     "albedo_sun": 0.3855
     },
     {
-     "hex": "#a9a9ab",
-     "albedo": 0.3999,
-     "albedo_sun": 0.3828
+     "hex": "#a5a4a4",
+     "albedo": 0.374,
+     "albedo_sun": 0.3808
     },
     {
-     "hex": "#a8a8a9",
-     "albedo": 0.3944,
-     "albedo_sun": 0.3773
+     "hex": "#a6a6a6",
+     "albedo": 0.3802,
+     "albedo_sun": 0.3753
     },
     {
-     "hex": "#a8a8a8",
-     "albedo": 0.3917,
-     "albedo_sun": 0.376
+     "hex": "#a8a7a7",
+     "albedo": 0.388,
+     "albedo_sun": 0.3739
     },
     {
-     "hex": "#a9a8a9",
-     "albedo": 0.3961,
-     "albedo_sun": 0.385
+     "hex": "#a8a7a7",
+     "albedo": 0.3886,
+     "albedo_sun": 0.383
     },
     {
-     "hex": "#aaaaac",
-     "albedo": 0.4042,
-     "albedo_sun": 0.3958
+     "hex": "#a7a6a6",
+     "albedo": 0.3844,
+     "albedo_sun": 0.3938
     },
     {
-     "hex": "#abacad",
-     "albedo": 0.4131,
-     "albedo_sun": 0.4058
+     "hex": "#a7a7a7",
+     "albedo": 0.3851,
+     "albedo_sun": 0.4039
     }
    ],
    "coupled": [
     {
-     "hex": "#adadaf",
-     "albedo": 0.4217,
-     "albedo_sun": 0.4096
+     "hex": "#a9a9a9",
+     "albedo": 0.396,
+     "albedo_sun": 0.4076
     },
     {
-     "hex": "#ababac",
-     "albedo": 0.4088,
-     "albedo_sun": 0.3931
-    },
-    {
-     "hex": "#aaaaab",
-     "albedo": 0.4051,
-     "albedo_sun": 0.3867
-    },
-    {
-     "hex": "#a9a9aa",
-     "albedo": 0.3966,
-     "albedo_sun": 0.3789
-    },
-    {
-     "hex": "#aaaaab",
-     "albedo": 0.4023,
-     "albedo_sun": 0.3849
-    },
-    {
-     "hex": "#aaaaac",
-     "albedo": 0.4042,
-     "albedo_sun": 0.3862
-    },
-    {
-     "hex": "#a9a9ab",
-     "albedo": 0.4,
-     "albedo_sun": 0.3821
-    },
-    {
-     "hex": "#a8a8a9",
-     "albedo": 0.3945,
-     "albedo_sun": 0.3771
-    },
-    {
-     "hex": "#a8a8a8",
-     "albedo": 0.3915,
-     "albedo_sun": 0.3758
-    },
-    {
-     "hex": "#a9a8aa",
+     "hex": "#a9a9a9",
      "albedo": 0.3963,
-     "albedo_sun": 0.385
+     "albedo_sun": 0.3908
     },
     {
-     "hex": "#aaaaac",
-     "albedo": 0.4053,
-     "albedo_sun": 0.396
+     "hex": "#aaaaaa",
+     "albedo": 0.4009,
+     "albedo_sun": 0.3843
     },
     {
-     "hex": "#abacae",
-     "albedo": 0.4144,
-     "albedo_sun": 0.406
+     "hex": "#a7a7a7",
+     "albedo": 0.3871,
+     "albedo_sun": 0.3763
+    },
+    {
+     "hex": "#a6a6a6",
+     "albedo": 0.3799,
+     "albedo_sun": 0.3825
+    },
+    {
+     "hex": "#a5a4a5",
+     "albedo": 0.3743,
+     "albedo_sun": 0.3838
+    },
+    {
+     "hex": "#a5a4a5",
+     "albedo": 0.3735,
+     "albedo_sun": 0.3797
+    },
+    {
+     "hex": "#a6a6a6",
+     "albedo": 0.3799,
+     "albedo_sun": 0.3747
+    },
+    {
+     "hex": "#a8a7a7",
+     "albedo": 0.3875,
+     "albedo_sun": 0.3733
+    },
+    {
+     "hex": "#a8a7a7",
+     "albedo": 0.3883,
+     "albedo_sun": 0.3827
+    },
+    {
+     "hex": "#a7a6a7",
+     "albedo": 0.3844,
+     "albedo_sun": 0.3938
+    },
+    {
+     "hex": "#a7a7a7",
+     "albedo": 0.3851,
+     "albedo_sun": 0.4039
     }
    ],
    "climate": [
     {
-     "hex": "#adadaf",
-     "albedo": 0.4217,
-     "albedo_sun": 0.4096
+     "hex": "#a9a9a9",
+     "albedo": 0.396,
+     "albedo_sun": 0.4076
     },
     {
-     "hex": "#ababac",
-     "albedo": 0.4088,
-     "albedo_sun": 0.3931
-    },
-    {
-     "hex": "#aaaaab",
-     "albedo": 0.4051,
-     "albedo_sun": 0.3867
-    },
-    {
-     "hex": "#a9a9aa",
-     "albedo": 0.3966,
-     "albedo_sun": 0.3789
-    },
-    {
-     "hex": "#aaaaab",
-     "albedo": 0.4023,
-     "albedo_sun": 0.3849
-    },
-    {
-     "hex": "#aaaaac",
-     "albedo": 0.4042,
-     "albedo_sun": 0.3862
-    },
-    {
-     "hex": "#a9a9ab",
-     "albedo": 0.4,
-     "albedo_sun": 0.3821
-    },
-    {
-     "hex": "#a8a8a9",
-     "albedo": 0.3945,
-     "albedo_sun": 0.3771
-    },
-    {
-     "hex": "#a8a8a8",
-     "albedo": 0.3915,
-     "albedo_sun": 0.3758
-    },
-    {
-     "hex": "#a9a8aa",
+     "hex": "#a9a9a9",
      "albedo": 0.3963,
-     "albedo_sun": 0.385
+     "albedo_sun": 0.3908
     },
     {
-     "hex": "#aaaaac",
-     "albedo": 0.4053,
-     "albedo_sun": 0.396
+     "hex": "#aaaaaa",
+     "albedo": 0.4009,
+     "albedo_sun": 0.3843
     },
     {
-     "hex": "#abacae",
-     "albedo": 0.4144,
-     "albedo_sun": 0.406
+     "hex": "#a7a7a7",
+     "albedo": 0.3871,
+     "albedo_sun": 0.3763
+    },
+    {
+     "hex": "#a6a6a6",
+     "albedo": 0.3799,
+     "albedo_sun": 0.3825
+    },
+    {
+     "hex": "#a5a4a5",
+     "albedo": 0.3743,
+     "albedo_sun": 0.3838
+    },
+    {
+     "hex": "#a5a4a5",
+     "albedo": 0.3735,
+     "albedo_sun": 0.3797
+    },
+    {
+     "hex": "#a6a6a6",
+     "albedo": 0.3799,
+     "albedo_sun": 0.3747
+    },
+    {
+     "hex": "#a8a7a7",
+     "albedo": 0.3875,
+     "albedo_sun": 0.3733
+    },
+    {
+     "hex": "#a8a7a7",
+     "albedo": 0.3883,
+     "albedo_sun": 0.3827
+    },
+    {
+     "hex": "#a7a6a7",
+     "albedo": 0.3844,
+     "albedo_sun": 0.3938
+    },
+    {
+     "hex": "#a7a7a7",
+     "albedo": 0.3851,
+     "albedo_sun": 0.4039
     }
    ]
   },
   "ocean": {
    "paint": [
     {
-     "hex": "#a5a7ab",
-     "albedo": 0.3889,
-     "albedo_sun": 0.3827
+     "hex": "#a2a3a5",
+     "albedo": 0.3672,
+     "albedo_sun": 0.3809
     },
     {
-     "hex": "#a2a4a7",
-     "albedo": 0.3734,
-     "albedo_sun": 0.367
+     "hex": "#a1a2a4",
+     "albedo": 0.3626,
+     "albedo_sun": 0.365
     },
     {
-     "hex": "#a1a2a5",
-     "albedo": 0.3665,
-     "albedo_sun": 0.3605
+     "hex": "#a1a2a4",
+     "albedo": 0.3629,
+     "albedo_sun": 0.3584
     },
     {
-     "hex": "#a0a1a5",
-     "albedo": 0.3605,
-     "albedo_sun": 0.3489
+     "hex": "#9fa0a2",
+     "albedo": 0.3532,
+     "albedo_sun": 0.3467
     },
     {
-     "hex": "#a2a4a7",
-     "albedo": 0.3727,
-     "albedo_sun": 0.3549
+     "hex": "#a0a1a3",
+     "albedo": 0.3558,
+     "albedo_sun": 0.3529
     },
     {
-     "hex": "#a3a4a8",
-     "albedo": 0.3761,
-     "albedo_sun": 0.3554
+     "hex": "#9fa0a2",
+     "albedo": 0.352,
+     "albedo_sun": 0.3534
     },
     {
-     "hex": "#a3a5a8",
-     "albedo": 0.3782,
-     "albedo_sun": 0.3599
+     "hex": "#a0a1a3",
+     "albedo": 0.3568,
+     "albedo_sun": 0.358
     },
     {
-     "hex": "#a2a4a7",
-     "albedo": 0.3731,
-     "albedo_sun": 0.3581
+     "hex": "#a1a2a4",
+     "albedo": 0.3621,
+     "albedo_sun": 0.3561
     },
     {
-     "hex": "#a1a2a5",
-     "albedo": 0.3655,
-     "albedo_sun": 0.356
+     "hex": "#a1a2a4",
+     "albedo": 0.3622,
+     "albedo_sun": 0.3539
     },
     {
-     "hex": "#a2a3a6",
-     "albedo": 0.3691,
-     "albedo_sun": 0.363
+     "hex": "#a1a2a4",
+     "albedo": 0.3618,
+     "albedo_sun": 0.361
     },
     {
-     "hex": "#a2a4a8",
-     "albedo": 0.3749,
-     "albedo_sun": 0.3683
+     "hex": "#a0a1a3",
+     "albedo": 0.3563,
+     "albedo_sun": 0.3663
     },
     {
-     "hex": "#a4a6aa",
-     "albedo": 0.3835,
-     "albedo_sun": 0.3766
+     "hex": "#a0a1a3",
+     "albedo": 0.3582,
+     "albedo_sun": 0.3747
     }
    ],
    "coupled": [
     {
-     "hex": "#abacaf",
-     "albedo": 0.4172,
-     "albedo_sun": 0.4048
+     "hex": "#a8a8aa",
+     "albedo": 0.3943,
+     "albedo_sun": 0.4031
     },
     {
-     "hex": "#a8a9ac",
-     "albedo": 0.4009,
-     "albedo_sun": 0.3898
+     "hex": "#a6a7a9",
+     "albedo": 0.3894,
+     "albedo_sun": 0.3879
     },
     {
-     "hex": "#a7a8aa",
-     "albedo": 0.3929,
-     "albedo_sun": 0.3835
+     "hex": "#a6a7a9",
+     "albedo": 0.389,
+     "albedo_sun": 0.3814
     },
     {
-     "hex": "#a5a6a9",
-     "albedo": 0.3853,
-     "albedo_sun": 0.374
+     "hex": "#a4a5a7",
+     "albedo": 0.3773,
+     "albedo_sun": 0.3718
     },
     {
-     "hex": "#a8a9ac",
-     "albedo": 0.4003,
-     "albedo_sun": 0.386
+     "hex": "#a5a6a7",
+     "albedo": 0.3816,
+     "albedo_sun": 0.384
     },
     {
-     "hex": "#a9abae",
-     "albedo": 0.4081,
-     "albedo_sun": 0.3927
+     "hex": "#a5a6a7",
+     "albedo": 0.3818,
+     "albedo_sun": 0.3908
     },
     {
-     "hex": "#a9abae",
-     "albedo": 0.4092,
-     "albedo_sun": 0.3967
+     "hex": "#a6a7a8",
+     "albedo": 0.3862,
+     "albedo_sun": 0.3948
     },
     {
-     "hex": "#a9aaad",
-     "albedo": 0.4038,
-     "albedo_sun": 0.3909
+     "hex": "#a7a8a9",
+     "albedo": 0.3915,
+     "albedo_sun": 0.389
     },
     {
-     "hex": "#a8a9ab",
-     "albedo": 0.3994,
-     "albedo_sun": 0.3884
+     "hex": "#a8a9aa",
+     "albedo": 0.3963,
+     "albedo_sun": 0.3865
     },
     {
-     "hex": "#a7a9ab",
-     "albedo": 0.3968,
-     "albedo_sun": 0.3866
+     "hex": "#a6a7a9",
+     "albedo": 0.3894,
+     "albedo_sun": 0.3847
     },
     {
-     "hex": "#a8aaad",
-     "albedo": 0.4033,
-     "albedo_sun": 0.3912
+     "hex": "#a5a6a8",
+     "albedo": 0.3841,
+     "albedo_sun": 0.3893
     },
     {
-     "hex": "#a9abae",
-     "albedo": 0.4096,
-     "albedo_sun": 0.3992
+     "hex": "#a5a6a8",
+     "albedo": 0.3829,
+     "albedo_sun": 0.3974
     }
    ],
    "climate": [
@@ -360,126 +360,126 @@
   "forest": {
    "paint": [
     {
-     "hex": "#a7a9ab",
-     "albedo": 0.3978,
-     "albedo_sun": 0.3849
+     "hex": "#a4a5a5",
+     "albedo": 0.3735,
+     "albedo_sun": 0.3831
     },
     {
-     "hex": "#a5a7a8",
-     "albedo": 0.3853,
-     "albedo_sun": 0.3718
+     "hex": "#a3a5a5",
+     "albedo": 0.373,
+     "albedo_sun": 0.3699
     },
     {
-     "hex": "#a5a6a8",
-     "albedo": 0.3827,
-     "albedo_sun": 0.3707
+     "hex": "#a5a6a6",
+     "albedo": 0.3789,
+     "albedo_sun": 0.3686
     },
     {
-     "hex": "#a4a6a7",
-     "albedo": 0.379,
+     "hex": "#a3a5a5",
+     "albedo": 0.3723,
+     "albedo_sun": 0.3646
+    },
+    {
+     "hex": "#a3a4a4",
+     "albedo": 0.3699,
+     "albedo_sun": 0.3702
+    },
+    {
+     "hex": "#a1a2a2",
+     "albedo": 0.3601,
+     "albedo_sun": 0.364
+    },
+    {
+     "hex": "#a1a2a3",
+     "albedo": 0.3612,
+     "albedo_sun": 0.3624
+    },
+    {
+     "hex": "#a2a4a4",
+     "albedo": 0.3686,
+     "albedo_sun": 0.3608
+    },
+    {
+     "hex": "#a2a4a4",
+     "albedo": 0.3687,
+     "albedo_sun": 0.3596
+    },
+    {
+     "hex": "#a2a4a4",
+     "albedo": 0.3674,
      "albedo_sun": 0.3668
     },
     {
-     "hex": "#a5a7a9",
-     "albedo": 0.3859,
-     "albedo_sun": 0.3722
+     "hex": "#a1a2a3",
+     "albedo": 0.3611,
+     "albedo_sun": 0.3707
     },
     {
-     "hex": "#a4a6a9",
-     "albedo": 0.384,
-     "albedo_sun": 0.366
-    },
-    {
-     "hex": "#a4a6a8",
-     "albedo": 0.3826,
-     "albedo_sun": 0.3644
-    },
-    {
-     "hex": "#a4a6a7",
-     "albedo": 0.3798,
-     "albedo_sun": 0.3628
-    },
-    {
-     "hex": "#a3a4a6",
-     "albedo": 0.372,
-     "albedo_sun": 0.3617
-    },
-    {
-     "hex": "#a3a5a6",
-     "albedo": 0.3747,
-     "albedo_sun": 0.3688
-    },
-    {
-     "hex": "#a4a6a8",
-     "albedo": 0.3806,
-     "albedo_sun": 0.3727
-    },
-    {
-     "hex": "#a6a8aa",
-     "albedo": 0.3909,
-     "albedo_sun": 0.3793
+     "hex": "#a1a3a3",
+     "albedo": 0.3628,
+     "albedo_sun": 0.3774
     }
    ],
    "coupled": [
     {
-     "hex": "#a8aaad",
-     "albedo": 0.4043,
-     "albedo_sun": 0.3929
+     "hex": "#a4a5a6",
+     "albedo": 0.3771,
+     "albedo_sun": 0.3907
     },
     {
-     "hex": "#a8aaab",
-     "albedo": 0.4006,
-     "albedo_sun": 0.387
+     "hex": "#a6a7a8",
+     "albedo": 0.387,
+     "albedo_sun": 0.3847
     },
     {
-     "hex": "#a7a8a9",
-     "albedo": 0.3908,
-     "albedo_sun": 0.3822
+     "hex": "#a6a7a8",
+     "albedo": 0.3864,
+     "albedo_sun": 0.3793
     },
     {
-     "hex": "#a9aaab",
-     "albedo": 0.4024,
-     "albedo_sun": 0.3917
+     "hex": "#a8a9a9",
+     "albedo": 0.395,
+     "albedo_sun": 0.3891
     },
     {
-     "hex": "#a9aaac",
-     "albedo": 0.4028,
-     "albedo_sun": 0.3973
+     "hex": "#a6a7a7",
+     "albedo": 0.3837,
+     "albedo_sun": 0.3951
     },
     {
-     "hex": "#a8a9ab",
-     "albedo": 0.3987,
-     "albedo_sun": 0.394
+     "hex": "#a3a4a5",
+     "albedo": 0.3717,
+     "albedo_sun": 0.392
     },
     {
-     "hex": "#a4a5a7",
-     "albedo": 0.3785,
-     "albedo_sun": 0.3714
+     "hex": "#9fa1a1",
+     "albedo": 0.3539,
+     "albedo_sun": 0.369
     },
     {
-     "hex": "#a4a5a7",
-     "albedo": 0.3776,
-     "albedo_sun": 0.3698
+     "hex": "#a2a3a4",
+     "albedo": 0.3651,
+     "albedo_sun": 0.3672
     },
     {
-     "hex": "#a3a5a6",
-     "albedo": 0.3743,
-     "albedo_sun": 0.3666
+     "hex": "#a3a4a5",
+     "albedo": 0.3705,
+     "albedo_sun": 0.3639
     },
     {
-     "hex": "#a9abac",
-     "albedo": 0.4062,
-     "albedo_sun": 0.4038
+     "hex": "#a8a9aa",
+     "albedo": 0.3984,
+     "albedo_sun": 0.4018
     },
     {
-     "hex": "#abadaf",
-     "albedo": 0.4173,
-     "albedo_sun": 0.4183
+     "hex": "#a8a9aa",
+     "albedo": 0.3964,
+     "albedo_sun": 0.4165
     },
     {
-     "hex": "#a8a9ac",
-     "albedo": 0.4,
-     "albedo_sun": 0.3885
+     "hex": "#a3a4a5",
+     "albedo": 0.3702,
+     "albedo_sun": 0.3863
     }
    ],
    "climate": [
@@ -500,126 +500,126 @@
   "desert": {
    "paint": [
     {
-     "hex": "#b8b5b2",
-     "albedo": 0.4623,
-     "albedo_sun": 0.4482
+     "hex": "#b4b0ac",
+     "albedo": 0.435,
+     "albedo_sun": 0.4464
     },
     {
-     "hex": "#b7b3b0",
-     "albedo": 0.4521,
-     "albedo_sun": 0.4359
+     "hex": "#b5b1ad",
+     "albedo": 0.4389,
+     "albedo_sun": 0.4339
     },
     {
-     "hex": "#b7b3b0",
-     "albedo": 0.4533,
-     "albedo_sun": 0.4386
+     "hex": "#b7b3ae",
+     "albedo": 0.4494,
+     "albedo_sun": 0.4365
     },
     {
-     "hex": "#b7b3b0",
-     "albedo": 0.4531,
-     "albedo_sun": 0.442
+     "hex": "#b6b2ae",
+     "albedo": 0.4451,
+     "albedo_sun": 0.4398
     },
     {
-     "hex": "#b8b4b1",
-     "albedo": 0.458,
-     "albedo_sun": 0.4498
+     "hex": "#b5b0ac",
+     "albedo": 0.4368,
+     "albedo_sun": 0.4477
     },
     {
-     "hex": "#b7b4b1",
-     "albedo": 0.458,
-     "albedo_sun": 0.4493
+     "hex": "#b3afab",
+     "albedo": 0.4283,
+     "albedo_sun": 0.4473
     },
     {
-     "hex": "#b7b3b1",
-     "albedo": 0.4549,
-     "albedo_sun": 0.4417
+     "hex": "#b3afab",
+     "albedo": 0.4283,
+     "albedo_sun": 0.4397
     },
     {
-     "hex": "#b6b3b0",
-     "albedo": 0.4509,
-     "albedo_sun": 0.4357
+     "hex": "#b5b1ac",
+     "albedo": 0.4373,
+     "albedo_sun": 0.4337
     },
     {
-     "hex": "#b6b2af",
-     "albedo": 0.4484,
-     "albedo_sun": 0.4361
+     "hex": "#b6b2ae",
+     "albedo": 0.445,
+     "albedo_sun": 0.434
     },
     {
-     "hex": "#b7b3b0",
-     "albedo": 0.4531,
-     "albedo_sun": 0.4446
+     "hex": "#b6b2ae",
+     "albedo": 0.4449,
+     "albedo_sun": 0.4425
     },
     {
-     "hex": "#b8b4b1",
-     "albedo": 0.4582,
-     "albedo_sun": 0.4504
+     "hex": "#b5b0ac",
+     "albedo": 0.4362,
+     "albedo_sun": 0.4484
     },
     {
-     "hex": "#b8b5b2",
-     "albedo": 0.4624,
-     "albedo_sun": 0.4526
+     "hex": "#b4afab",
+     "albedo": 0.4316,
+     "albedo_sun": 0.4507
     }
    ],
    "coupled": [
     {
-     "hex": "#aba49f",
-     "albedo": 0.3738,
-     "albedo_sun": 0.3429
+     "hex": "#a69e96",
+     "albedo": 0.3432,
+     "albedo_sun": 0.3389
     },
     {
-     "hex": "#aaa39e",
-     "albedo": 0.3705,
-     "albedo_sun": 0.3386
+     "hex": "#a8a099",
+     "albedo": 0.3549,
+     "albedo_sun": 0.3346
     },
     {
-     "hex": "#aba49d",
-     "albedo": 0.3721,
-     "albedo_sun": 0.3451
+     "hex": "#aba39b",
+     "albedo": 0.3667,
+     "albedo_sun": 0.3408
     },
     {
-     "hex": "#aaa39d",
-     "albedo": 0.3698,
-     "albedo_sun": 0.3528
+     "hex": "#a9a29a",
+     "albedo": 0.3595,
+     "albedo_sun": 0.3481
     },
     {
-     "hex": "#afa9a4",
-     "albedo": 0.3996,
-     "albedo_sun": 0.3844
+     "hex": "#aca59e",
+     "albedo": 0.3765,
+     "albedo_sun": 0.3803
     },
     {
-     "hex": "#aca6a1",
-     "albedo": 0.3831,
-     "albedo_sun": 0.3676
+     "hex": "#a79f98",
+     "albedo": 0.3497,
+     "albedo_sun": 0.3626
     },
     {
-     "hex": "#aea8a4",
-     "albedo": 0.3959,
-     "albedo_sun": 0.3701
+     "hex": "#aaa39c",
+     "albedo": 0.3654,
+     "albedo_sun": 0.3656
     },
     {
-     "hex": "#afa9a4",
-     "albedo": 0.4001,
-     "albedo_sun": 0.3752
+     "hex": "#ada6a0",
+     "albedo": 0.3847,
+     "albedo_sun": 0.3711
     },
     {
-     "hex": "#aca49e",
-     "albedo": 0.3758,
-     "albedo_sun": 0.3523
+     "hex": "#aca49c",
+     "albedo": 0.3704,
+     "albedo_sun": 0.3478
     },
     {
-     "hex": "#aea6a0",
-     "albedo": 0.3862,
-     "albedo_sun": 0.3674
+     "hex": "#ada59d",
+     "albedo": 0.3755,
+     "albedo_sun": 0.3632
     },
     {
-     "hex": "#aea7a2",
-     "albedo": 0.3906,
-     "albedo_sun": 0.3718
+     "hex": "#aba39b",
+     "albedo": 0.366,
+     "albedo_sun": 0.3678
     },
     {
-     "hex": "#aca5a0",
-     "albedo": 0.3805,
-     "albedo_sun": 0.3535
+     "hex": "#a79f97",
+     "albedo": 0.3472,
+     "albedo_sun": 0.3495
     }
    ],
    "climate": [
@@ -640,126 +640,126 @@
   "ice": {
    "paint": [
     {
-     "hex": "#c9c9c8",
-     "albedo": 0.5839,
-     "albedo_sun": 0.5828
+     "hex": "#c5c5c3",
+     "albedo": 0.5556,
+     "albedo_sun": 0.581
     },
     {
-     "hex": "#cacac9",
-     "albedo": 0.5907,
-     "albedo_sun": 0.5872
+     "hex": "#c9c8c7",
+     "albedo": 0.577,
+     "albedo_sun": 0.5852
     },
     {
-     "hex": "#cbcbca",
-     "albedo": 0.594,
-     "albedo_sun": 0.5915
+     "hex": "#cbcbc8",
+     "albedo": 0.59,
+     "albedo_sun": 0.5894
     },
     {
-     "hex": "#cbcbca",
-     "albedo": 0.5935,
-     "albedo_sun": 0.5968
+     "hex": "#cacac8",
+     "albedo": 0.5844,
+     "albedo_sun": 0.5946
     },
     {
-     "hex": "#cacac9",
-     "albedo": 0.5888,
-     "albedo_sun": 0.597
+     "hex": "#c7c7c5",
+     "albedo": 0.5658,
+     "albedo_sun": 0.5949
     },
     {
-     "hex": "#cacac9",
-     "albedo": 0.5864,
-     "albedo_sun": 0.596
+     "hex": "#c5c5c3",
+     "albedo": 0.5555,
+     "albedo_sun": 0.594
     },
     {
-     "hex": "#c9c9c8",
-     "albedo": 0.5807,
-     "albedo_sun": 0.5835
+     "hex": "#c5c5c3",
+     "albedo": 0.5531,
+     "albedo_sun": 0.5815
     },
     {
-     "hex": "#c8c8c7",
-     "albedo": 0.5745,
-     "albedo_sun": 0.5734
+     "hex": "#c6c6c4",
+     "albedo": 0.5601,
+     "albedo_sun": 0.5714
     },
     {
-     "hex": "#c8c7c6",
-     "albedo": 0.5708,
-     "albedo_sun": 0.57
+     "hex": "#c7c7c5",
+     "albedo": 0.5671,
+     "albedo_sun": 0.5679
     },
     {
-     "hex": "#c8c7c6",
-     "albedo": 0.5712,
-     "albedo_sun": 0.5747
+     "hex": "#c7c6c4",
+     "albedo": 0.5626,
+     "albedo_sun": 0.5727
     },
     {
-     "hex": "#c9c9c8",
-     "albedo": 0.5817,
-     "albedo_sun": 0.5858
+     "hex": "#c6c6c4",
+     "albedo": 0.5587,
+     "albedo_sun": 0.5838
     },
     {
-     "hex": "#c9c9c8",
-     "albedo": 0.581,
-     "albedo_sun": 0.5837
+     "hex": "#c4c4c2",
+     "albedo": 0.549,
+     "albedo_sun": 0.5818
     }
    ],
    "coupled": [
     {
-     "hex": "#c5c5c5",
-     "albedo": 0.5587,
-     "albedo_sun": 0.5512
+     "hex": "#c1c1c0",
+     "albedo": 0.531,
+     "albedo_sun": 0.5502
     },
     {
-     "hex": "#c6c6c6",
-     "albedo": 0.5662,
-     "albedo_sun": 0.5591
-    },
-    {
-     "hex": "#c8c8c7",
-     "albedo": 0.5732,
-     "albedo_sun": 0.5637
-    },
-    {
-     "hex": "#cac9c8",
-     "albedo": 0.5835,
-     "albedo_sun": 0.5871
-    },
-    {
-     "hex": "#c9c9c8",
-     "albedo": 0.5837,
-     "albedo_sun": 0.5943
-    },
-    {
-     "hex": "#cacac9",
-     "albedo": 0.5902,
-     "albedo_sun": 0.6011
-    },
-    {
-     "hex": "#cbcbc9",
-     "albedo": 0.5923,
-     "albedo_sun": 0.5984
+     "hex": "#c4c4c3",
+     "albedo": 0.5522,
+     "albedo_sun": 0.5578
     },
     {
      "hex": "#c8c7c6",
-     "albedo": 0.5696,
-     "albedo_sun": 0.5697
-    },
-    {
-     "hex": "#c7c6c4",
-     "albedo": 0.5613,
-     "albedo_sun": 0.5557
+     "albedo": 0.5697,
+     "albedo_sun": 0.5623
     },
     {
      "hex": "#c8c8c6",
-     "albedo": 0.5726,
-     "albedo_sun": 0.5691
+     "albedo": 0.5739,
+     "albedo_sun": 0.5851
     },
     {
-     "hex": "#c6c5c5",
-     "albedo": 0.5594,
-     "albedo_sun": 0.5571
+     "hex": "#c6c6c4",
+     "albedo": 0.5601,
+     "albedo_sun": 0.5924
     },
     {
-     "hex": "#c5c5c5",
-     "albedo": 0.5583,
-     "albedo_sun": 0.5564
+     "hex": "#c6c6c3",
+     "albedo": 0.557,
+     "albedo_sun": 0.5986
+    },
+    {
+     "hex": "#c7c7c4",
+     "albedo": 0.5633,
+     "albedo_sun": 0.5955
+    },
+    {
+     "hex": "#c6c5c2",
+     "albedo": 0.5543,
+     "albedo_sun": 0.5672
+    },
+    {
+     "hex": "#c7c5c2",
+     "albedo": 0.5569,
+     "albedo_sun": 0.5532
+    },
+    {
+     "hex": "#c7c6c4",
+     "albedo": 0.5627,
+     "albedo_sun": 0.5669
+    },
+    {
+     "hex": "#c2c2c0",
+     "albedo": 0.536,
+     "albedo_sun": 0.5557
+    },
+    {
+     "hex": "#c1c0bf",
+     "albedo": 0.5269,
+     "albedo_sun": 0.5552
     }
    ],
    "climate": [
@@ -780,126 +780,126 @@
   "grass": {
    "paint": [
     {
-     "hex": "#aeaeaf",
-     "albedo": 0.4253,
-     "albedo_sun": 0.4097
+     "hex": "#aaaaa8",
+     "albedo": 0.3982,
+     "albedo_sun": 0.4079
     },
     {
-     "hex": "#acacac",
-     "albedo": 0.4118,
-     "albedo_sun": 0.3927
+     "hex": "#aaaaa8",
+     "albedo": 0.3987,
+     "albedo_sun": 0.3908
     },
     {
-     "hex": "#acacac",
-     "albedo": 0.4124,
-     "albedo_sun": 0.3932
+     "hex": "#acacaa",
+     "albedo": 0.4086,
+     "albedo_sun": 0.3911
     },
     {
-     "hex": "#acacab",
-     "albedo": 0.4107,
-     "albedo_sun": 0.3931
+     "hex": "#ababa9",
+     "albedo": 0.403,
+     "albedo_sun": 0.3909
     },
     {
-     "hex": "#acacac",
-     "albedo": 0.4125,
-     "albedo_sun": 0.3966
-    },
-    {
-     "hex": "#acacac",
-     "albedo": 0.4115,
+     "hex": "#a8a8a7",
+     "albedo": 0.3912,
      "albedo_sun": 0.3946
     },
     {
-     "hex": "#aaaaab",
-     "albedo": 0.4041,
-     "albedo_sun": 0.3849
+     "hex": "#a7a6a5",
+     "albedo": 0.3817,
+     "albedo_sun": 0.3926
     },
     {
-     "hex": "#a9aaaa",
-     "albedo": 0.3993,
-     "albedo_sun": 0.378
+     "hex": "#a6a6a5",
+     "albedo": 0.378,
+     "albedo_sun": 0.3829
     },
     {
-     "hex": "#a9a9a9",
-     "albedo": 0.3949,
-     "albedo_sun": 0.378
+     "hex": "#a7a7a6",
+     "albedo": 0.3859,
+     "albedo_sun": 0.376
     },
     {
-     "hex": "#aaaaaa",
-     "albedo": 0.4008,
-     "albedo_sun": 0.3898
+     "hex": "#a8a8a7",
+     "albedo": 0.3916,
+     "albedo_sun": 0.3759
     },
     {
-     "hex": "#acacac",
-     "albedo": 0.4105,
-     "albedo_sun": 0.4019
+     "hex": "#a9a8a7",
+     "albedo": 0.3927,
+     "albedo_sun": 0.3877
     },
     {
-     "hex": "#adadae",
-     "albedo": 0.4205,
-     "albedo_sun": 0.4111
+     "hex": "#a8a8a7",
+     "albedo": 0.3885,
+     "albedo_sun": 0.3999
+    },
+    {
+     "hex": "#a8a8a7",
+     "albedo": 0.3898,
+     "albedo_sun": 0.4092
     }
    ],
    "coupled": [
     {
-     "hex": "#a9a9aa",
-     "albedo": 0.3973,
-     "albedo_sun": 0.3789
+     "hex": "#a4a4a2",
+     "albedo": 0.3675,
+     "albedo_sun": 0.3763
     },
     {
-     "hex": "#a5a5a5",
-     "albedo": 0.3756,
-     "albedo_sun": 0.3511
+     "hex": "#a3a2a1",
+     "albedo": 0.3606,
+     "albedo_sun": 0.348
     },
     {
-     "hex": "#a8a7a7",
-     "albedo": 0.3886,
-     "albedo_sun": 0.369
+     "hex": "#a7a7a5",
+     "albedo": 0.3839,
+     "albedo_sun": 0.3659
     },
     {
-     "hex": "#a8a7a7",
-     "albedo": 0.3881,
-     "albedo_sun": 0.3733
-    },
-    {
-     "hex": "#a5a5a5",
-     "albedo": 0.3769,
-     "albedo_sun": 0.3647
-    },
-    {
-     "hex": "#a5a6a6",
-     "albedo": 0.3808,
-     "albedo_sun": 0.3707
-    },
-    {
-     "hex": "#a4a5a6",
-     "albedo": 0.3753,
-     "albedo_sun": 0.3573
-    },
-    {
-     "hex": "#a3a3a3",
-     "albedo": 0.3661,
-     "albedo_sun": 0.3488
-    },
-    {
-     "hex": "#a0a0a0",
-     "albedo": 0.3502,
-     "albedo_sun": 0.3329
-    },
-    {
-     "hex": "#a5a5a5",
-     "albedo": 0.3783,
-     "albedo_sun": 0.3649
-    },
-    {
-     "hex": "#a6a6a7",
-     "albedo": 0.3827,
+     "hex": "#a6a6a5",
+     "albedo": 0.3795,
      "albedo_sun": 0.3702
     },
     {
-     "hex": "#a6a7a8",
-     "albedo": 0.3854,
-     "albedo_sun": 0.3653
+     "hex": "#a1a1a0",
+     "albedo": 0.3549,
+     "albedo_sun": 0.3617
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3504,
+     "albedo_sun": 0.3679
+    },
+    {
+     "hex": "#9f9f9f",
+     "albedo": 0.3473,
+     "albedo_sun": 0.3544
+    },
+    {
+     "hex": "#a0a09f",
+     "albedo": 0.3516,
+     "albedo_sun": 0.3458
+    },
+    {
+     "hex": "#9f9f9e",
+     "albedo": 0.3457,
+     "albedo_sun": 0.3296
+    },
+    {
+     "hex": "#a4a4a3",
+     "albedo": 0.3694,
+     "albedo_sun": 0.3621
+    },
+    {
+     "hex": "#a2a2a1",
+     "albedo": 0.3592,
+     "albedo_sun": 0.3675
+    },
+    {
+     "hex": "#a1a09f",
+     "albedo": 0.3526,
+     "albedo_sun": 0.3625
     }
    ],
    "climate": [
@@ -920,126 +920,126 @@
   "farm": {
    "paint": [
     {
-     "hex": "#abacac",
-     "albedo": 0.4104,
-     "albedo_sun": 0.3976
+     "hex": "#a8a7a6",
+     "albedo": 0.3862,
+     "albedo_sun": 0.3958
     },
     {
-     "hex": "#aaaaaa",
-     "albedo": 0.4013,
-     "albedo_sun": 0.3876
+     "hex": "#a8a8a7",
+     "albedo": 0.3891,
+     "albedo_sun": 0.3856
     },
     {
-     "hex": "#aaaaa9",
-     "albedo": 0.401,
-     "albedo_sun": 0.3888
+     "hex": "#aaa9a8",
+     "albedo": 0.3971,
+     "albedo_sun": 0.3867
     },
     {
-     "hex": "#a8a8a8",
-     "albedo": 0.3922,
-     "albedo_sun": 0.3826
+     "hex": "#a7a7a6",
+     "albedo": 0.3855,
+     "albedo_sun": 0.3805
     },
     {
-     "hex": "#a7a8a9",
-     "albedo": 0.3917,
-     "albedo_sun": 0.3789
-    },
-    {
-     "hex": "#a8a8a9",
-     "albedo": 0.3932,
-     "albedo_sun": 0.3765
-    },
-    {
-     "hex": "#a8a8a9",
-     "albedo": 0.394,
-     "albedo_sun": 0.3788
-    },
-    {
-     "hex": "#a7a8a8",
-     "albedo": 0.3894,
+     "hex": "#a5a5a4",
+     "albedo": 0.3756,
      "albedo_sun": 0.3768
     },
     {
-     "hex": "#a6a6a6",
-     "albedo": 0.3822,
-     "albedo_sun": 0.375
+     "hex": "#a4a4a3",
+     "albedo": 0.3695,
+     "albedo_sun": 0.3745
     },
     {
-     "hex": "#a7a7a7",
-     "albedo": 0.3857,
-     "albedo_sun": 0.3815
+     "hex": "#a5a5a4",
+     "albedo": 0.3732,
+     "albedo_sun": 0.3769
     },
     {
-     "hex": "#a7a8a8",
-     "albedo": 0.39,
-     "albedo_sun": 0.3839
+     "hex": "#a6a6a5",
+     "albedo": 0.379,
+     "albedo_sun": 0.3748
     },
     {
-     "hex": "#a9aaab",
-     "albedo": 0.4016,
-     "albedo_sun": 0.3906
+     "hex": "#a6a6a5",
+     "albedo": 0.379,
+     "albedo_sun": 0.3729
+    },
+    {
+     "hex": "#a6a6a5",
+     "albedo": 0.3784,
+     "albedo_sun": 0.3795
+    },
+    {
+     "hex": "#a4a4a3",
+     "albedo": 0.3713,
+     "albedo_sun": 0.3819
+    },
+    {
+     "hex": "#a5a5a4",
+     "albedo": 0.374,
+     "albedo_sun": 0.3887
     }
    ],
    "coupled": [
     {
-     "hex": "#a2a2a2",
-     "albedo": 0.3622,
-     "albedo_sun": 0.338
+     "hex": "#9e9d9c",
+     "albedo": 0.337,
+     "albedo_sun": 0.3346
     },
     {
-     "hex": "#a2a2a1",
-     "albedo": 0.3594,
-     "albedo_sun": 0.3404
+     "hex": "#a09f9d",
+     "albedo": 0.3451,
+     "albedo_sun": 0.3368
     },
     {
-     "hex": "#a6a6a6",
-     "albedo": 0.3826,
-     "albedo_sun": 0.3661
+     "hex": "#a6a6a4",
+     "albedo": 0.3775,
+     "albedo_sun": 0.3626
+    },
+    {
+     "hex": "#9f9e9d",
+     "albedo": 0.3423,
+     "albedo_sun": 0.3424
+    },
+    {
+     "hex": "#9e9e9d",
+     "albedo": 0.3389,
+     "albedo_sun": 0.3423
+    },
+    {
+     "hex": "#9c9c9c",
+     "albedo": 0.3325,
+     "albedo_sun": 0.3496
     },
     {
      "hex": "#a0a0a0",
-     "albedo": 0.3517,
-     "albedo_sun": 0.3461
+     "albedo": 0.352,
+     "albedo_sun": 0.3634
     },
     {
-     "hex": "#a1a2a2",
-     "albedo": 0.359,
-     "albedo_sun": 0.3456
+     "hex": "#a5a5a4",
+     "albedo": 0.3739,
+     "albedo_sun": 0.3704
     },
     {
-     "hex": "#a1a2a3",
-     "albedo": 0.3606,
-     "albedo_sun": 0.3527
+     "hex": "#a1a1a0",
+     "albedo": 0.3546,
+     "albedo_sun": 0.3483
     },
     {
-     "hex": "#a4a5a6",
-     "albedo": 0.3764,
-     "albedo_sun": 0.3661
+     "hex": "#a0a09f",
+     "albedo": 0.349,
+     "albedo_sun": 0.3511
     },
     {
-     "hex": "#a7a7a7",
-     "albedo": 0.3861,
-     "albedo_sun": 0.373
+     "hex": "#9c9c9b",
+     "albedo": 0.3303,
+     "albedo_sun": 0.3289
     },
     {
-     "hex": "#a1a2a2",
-     "albedo": 0.3592,
-     "albedo_sun": 0.3515
-    },
-    {
-     "hex": "#a1a2a2",
-     "albedo": 0.3584,
-     "albedo_sun": 0.3543
-    },
-    {
-     "hex": "#9fa0a1",
-     "albedo": 0.3516,
-     "albedo_sun": 0.3324
-    },
-    {
-     "hex": "#a0a1a2",
-     "albedo": 0.3574,
-     "albedo_sun": 0.3294
+     "hex": "#9b9b9a",
+     "albedo": 0.3267,
+     "albedo_sun": 0.3259
     }
    ],
    "climate": [
@@ -1060,126 +1060,126 @@
   "city": {
    "paint": [
     {
-     "hex": "#aaabac",
-     "albedo": 0.4058,
-     "albedo_sun": 0.3948
+     "hex": "#a6a7a6",
+     "albedo": 0.3818,
+     "albedo_sun": 0.393
     },
     {
-     "hex": "#a8a8a9",
-     "albedo": 0.3931,
-     "albedo_sun": 0.3821
+     "hex": "#a6a6a6",
+     "albedo": 0.3812,
+     "albedo_sun": 0.3802
     },
     {
-     "hex": "#a7a8a8",
-     "albedo": 0.389,
-     "albedo_sun": 0.38
-    },
-    {
-     "hex": "#a5a6a7",
-     "albedo": 0.3815,
-     "albedo_sun": 0.3716
-    },
-    {
-     "hex": "#a6a7a8",
-     "albedo": 0.3869,
-     "albedo_sun": 0.3727
-    },
-    {
-     "hex": "#a6a8a9",
-     "albedo": 0.3894,
-     "albedo_sun": 0.372
-    },
-    {
-     "hex": "#a6a8a9",
-     "albedo": 0.3907,
-     "albedo_sun": 0.3753
-    },
-    {
-     "hex": "#a6a7a8",
-     "albedo": 0.3862,
-     "albedo_sun": 0.3735
-    },
-    {
-     "hex": "#a5a6a6",
-     "albedo": 0.3792,
-     "albedo_sun": 0.372
-    },
-    {
-     "hex": "#a5a6a7",
-     "albedo": 0.3825,
+     "hex": "#a7a7a6",
+     "albedo": 0.3852,
      "albedo_sun": 0.3779
     },
     {
-     "hex": "#a6a7a8",
-     "albedo": 0.3876,
-     "albedo_sun": 0.3813
+     "hex": "#a5a5a4",
+     "albedo": 0.3747,
+     "albedo_sun": 0.3695
     },
     {
-     "hex": "#a8a9aa",
-     "albedo": 0.3981,
-     "albedo_sun": 0.3888
+     "hex": "#a4a4a4",
+     "albedo": 0.3707,
+     "albedo_sun": 0.3707
+    },
+    {
+     "hex": "#a3a3a3",
+     "albedo": 0.3657,
+     "albedo_sun": 0.37
+    },
+    {
+     "hex": "#a3a4a3",
+     "albedo": 0.3698,
+     "albedo_sun": 0.3733
+    },
+    {
+     "hex": "#a5a5a5",
+     "albedo": 0.3757,
+     "albedo_sun": 0.3715
+    },
+    {
+     "hex": "#a5a5a5",
+     "albedo": 0.376,
+     "albedo_sun": 0.3699
+    },
+    {
+     "hex": "#a5a5a4",
+     "albedo": 0.3752,
+     "albedo_sun": 0.3758
+    },
+    {
+     "hex": "#a3a4a3",
+     "albedo": 0.3688,
+     "albedo_sun": 0.3794
+    },
+    {
+     "hex": "#a4a4a4",
+     "albedo": 0.3712,
+     "albedo_sun": 0.3869
     }
    ],
    "coupled": [
     {
-     "hex": "#a2a3a3",
-     "albedo": 0.365,
-     "albedo_sun": 0.3349
+     "hex": "#9e9e9d",
+     "albedo": 0.3396,
+     "albedo_sun": 0.3316
     },
     {
-     "hex": "#a1a2a2",
-     "albedo": 0.3602,
-     "albedo_sun": 0.3463
+     "hex": "#9f9f9f",
+     "albedo": 0.3464,
+     "albedo_sun": 0.3429
     },
     {
-     "hex": "#a2a2a3",
-     "albedo": 0.3629,
-     "albedo_sun": 0.3613
+     "hex": "#a1a1a1",
+     "albedo": 0.357,
+     "albedo_sun": 0.3578
     },
     {
-     "hex": "#9fa0a1",
-     "albedo": 0.3527,
-     "albedo_sun": 0.3557
+     "hex": "#9e9f9e",
+     "albedo": 0.343,
+     "albedo_sun": 0.3523
     },
     {
-     "hex": "#9ea0a3",
-     "albedo": 0.3539,
-     "albedo_sun": 0.3574
+     "hex": "#9c9c9c",
+     "albedo": 0.3325,
+     "albedo_sun": 0.3541
     },
     {
-     "hex": "#a6a8aa",
-     "albedo": 0.3905,
-     "albedo_sun": 0.3804
+     "hex": "#a2a3a2",
+     "albedo": 0.3625,
+     "albedo_sun": 0.3778
     },
     {
-     "hex": "#9ea0a3",
-     "albedo": 0.3545,
-     "albedo_sun": 0.3509
+     "hex": "#9b9c9b",
+     "albedo": 0.3288,
+     "albedo_sun": 0.3476
     },
     {
-     "hex": "#9ea0a2",
-     "albedo": 0.3519,
-     "albedo_sun": 0.3518
+     "hex": "#9c9e9d",
+     "albedo": 0.3376,
+     "albedo_sun": 0.3485
     },
     {
-     "hex": "#9fa0a1",
-     "albedo": 0.3497,
-     "albedo_sun": 0.3482
+     "hex": "#9e9f9f",
+     "albedo": 0.3446,
+     "albedo_sun": 0.3447
     },
     {
-     "hex": "#9fa0a1",
-     "albedo": 0.3531,
-     "albedo_sun": 0.3488
+     "hex": "#9e9f9e",
+     "albedo": 0.3432,
+     "albedo_sun": 0.3452
     },
     {
-     "hex": "#a9aaab",
-     "albedo": 0.4002,
-     "albedo_sun": 0.3947
+     "hex": "#a5a6a5",
+     "albedo": 0.3793,
+     "albedo_sun": 0.3923
     },
     {
-     "hex": "#a4a6a7",
-     "albedo": 0.3792,
-     "albedo_sun": 0.3651
+     "hex": "#9fa09f",
+     "albedo": 0.3494,
+     "albedo_sun": 0.362
     }
    ],
    "climate": [
@@ -1242,158 +1242,158 @@
  },
  "temperature": {
   "today": {
-   "paint": -27.06,
-   "coupled": -27.03,
-   "climate": -27.03
+   "paint": -26.86,
+   "coupled": -26.79,
+   "climate": -26.79
   },
   "ocean": {
-   "paint": -24.47,
-   "coupled": -27.21,
+   "paint": -24.27,
+   "coupled": -27.02,
    "climate": null
   },
   "forest": {
-   "paint": -25.21,
-   "coupled": -27.04,
+   "paint": -25.01,
+   "coupled": -26.81,
    "climate": null
   },
   "desert": {
-   "paint": -32.79,
-   "coupled": -24.23,
+   "paint": -32.57,
+   "coupled": -23.81,
    "climate": null
   },
   "ice": {
-   "paint": -49.79,
-   "coupled": -48.02,
+   "paint": -49.52,
+   "coupled": -47.77,
    "climate": null
   },
   "grass": {
-   "paint": -27.55,
-   "coupled": -24.43,
+   "paint": -27.35,
+   "coupled": -24.15,
    "climate": null
   },
   "farm": {
-   "paint": -26.5,
-   "coupled": -23.21,
+   "paint": -26.3,
+   "coupled": -22.9,
    "climate": null
   },
   "city": {
-   "paint": -26.03,
-   "coupled": -24.01,
+   "paint": -25.83,
+   "coupled": -23.7,
    "climate": null
   }
  },
  "drift": {
   "today": [
    0.0,
-   4.123,
-   5.831,
+   0.0,
+   1.732,
+   3.464,
+   5.196,
    7.55,
-   5.831,
+   7.55,
    5.196,
-   6.928,
-   9.274,
-   9.95,
-   8.124,
-   5.196,
-   2.449
+   3.0,
+   3.0,
+   4.123,
+   3.464
   ],
   "ocean": [
    0.0,
-   5.196,
-   7.55,
-   10.392,
-   5.196,
    2.449,
    2.449,
-   3.464,
    5.831,
-   6.403,
+   4.69,
+   4.69,
+   3.0,
+   1.414,
+   1.0,
+   2.449,
    4.123,
-   2.449
+   4.123
   ],
   "forest": [
    0.0,
-   2.0,
-   4.583,
-   2.236,
-   1.414,
-   2.236,
-   8.775,
-   8.775,
-   9.95,
+   3.464,
+   3.464,
+   6.403,
+   3.0,
    1.732,
-   4.69,
-   1.414
+   8.124,
+   3.464,
+   1.732,
+   6.928,
+   6.928,
+   1.732
   ],
   "desert": [
    0.0,
-   1.732,
-   2.0,
+   4.123,
+   8.66,
+   6.403,
+   12.207,
    2.449,
-   8.124,
-   3.0,
-   7.071,
-   8.124,
-   1.414,
-   3.742,
-   5.196,
+   8.775,
+   14.595,
+   10.392,
+   12.124,
+   8.66,
    1.732
   ],
   "ice": [
    0.0,
-   1.732,
-   4.69,
-   7.071,
-   6.403,
+   5.196,
+   11.0,
+   11.576,
    8.124,
+   7.681,
    9.381,
-   3.742,
-   2.449,
-   4.359,
-   1.0,
-   0.0
+   6.708,
+   7.483,
+   8.775,
+   1.414,
+   1.414
   ],
   "grass": [
    0.0,
-   7.55,
-   3.742,
-   3.742,
-   7.55,
-   6.403,
-   7.55,
-   11.0,
-   16.186,
-   7.55,
+   2.449,
    5.196,
-   4.123
+   4.123,
+   4.69,
+   6.403,
+   7.681,
+   6.403,
+   8.124,
+   1.0,
+   3.0,
+   5.831
   ],
   "farm": [
    0.0,
-   1.0,
-   6.928,
-   3.464,
-   1.0,
+   3.0,
+   14.457,
+   1.732,
    1.414,
+   2.236,
    5.385,
-   8.66,
-   1.0,
-   1.0,
-   3.742,
-   2.236
+   13.304,
+   6.403,
+   4.69,
+   2.449,
+   4.123
   ],
   "city": [
    0.0,
-   1.732,
-   1.0,
-   4.69,
-   5.0,
-   9.487,
-   5.0,
-   5.099,
-   4.69,
-   4.69,
-   12.728,
-   5.385
+   2.449,
+   5.831,
+   1.414,
+   3.0,
+   8.124,
+   4.123,
+   2.0,
+   2.236,
+   1.414,
+   13.304,
+   3.0
   ]
  },
  "drift_categories": {
