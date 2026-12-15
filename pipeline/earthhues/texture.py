@@ -6,6 +6,9 @@ from .scenarios import BAND_DEG, band_index, band_means
 
 OCTAVES = ((1.0, 0.55), (2.1, 0.30), (4.3, 0.15))
 LUMA = np.array([0.2126, 0.7152, 0.0722])
+# observed band CVs reach 10 over ocean (sun glint, sea ice); beyond this the texture is noise
+MAX_CONTRAST = 0.5
+MAX_RESCALES = 50
 
 
 def _hash(x, y, z):
@@ -50,7 +53,7 @@ def textured(band_rgb, contrast, lats, lons, weights, seed: int = 0, scale: floa
              band_deg: float = BAND_DEG) -> np.ndarray:
     """Band colours modulated by sphere noise at each band's contrast, shape (3, H, W).
 
-    Rescaled per band so the weighted band mean equals band_rgb exactly.
+    Values stay within 0-1 and each band's weighted mean equals band_rgb.
     """
     band_rgb = np.asarray(band_rgb, dtype=np.float64)
     contrast = np.asarray(contrast, dtype=np.float64)
@@ -63,10 +66,18 @@ def textured(band_rgb, contrast, lats, lons, weights, seed: int = 0, scale: floa
     sd = np.sqrt(np.maximum(square[:, 0] - mu[:, 0] ** 2, 1e-12))
     standard = (noise - mu[bands, 0][:, None]) / sd[bands][:, None]
 
-    gain = np.maximum(1 + contrast[bands][:, None] * standard, 0.0)
+    # lognormal gain is always positive, so high-contrast bands don't clip to black
+    cv = np.minimum(contrast, MAX_CONTRAST)
+    s = np.sqrt(np.log1p(cv**2))[bands][:, None]
+    gain = np.exp(s * standard - s**2 / 2)
     field = band_rgb[bands].T[:, :, None] * gain[None]
 
-    got, _ = band_means(field, everywhere, lats, weights, band_deg)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        fix = np.where(got > 0, band_rgb / got, 1.0)
-    return field * fix[bands].T[:, :, None]
+    # clipping at 1 lowers the mean, so rescale and clip until the band means settle
+    for _ in range(MAX_RESCALES):
+        got, _ = band_means(field, everywhere, lats, weights, band_deg)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            fix = np.where(got > 0, band_rgb / got, 1.0)
+        field = np.minimum(field * fix[bands].T[:, :, None], 1.0)
+        if np.abs(fix - 1).max() < 1e-9:
+            break
+    return field

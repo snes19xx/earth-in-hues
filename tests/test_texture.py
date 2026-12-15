@@ -43,3 +43,17 @@ def test_band_contrast_of_known_field():
     cv = band_contrast(field, np.ones((1, 2), bool), lats, np.ones((1, 2)))
     assert np.isclose(cv[45], 0.5)
     assert cv[0] == 0
+
+
+def test_high_contrast_leaves_no_black_holes():
+    band_rgb = np.full((band_count(), 3), 0.3)
+    field = textured(band_rgb, np.full(band_count(), 2.0), LATS, LONS, WEIGHTS, seed=1)
+    assert (field[0] < 0.003).mean() < 0.01
+
+
+def test_texture_stays_in_range_and_keeps_means():
+    band_rgb = np.full((band_count(), 3), 0.8)
+    field = textured(band_rgb, np.full(band_count(), 0.5), LATS, LONS, WEIGHTS, seed=2)
+    assert field.max() <= 1.0
+    means, _ = band_means(field, np.ones((360, 720), bool), LATS, WEIGHTS)
+    assert np.allclose(means, band_rgb, rtol=1e-3)
